@@ -1,0 +1,4 @@
+interface:
+  display_name: "MV 导演工作台"
+  short_description: "从歌曲分析、分镜设计到 Blender 和 AE 联合制作与逐帧复盘"
+  default_prompt: "用 $direct-music-video 为我提供的音乐创作一支原创 MV，先把最难的转场做成带音乐的样片。"

@@ -1,0 +1,221 @@
+// AI MV Studio | AE 25 | zero-based frame numbers, exclusive out points
+(function makeFilm() {
+    var d=/*EDIT_DATA*/null, interactive=true;
+    var dir=File($.fileName).parent, W=1920, H=1080, frame=1/d.fps;
+    var media={},p,program,chapters,footage,where="begin",tidal=d.exercise==="Tidal Study";
+    var warm=[1,.91,.72], paper=[.97,.99,.97], sea=[.4,.94,.9], ink=[.016,.061,.086];
+    function file(name){return new File(dir.fsName+"/"+name);}
+    function at(l,key){return l.property("ADBE Transform Group").property("ADBE "+key);}
+    function mark(track,f,txt){track.setValueAtTime(f*frame,new MarkerValue(txt));}
+    function comment(s){return s.action+"   /   "+s.in_anchor+" > "+s.out_anchor+"   /   "+s.reason;}
+    function bin(title){return p.items.addFolder(title);}
+    function asset(name){
+        var tag="@"+name;
+        if(!media[tag]){
+            where="import "+name;
+            var imp=new ImportOptions(file(name));
+            imp.sequence=false;
+            media[tag]=p.importFile(imp);
+            media[tag].parentFolder=footage;
+        }
+        return media[tag];
+    }
+    function type(q,txt,size,pigment,spacing,center){
+        var l=q.layers.addText(txt), prop=l.property("ADBE Text Properties").property("ADBE Text Document");
+        var style=prop.value;
+        style.resetCharStyle();
+        style.fontSize=size;style.applyFill=true;style.fillColor=pigment;style.applyStroke=false;
+        style.tracking=spacing;
+        style.justification=center?ParagraphJustification.CENTER_JUSTIFY:ParagraphJustification.LEFT_JUSTIFY;
+        prop.setValue(style);
+        var box=l.sourceRectAtTime(0,false);
+        at(l,"Anchor Point").setValue([box.left+(center?box.width/2:0),box.top+box.height/2]);
+        return l;
+    }
+    function timed(layer,first,end){
+        layer.startTime=first*frame;
+        layer.inPoint=first*frame;layer.outPoint=end*frame;
+    }
+    function position(l,x,y){at(l,"Position").setValue([x,y]);}
+    function mix(a,b,w){return a+(b-a)*w;}
+    function clamp(v){return Math.min(1,Math.max(0,v));}
+    function ease(v){return 1-Math.pow(1-clamp(v),4);}
+    function exposure(layer,key,fn,first,end,step){
+        var t=[],v=[],k=at(layer,key);
+        for(var f=first;f<end;f+=step){t.push(f*frame);v.push(fn(f));}
+        if(end-first>1&&(end-first-1)%step){t.push((end-1)*frame);v.push(fn(end-1));}
+        if(t.length)k.setValuesAtTimes(t,v);
+    }
+    function shape(q,name,ellipse,w,h,color){
+        var l=q.layers.addShape();l.name=name;
+        var contents=l.property("ADBE Root Vectors Group");
+        var data=contents.addProperty(ellipse?"ADBE Vector Shape - Ellipse":"ADBE Vector Shape - Rect");
+        data.property(ellipse?"ADBE Vector Ellipse Size":"ADBE Vector Rect Size").setValue([w,h]);
+        var fill=contents.addProperty("ADBE Vector Graphic - Fill");
+        fill.property("ADBE Vector Fill Color").setValue(color);
+        at(l,"Anchor Point").setValue([0,0]);
+        l.motionBlur=true;
+        return l;
+    }
+    function tracking(q,s,n){
+        if(!d.points.length)return;
+        var ref=shape(q,"PLATE PIN   /   1920 x 1080",true,10,10,sea);
+        ref.guideLayer=true;
+        function x(f){var a=d.points[f+s.start];return [a[0],a[1]];}
+        function power(f){return d.points[f+s.start][2];}
+        exposure(ref,"Position",x,0,n,1);
+        exposure(ref,"Opacity",function(f){return 100*power(f);},0,n,1);
+        if(!tidal)return;
+        for(var i=0;i<5;i++){
+            var mode=i%2,delay=i<3?0:(i-2)*Math.max(1,Math.round(d.fps*.048));
+            var l=shape(q,["AXIS   +","AXIS   /","APERTURE","SECOND IMAGE","THIRD IMAGE"][i],
+                        i>1,[155,25,10,6,3][i],[1.35,1.3,10,6,3][i],i<3?warm:sea);
+            l.blendingMode=BlendingMode.ADD;
+            at(l,"Rotate Z").setValue([0,90,0,0,0][i]);
+            exposure(l,"Position",function(f){return x(Math.max(0,f-delay));},0,n,1);
+            exposure(l,"Opacity",function(f){
+                return Math.min(power(f),power(Math.max(0,f-delay)))*[70,92,100,68,47][i];
+            },0,n,1);
+            if(i===0)exposure(l,"Scale",function(f){return [8+310*Math.pow(power(f),3),100];},0,n,1);
+        }
+    }
+    function chapter(s){
+        var n=s.end-s.start;
+        var q=p.items.addComp(s.id+"   /   f"+s.start,W,H,1,n*frame,d.fps);
+        q.parentFolder=chapters;q.motionBlur=true;q.shutterAngle=150;q.shutterPhase=-75;
+        q.comment=comment(s);
+        mark(q.markerProperty,s.accent-s.start,"ACCENT   /   "+s.reason);
+        var l,k;
+        if(s.plate){
+            var src=asset(s.plate);
+            l=q.layers.add(src);
+            l.startTime=-s.source_frame*frame;l.inPoint=0;l.outPoint=q.duration;
+            if(l.hasAudio)l.audioEnabled=false;
+            var size=100*Math.min(W/(src.width*src.pixelAspect),H/src.height);
+            at(l,"Scale").setValue([size,size]);
+            l.comment=s.plate+"   /   source f"+s.source_frame;
+        }else{
+            q.bgColor=ink;
+            l=shape(q,"Guide ground",false,W,H,ink);position(l,W/2,H/2);
+            l=type(q,s.id,109,paper,30,false);position(l,132,297);
+            l=type(q,s.action||"STORYBOARD",44,warm,24,false);position(l,138,444);
+            l=type(q,s.in_anchor+"    /    "+s.out_anchor,27,sea,36,false);position(l,138,533);
+            l=type(q,"f"+s.start+"    +    "+n+"f",28,paper,80,false);position(l,142,675);
+            k=shape(q,"Accent",true,32,32,warm);position(k,142+1630*(s.accent-s.start)/n,818);
+            l=shape(q,"Progress",false,1630,3,paper);
+            at(l,"Anchor Point").setValue([-815,0]);position(l,142,818);
+            exposure(l,"Scale",function(f){return [100*f/n,100];},0,n,n);
+        }
+        tracking(q,s,n);
+        var layer=program.layers.add(q);
+        timed(layer,s.start,s.end);
+        layer.comment=q.comment;
+        mark(program.markerProperty,s.start,s.id+"   /   "+s.action);
+        return q;
+    }
+    function captions(){
+        var i,c,end,l,first,fade,travel,text,title,focus,span,base,size;
+        for(i=0;i<d.cues.length;i++){
+            c=d.cues[i];first=c.frame;
+            end=d.frames;
+            for(var j=i+1;j<d.cues.length;j++){
+                if(d.cues[j].frame>first){end=d.cues[j].frame;break;}
+            }
+            if(!c.text||first>=end)continue;
+            span=end-first;
+            focus=tidal&&i===0;
+            fade=Math.min(span/3,Math.max(2,Math.round(d.fps*(tidal ? .46 : .12))));
+            travel=tidal?22:7;
+            if(!tidal){
+                var ix=0;
+                for(j=i-1;j>=0&&d.cues[j].frame===first;j--)ix++;
+                l=type(program,c.text,54,paper,0,true);
+                var tw=l.sourceRectAtTime(0,false).width, factor=100*Math.min(1,1680/Math.max(tw,1));
+                at(l,"Scale").setValue([factor,factor]);
+                base=951-ix*69;
+                timed(l,first,end);
+                exposure(l,"Position",function(f){return [W/2,base+travel*(1-ease((f-first+1)/fade))];},first,Math.min(end,first+Math.ceil(fade)+1),1);
+                exposure(l,"Opacity",function(f){return 100*clamp(Math.min(f-first+1,end-f)/fade);},first,end,2);
+                continue;
+            }
+            // A tide table. Keep the numbers on the same baseline while the words rise.
+            text=c.text.substr(6);
+            var a=i===3?1300:120, b=909;
+            var index=type(program,c.text.substr(0,2),20,sea,160,false);
+            position(index,a,b-52);timed(index,first,end);
+            exposure(index,"Opacity",function(f){return 96*clamp(Math.min(f-first+1,end-f)/fade);},first,end,2);
+            var rule=shape(program,"Spring line   /   "+(i+1),false,390,1.5,warm);
+            timed(rule,first,end);
+            at(rule,"Anchor Point").setValue([-195,0]);position(rule,a+49,b-52);
+            exposure(rule,"Scale",function(f){
+                return [100*ease((f-first)/fade)*ease((end-f)/fade),100];
+            },first,end,2);
+            exposure(rule,"Opacity",function(f){return 75*clamp(Math.min(f-first+1,end-f)/fade);},first,end,2);
+            size=focus?47:30;
+            var x=a,slot=Math.min(d.fps*.037,span*.18/Math.max(1,text.length)),letter;
+            for(var m=0;m<text.length;m++){
+                if(text.charAt(m)===" "){x+=size*.65;continue;}
+                letter=type(program,text.charAt(m),size,paper,0,false);
+                letter.name=c.text.substr(0,2)+"   /   "+text.charAt(m);
+                var u=first+Math.floor(m*slot),k=end-Math.round((text.length-m-1)*slot*.75);
+                if(k<=u)continue;
+                letter.motionBlur=true;
+                timed(letter,u,k);
+                exposure(letter,"Opacity",function(f){return 100*clamp(Math.min(f-u+1,k-f)*1.7/fade);},u,k,2);
+                exposure(letter,"Position",function(f){
+                    return [x,b+travel*(1-ease((f-u)/fade))-12*(1-ease((k-f)/fade))];
+                },u,k,2);
+                x+=letter.sourceRectAtTime(0,false).width+size*.32;
+            }
+        }
+    }
+    function queue(){
+        var rq=p.renderQueue.items.add(program);
+        rq.timeSpanStart=0;rq.timeSpanDuration=program.duration;
+        var om=rq.outputModule(1),li=om.templates,name="",score=-1;
+        for(var k=0;k<li.length;k++){
+            var label=li[k];if(!/H[. ]?264/i.test(label))continue;
+            var weight=/40 |40M|40\u00a0|50 |50M|High|高/i.test(label)?3:1;
+            if(weight>score){score=weight;name=label;}
+        }
+        if(!name){
+            if(!interactive)throw new Error("Missing H.264 output template");
+            rq.outputModule(1).file=file(d.name+".mov");
+            return "Choose a video and audio template before rendering.";
+        }
+        om.applyTemplate(name);
+        rq.outputModule(1).file=file(d.name+".mp4");
+        return "";
+    }
+    function build(){
+        p=app.project||app.newProject();
+        p.bitsPerChannel=16;
+        footage=bin("03     CAMERA + AUDIO");chapters=bin("02     SHOTS");
+        program=p.items.addComp("01     "+d.name,W,H,1,d.frames*frame,d.fps);
+        program.motionBlur=true;program.shutterAngle=144;program.shutterPhase=-72;
+        program.comment="AI MV Studio    /    "+d.frames+"f    /    AE "+app.version;
+        var i,s,sound=program.layers.add(asset(d.file));sound.audioEnabled=true;
+        for(i=0;i<d.shots.length;i++){
+            s=d.shots[i];where="shot "+s.id;
+            chapter(s);mark(sound.property("ADBE Marker"),s.accent,s.id+"   /   "+s.reason);
+        }
+        where="captions";captions();
+        where="queue";var notice=queue();
+        where="save";p.save(file(d.name+".aep"));
+        if(interactive){program.openInViewer();if(notice)alert(notice);}
+    }
+    if(!interactive)app.exitAfterLaunchAndEval=true;
+    if(app.project&&(app.project.file||app.project.numItems||app.project.renderQueue.numItems)){
+        if(interactive)alert("Open an empty project first. No changes made.");return;
+    }
+    if(file(d.name+".aep").exists||file(d.name+".mp4").exists||file(d.name+".mov").exists||file(d.name+"_Err.aep").exists){
+        if(interactive)alert("Choose a new revision name. Existing files kept.");return;
+    }
+    app.beginSuppressDialogs();app.beginUndoGroup("AI MV Studio");
+    try{build();}
+    catch(e){
+        var msg=("AE ERROR "+e.line+" "+where+" "+String(e)).substr(0,211);
+        if(interactive)alert(msg);
+        else try{if(p&&!p.file){p.items.addFolder(msg);p.save(file(d.name+"_Err.aep"));}}catch(ignored){}
+    }finally{app.endUndoGroup();app.endSuppressDialogs(false);}
+}());
