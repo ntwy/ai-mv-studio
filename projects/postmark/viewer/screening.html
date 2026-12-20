@@ -148,7 +148,12 @@ kbd{font:12px var(--mono);padding:3px 5px;border:1px solid #33394f;color:#c1cbe0
 #trace dd{margin:0;overflow-wrap:anywhere;font-family:var(--mono),"Microsoft YaHei",sans-serif}
 #trace dd a{color:#a8e6df;text-decoration:underline;text-underline-offset:4px}
 #trace .hint{font-size:12px;color:var(--ice);line-height:1.7;margin:0 0 15px}
-#trace input{min-width:0}
+#trace .memo{display:block;color:#f4cdbe;font-size:14px;margin:1px 0 7px}
+#trace textarea{display:block;box-sizing:border-box;width:100%;resize:vertical;padding:10px 12px;font:14px/1.55 system-ui,sans-serif;background:#0e1326;color:var(--paper);border:1px solid #555b76;border-radius:4px;margin:0 0 9px}
+#trace textarea::placeholder{color:#abaec8}
+#trace textarea:focus-visible{outline:2px solid #efb4a0;outline-offset:2px}
+#trace .memo em{font:12px var(--mono);margin-left:8px;color:var(--ice)}
+#trace .hint a{white-space:nowrap;color:#ade4cf}
 #trace .controlsMap{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 #trace .controlsMap button{font-size:13px;border-radius:4px;padding:10px 13px;border:1px solid #72788e}
 #trace #writeNote{background:#eec8b9;color:#161829;border-color:transparent;font-weight:650}
@@ -191,7 +196,9 @@ kbd{font:12px var(--mono);padding:3px 5px;border:1px solid #33394f;color:#c1cbe0
 <dialog id="trace" aria-labelledby="traceTitle">
  <div class="dock"><span id="modeTitle"></span><button id="closed" aria-label="返回放映">×</button></div>
  <h2 id="traceTitle"></h2><p id="hintNote" class="caption"></p><dl id="evidence"></dl>
- <p class="hint">源码链接在浏览器打开 GitHub。导出的 JSON 可离线交给 AI，包含这一帧的机位、其他通道、原画范围与修改提示。</p>
+ <label class="memo" for="memo">这一帧想改什么？<em>可留空</em></label>
+ <textarea id="memo" autocomplete="off" rows="2" maxlength="1200" placeholder="例如，指尖早了两帧，保持信纸的位置。"></textarea>
+ <p class="hint">留言只在当前页面暂存。导出 JSON 后可交给 AI，含留言、帧号、机位与源文件位置。仅点击源码链接时访问 GitHub。</p>
  <div class="controlsMap"><button id="writeNote">导出这一帧</button><button id="watchAt">回正片</button><button id="priorNote">上一标记</button><button id="afterNote">下一标记</button></div>
 </dialog>
 <main>
@@ -515,14 +522,20 @@ window.addEventListener('resize',()=>{
 });
 const TRACE=@@TRACE@@;
 const baseCode='https://github.com/ntwy/ai-mv-studio/blob/v1.0.0/projects/postmark/';
+const drafts=new Map();
 let selectedFrame=null;
+$('memo').addEventListener('input',()=>{
+    if(!selectedFrame)return;
+    const f=selectedFrame.frame,words=$('memo').value;
+    if(words)drafts.set(f,words);else drafts.delete(f);
+});
 function lineage(f){
     let a=TRACE.segments[0];
     for(const cut of TRACE.segments){if(cut.frame>f)break;a=cut}
     let row=TRACE.chapters[a.chapter-1],shift=f-a.frame;
     let points=TRACE.cues.filter(c=>c.chapter===a.chapter);
     let cue=points.reduce((p,q)=>Math.abs(q.frame-f)<Math.abs(p.frame-f)?q:p);
-    return {...row,frame:f,tc:tc(f),chapter_frame:f-row.chapter_interval[0],fps:60,
+    return {...row,frame:f,tc:tc(f).replace('.',':'),seconds:Number((f/60).toFixed(6)),chapter_frame:f-row.chapter_interval[0],fps:60,
         cue:{name:cue.name,frame:cue.frame,frames_from_cue:f-cue.frame},
         passes:a.passes.map(p=>({...p,scene_frame:p.scene_frame+shift,media_frame:p.media_frame+shift})),camera:a.camera,
         entry_url:baseCode+row.entry,
@@ -539,6 +552,7 @@ function traceHere(){
 function traceAt(f,kind){
     const rec=selectedFrame=lineage(f),box=$('evidence');
     box.replaceChildren();
+    $('memo').value=drafts.get(f)||'';
     $('modeTitle').textContent='F '+String(f).padStart(5,'0')+'    /    '+tc(f)+'    /    '+kind;
     $('traceTitle').textContent=pad(rec.chapter)+'    '+DATA[0].rows[rec.chapter-1].title+'　·　'+rec.cue.name;
     $('hintNote').textContent=DATA[0].rows[rec.chapter-1].note;
@@ -575,8 +589,9 @@ $('afterNote').onclick=()=>{const c=TRACE.cues.find(k=>k.frame>selectedFrame.fra
 $('priorNote').onclick=()=>{const c=TRACE.cues.filter(k=>k.frame<selectedFrame.frame).pop();if(c)traceAt(c.frame,'取景点')};
 $('watchAt').onclick=()=>{$('trace').close();if(mode===0)seekTo(selectedFrame.frame);else change(0,selectedFrame.frame)};
 $('writeNote').onclick=()=>{
+ const record={...selectedFrame,edition:'Night Mail · Study',feedback:$('memo').value.trim()};
  const a=document.createElement('a');a.download='Postmark-f'+selectedFrame.frame+'.json';
- a.href=URL.createObjectURL(new Blob([JSON.stringify(selectedFrame,null,2)],{type:'application/json'}));
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
 };
 function openingFrame(){
