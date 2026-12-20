@@ -128,8 +128,8 @@
   "assets": [
     {
       "asset": "Postmark-01-Footfall.zip",
-      "size": 174443238,
-      "sha256": "844e77e88e8b5abeda08ff8f67b85b8bf642c80d8fccbb3a3cbd9d8ef220cef6",
+      "size": 174443211,
+      "sha256": "9c7dbb78dab60b835cec9a46e363dc3b6e9afdaae4a467fb3aba614bb31d7f7b",
       "entries": {
         "Art/P09_Night.png": {
           "size": 3299775,
@@ -224,8 +224,8 @@
           "sha256": "b8ed3dd9192522c17ba8a4a891e72d654c39938d53b15679714b0316c6f89a0f"
         },
         "PMCoverStudy.jsx": {
-          "size": 680846,
-          "sha256": "49de2a037601ab43dfcc7e11850662502b611dff590302f741495943cb89c875"
+          "size": 680811,
+          "sha256": "a3c0b9d8e9a3c493c1ecf7eb2fa1dfbeca148ab0315356e7f1062bdb656355b6"
         },
         "PMFocus.jsx": {
           "size": 8371,
@@ -336,8 +336,8 @@
           "sha256": "033e97672de7eb147610f33302a4916d655cca922e84dbe43bd0bbfc50433025"
         },
         "Source/ae_endband.jsxinc": {
-          "size": 4092,
-          "sha256": "46249c7357dc9908d876974934d1427a1cc1c87d80ce41f9dbc084b2016eacb9"
+          "size": 4058,
+          "sha256": "e0c96e7b78d3a5246c6573f27741ac127b1cbb031e98f74d44a14dd58e01aa85"
         },
         "Source/ae_exhibit.jsxinc": {
           "size": 12235,
@@ -1377,16 +1377,16 @@
     },
     {
       "asset": "Postmark-08-Flight.zip",
-      "size": 192647298,
-      "sha256": "a8c990227d2af3d5a256a382d82ff6c1ee0885287015efdd2233b8aa769b6860",
+      "size": 192647279,
+      "sha256": "7e003ea45ae4cfc4a550bc5ba57e8ea416b34f10445cf4f15af3425c927a97ff",
       "entries": {
         "PMQuick.json": {
           "size": 3843,
           "sha256": "a01c8c9620b29734c361e8d9ac05fcecfd2117b9f217bd0a3a500e0860e7e3e2"
         },
         "PMQuick.jsx": {
-          "size": 3114242,
-          "sha256": "448aac98de60f9348083731c4de473a1cec444019e9f690869e7bc990d99f431"
+          "size": 3114207,
+          "sha256": "74f4fb701da7575b5654dd76cc36b295cf2ade9a7341d0ec8a9e119786d79e33"
         },
         "Pass/90_16_Beacons.mp4": {
           "size": 129327952,
@@ -1408,16 +1408,16 @@
     },
     {
       "asset": "Postmark-09-Compare.zip",
-      "size": 230547492,
-      "sha256": "2e6f79c3797ddf50b7e9438d5ed6afd28fddd7541b5e9442a1a1c234aafe5fd7",
+      "size": 230547467,
+      "sha256": "aecf9470b694db47ebe8c0e4ff5d2b877e877fca88038d0963c1684663abf9fe",
       "entries": {
         "PMInsideQuick.json": {
           "size": 2937,
           "sha256": "1dc5a7909f5eb0caf6280e07b2dc84719a8ee4974634f25f6a3a32baed351884"
         },
         "PMInsideQuick.jsx": {
-          "size": 3164711,
-          "sha256": "8bd65734045cd303f18bc4594c00788842f2d5a315cbf3e1b378667f616c389a"
+          "size": 3164676,
+          "sha256": "4291ec6768bed2b98bc58f57f9fe75bd05abc37adc558c9335897bddaa577794"
         },
         "Pass/90_XRay01.mp4": {
           "size": 39474183,
@@ -1546,24 +1546,24 @@
     },
     {
       "asset": "Postmark-11-Master.zip",
-      "size": 2211959,
-      "sha256": "f632cc8f09643863d005f08a00cd9fa2c8aa20f3004fdb1bd8c9576f6c0a10d2",
+      "size": 2211915,
+      "sha256": "7e0939034962ceb73a42a69a97647faca340b735603929722db998141a37502c",
       "entries": {
         "PMInsideStudy.json": {
           "size": 2762,
           "sha256": "76c25561306ce620b6b9cede0a145950efed7dd66c7bd62748b3dda13ba6ad59"
         },
         "PMInsideStudy.jsx": {
-          "size": 3164360,
-          "sha256": "e2e690e46cf11bba61f40b78be5086de24a33642536f1b973fece1576e24d97f"
+          "size": 3164325,
+          "sha256": "256e180f651a6eabb721c0c20c6c0883c38e345e9aa014b29acb41805bebaaed"
         },
         "PMStudy.json": {
           "size": 3643,
           "sha256": "89a6857d1feb003bfcf13ae0f73529537729c99edaf447adc7b932dd5e9281a4"
         },
         "PMStudy.jsx": {
-          "size": 3113812,
-          "sha256": "214f5b1020887a32787f3fa3b380111f1b8c768f022ef14d9d4100a52c358168"
+          "size": 3113777,
+          "sha256": "212100c609c90979f3e9d15f1efb87642048ed655b311859c1068c37b47f56db"
         }
       }
     },
