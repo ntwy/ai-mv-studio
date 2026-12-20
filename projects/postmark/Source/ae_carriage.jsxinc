@@ -1,0 +1,158 @@
+// Light and movement in a single railway carriage.
+function jolt(q,at,k){
+    var l=adjust(q,'On the rail joint',at,at+12);
+    setFX(l,'ADBE Geometry2','Vertical travel',[[2,[[at,[960,539-k]],[at+2,[960,541+k*.65],'brake'],[at+6,[960,539-k*.2]],[at+11,[960,540]]]],[4,100.4+k*.31]]);
+    return l;
+}
+function railglass(q,u,v,a,b,k){
+    var t=u instanceof Array?u:[u,v];
+    var l=ad(q,lightunit(),a,b,'Rail signal');
+    xform(l,t,[[a,8,'brake'],[a+6,39],[b,18]],null,[[a,0],[a+7,68],[b,0]]);add(l);return l;
+}
+function exhale(q,start,end,x,y,dir,factor){
+    var t=end-start;
+    for(var i=0;i<3;i++){
+        var a=start+i*5;
+        var l=ring(q,'Breath / plume '+(i+1),a,end,x,y,52+28*i,'D2DAED',null,21+12*i);
+        blur(l,46+i*6);turb(l,a,end,28,101,137);
+        xform(l,[[a,[x,y],'drift'],[end,[x+dir*factor*(347+i*45),y-factor*(78+37*i)]]],
+            [[a,[29,14],'drift'],[a+t*.49,[144*factor,120*factor]],[end,[246*factor,241*factor]]],[[a,-8*dir],[end,-21*dir]],
+            [[a,0],[a+t*.175,12+i*2],[a+t*.46,11],[end,0]]);
+        l.blendingMode=BlendingMode.SCREEN;
+    }
+}
+function nightTown(d){
+    var key='town'+d;if(kit[key])return kit[key];
+    var q=cp('00.1   |   Winter coastline '+d,d,rigbin),l;
+    var startX=1358,endX=600;
+    l=ad(q,'P21',0,d,'Far / gasworks');
+    xform(l,[[0,[startX,547]],[d,[endX,547]]],144);
+    // Three true depths in the window. Posts move independently from the landscape.
+    for(var i=0;i<5;i++){
+        var t=Math.floor((i-.27)*d/4.32),t1=t+Math.floor(.265*d);
+        var a=Math.max(0,t),b=Math.min(d,t1);
+        if(a>=b)continue;
+        var g=ctrl(q,'Catenary / '+i,a,b,[0,0]);
+        var rows=[[0,540,46,1590,INK],[22,454,5,1580,'655796'],[0,651,59,82,COAL],[0,647,61,7,RED],[0,330,392,18,INK],[-119,309,12,57,COAL],[133,311,12,53,COAL]];
+        for(var j=0;j<rows.length;j++){
+            var r=rows[j];l=block(q,'Post   /   '+j,a,b,r[0],r[1],r[2],r[3],r[4]);
+            tie(l,g);mb(l);
+        }
+        var aa=lerp(2320,-414,progress(a,t,t1)),bb=lerp(2320,-414,progress(b,t,t1));
+        position(g,[[a,[aa,0]],[b,[bb,0]]]);angle(g,2.1);
+    }
+    field(q,0,d,108,[TEAL,ICE,PAPER],1.85,-265,235,'Snow / exterior');
+    kit[key]=q;return q;
+}
+function threeWindows(d){
+    var q=cp('01.1   |   Three panes',d,cbin),l,p;
+    content(q,'P01',0,d,'Bench, first frame');
+    l=ad(q,nightTown(d),0,d,'Gasworks, pylons and snow');
+    xform(l,[960,413],[100,58],0,74);
+    // Masks live in a 1920x1080 wrapper in comp coordinates.
+    var mask1=sh(q,0,d,'Frosted panes / travelling matte');
+    var g=rootv(mask1);
+    pathInto(g,box(370,439,536,267));pathInto(g,box(953,439,497,267));
+    pathInto(g,[[1288,309],[1816,309],[1816,543],[1704,533],[1634,490],[1587,466],[1545,431],[1545,369],[1420,344],[1415,388],[1397,459],[1391,562],[1288,562]]);
+    fill(g,"FFFFFF",true);blur(mask1,12);cut(q,l,mask1);
+    l=halo(q,'Breathing halo',0,d,1489,381,50,10,'5AC2FD',35,[[0,22],[d*.45,47],[d,13]]);
+    angle(l,23);
+    var spark=add(star(q,"Sodium point",0,d,1019,344,35,'FFE6BD',.071,.64,1),47);
+    scale(spark,[[0,8,'soft'],[d*.405,70],[d,18]]);
+    splash(q,4,Math.floor(d*.47),-61,621,'AB85D4',21);
+    sweep(q,Math.floor(d*.51),Math.floor(d*.86),true,.77);
+    return q;
+}
+function reading(d,close1,close2,reverse){
+    var key='read'+d+'_'+close1;if(kit[key])return kit[key];
+    var q=cp("01.2   |   One breath "+d,d,cbin);
+    var eye,l,v;
+    content(q,"P02",0,d,"Eye / open");
+    if(d==226){
+        var corner=cp('01.2a  |  Unused postage',d,rigbin,1672,941,false);
+        var s0=ad(corner,'P120',0,d,'The town is inside the stamp');
+        xform(s0,[1196,254],9.83,0,98);
+        dye(s0,'26133C','C8ADDE',53);
+        var stampImg=content(q,corner,0,d,'Wing   /   prior to cancellation');
+        fold(stampImg,'Wing',[49,448],[888,640],[263,1021],[1102,1213]);
+        blur(stampImg,.39);
+    }
+    if(d==226||d==57){
+        var peeks=[[close1-4,close1],[close2,close2+4]];
+        for(var m=0;m<peeks.length;m++){
+            var fall=content(q,'P132',peeks[m][0],peeks[m][1],'Lid / half');
+            circleCut(fall,1113,315,159,130,14);
+            dye(fall,'040028','D2B9E9',7);
+        }
+    }
+    var plates=[[close1,close2]];
+    for(var i=0;i<plates.length;i++){
+        var a=plates[i][0],b=plates[i][1];if(a>=b)continue;
+        eye=content(q,"P04",a,b,"Blink");
+        circleCut(eye,1112,323,140,97,9);
+        var lips=content(q,'P04',Math.max(0,a-11),Math.min(d,b+30),'Lips / pause');
+        circleCut(lips,1054,554,56,31,7);
+    }
+    var k=reverse?1:0;
+    exhale(q,17,d-2,1174,651,-1,.83);
+    l=halo(q,'Signal / overflow',0,d,189,369,79,60,'FF5B2D',83,[[0,4],[d*.45,42],[d*.68,24],[d,8]]);
+    railglass(q,189,369,0,Math.min(61,d),0);
+    var h1=add(star(q,'Specular / iris',0,close1,1259,380,13,ICE,.102,.49,1),72);
+    scale(h1,[[0,10,'soft'],[close1-5,92],[close1,7]]);
+    sweep(q,Math.floor(.34*d),Math.floor(.57*d),true,.92);
+    kit[key]=q;return q;
+}
+function stills(q,id,a,b,key,n,off){
+    var it=ad(q,id,a,b,n,off),p=[],s=[],rot=[],x;
+    for(var i=0;i<key.length;i++){
+        x=key[i];var sz=x[3],de=x[4]||0,theta=de*pi/180;
+        var dx=(x[1]-960)*sz/100,dy=(x[2]-540)*sz/100;
+        p.push([x[0],[960-dx*Math.cos(theta)+dy*Math.sin(theta),540-dx*Math.sin(theta)-dy*Math.cos(theta)],x[5]]);
+        s.push([x[0],sz,x[5]]);rot.push([x[0],de,x[5]]);
+    }
+    xform(it,p,s,rot);return it;
+}
+function postLetter(d,hold,release,reverse){
+    var q=cp('02.2   |   Gravity at the slot '+d,d,cbin);
+    var t=hold,b=release,l;
+    content(q,'P11',0,d,'Mail slot, empty');
+    if(!reverse){
+        content(q,'P10',0,t-18,'Holding the edge');
+        content(q,'P139',t-18,t-10,'Closer');
+        content(q,'P140',t-10,t-5,'Her finger tips');
+        content(q,'P138',t-5,t,'The final strip of red');
+        content(q,'P12',t,b,'Open hands');
+    }else{
+        content(q,'P12',t,b,'Open hands');
+        content(q,'P10',b,d,'The same letter');
+    }
+    var a=Math.max(0,t-8),z=Math.min(d,t+17);
+    var g=ring(q,"A small light",a,z,627,479,93,GOLD,null,9);
+    add(g);blur(g,13);xform(g,[[a,[550,480]],[z,[1397,483]]],null,0,[[a,0],[t,96],[z,0]]);
+    splash(q,a,z,384,498,GOLD,38);
+    jolt(q,t,5);
+    return q;
+}
+function waitCar(d){
+    if(kit.waiting)return kit.waiting;
+    var q=cp('02.3   |   The long carriage',d,cbin);
+    content(q,"P13",0,d,"Alone / waiting");
+    var window=ad(q,nightTown(d),0,d,'Coast on the glass'),l;
+    scale(window,[100,48]);position(window,[960,300]);op(window,70);
+    var m=sh(q,0,d,"Oblique window / frost");
+    var g=rootv(m);
+    pathInto(g,[[157,5],[481,5],[572,57],[630,115],[631,228],[561,230],[520,195],[450,187],[395,186],[287,352],[157,370]]);
+    pathInto(g,[[701,145],[927,213],[930,495],[701,478]]);
+    pathInto(g,[[1091,241],[1147,260],[1147,520],[1091,514]]);
+    fill(g,"FFFFFF");blur(m,8);cut(q,window,m);
+    exhale(q,11,d-5,580,265,1,.875);
+    var lamps=[[1469,78,83,106],[1512,216,58,80],[1555,315,43,59],[1584,389,34,43],[1609,434,23,31]];
+    for(var i=0;i<lamps.length;i++){
+        var x=lamps[i],start=Math.round(d*.23)+i*5;
+        var k=halo(q,'Switch '+i,0,d,x[0],x[1],x[2],x[3],TEAL,69,[[0,9],[start-1,11],[start,4],[start+6,36],[d,11]]);
+        angle(k,-16);
+    }
+    sweep(q,Math.floor(d*.17),Math.floor(d*.65),true,.87);
+    field(q,0,d,68,[ICE,TEAL,PAPER],1.41,251,190,'Interior / lint');
+    kit.waiting=q;return q;
+}

@@ -1,0 +1,1247 @@
+[
+ {
+  "file": "01_Sorter.blend",
+  "start": 0,
+  "end": 358,
+  "items": 95,
+  "frameRate": 60.0,
+  "scene": "01 | The post office is still open",
+  "alpha": true,
+  "clips": [
+   [
+    0,
+    "01 | Rain shutter"
+   ],
+   [
+    84,
+    "02 | Waiting board"
+   ]
+  ],
+  "assets": [
+   {
+    "name": "P11_Release.png",
+    "packed": true
+   },
+   {
+    "name": "ShipporiMincho-Regular.ttf",
+    "packed": true
+   }
+  ],
+  "verified": true
+ },
+ {
+  "file": "02_Footfall.blend",
+  "start": 958,
+  "end": 1200,
+  "items": 436,
+  "frameRate": 60.0,
+  "scene": "02 | First train. A shoe breaks the signal.",
+  "alpha": false,
+  "clips": [
+   [
+    958,
+    "01   |   From a heel to her shoulder"
+   ]
+  ],
+  "assets": [
+   {
+    "name": "P149_Compartment.png",
+    "packed": true
+   },
+   {
+    "name": "P150_Bulkhead.png",
+    "packed": true
+   },
+   {
+    "name": "P21_Factory.png",
+    "packed": true
+   }
+  ],
+  "verified": true
+ },
+ {
+  "file": "04_Theatre.blend",
+  "start": 2951,
+  "end": 3838,
+  "items": 91,
+  "frameRate": 60.0,
+  "scene": "04 | The little paper theatre",
+  "alpha": false,
+  "clips": [
+   [
+    2951,
+    "A | One revolution"
+   ],
+   [
+    3004,
+    "B | Below the crown"
+   ],
+   [
+    3059,
+    "C | The lamb"
+   ],
+   [
+    3130,
+    "D | Feet above the boards"
+   ],
+   [
+    3168,
+    "E | Chased"
+   ],
+   [
+    3233,
+    "F | Eyes"
+   ],
+   [
+    3283,
+    "G | The lift"
+   ],
+   [
+    3362,
+    "H | Prison"
+   ],
+   [
+    3392,
+    "I | Eclipse"
+   ],
+   [
+    3460,
+    "J | The moon behind the bars"
+   ],
+   [
+    3539,
+    "K | The last sliver"
+   ],
+   [
+    3613,
+    "L | The false sunrise"
+   ],
+   [
+    3681,
+    "M | A turn in the dark"
+   ],
+   [
+    3731,
+    "N | Pinned"
+   ],
+   [
+    3788,
+    "O | Vortex"
+   ]
+  ],
+  "assets": [
+   {
+    "name": "P61_Lamb.png",
+    "packed": true
+   },
+   {
+    "name": "P62_Wolf.png",
+    "packed": true
+   },
+   {
+    "name": "P63_Moon.png",
+    "packed": true
+   },
+   {
+    "name": "P64_Dawn.png",
+    "packed": true
+   },
+   {
+    "name": "P68_Clouds.png",
+    "packed": true
+   }
+  ],
+  "verified": true
+ },
+ {
+  "file": "06_Archive.blend",
+  "start": 4725,
+  "end": 6164,
+  "items": 2702,
+  "frameRate": 60.0,
+  "scene": "06–07   /   Letters for nobody",
+  "alpha": false,
+  "clips": [
+   [
+    4725,
+    "A | Beneath the sun"
+   ],
+   [
+    4946,
+    "B | The address"
+   ],
+   [
+    5057,
+    "C | All at once"
+   ],
+   [
+    5333,
+    "D | The well"
+   ],
+   [
+    5499,
+    "E | A letter falls"
+   ],
+   [
+    5610,
+    "F | Undeliverable"
+   ],
+   [
+    5645,
+    "G | Shutter"
+   ],
+   [
+    5720,
+    "H | Hanging"
+   ],
+   [
+    5776,
+    "I | Spiral"
+   ],
+   [
+    5832,
+    "J | Ink"
+   ],
+   [
+    5887,
+    "K | Six rows of keyholes"
+   ],
+   [
+    5942,
+    "L | A door"
+   ],
+   [
+    5998,
+    "M | Zero"
+   ],
+   [
+    6053,
+    "N | Lock"
+   ],
+   [
+    6108,
+    "O | Refusal"
+   ]
+  ],
+  "assets": [
+   {
+    "name": "ShipporiMincho-Regular.ttf",
+    "packed": true
+   }
+  ],
+  "verified": true
+ },
+ {
+  "file": "06_Depth.blend",
+  "start": 4725,
+  "end": 6164,
+  "items": 2702,
+  "frameRate": 60.0,
+  "scene": "06–07   /   Letters for nobody",
+  "alpha": false,
+  "clips": [
+   [
+    4725,
+    "A | Beneath the sun"
+   ],
+   [
+    4946,
+    "B | The address"
+   ],
+   [
+    5057,
+    "C | All at once"
+   ],
+   [
+    5333,
+    "D | The well"
+   ],
+   [
+    5499,
+    "E | A letter falls"
+   ],
+   [
+    5610,
+    "F | Undeliverable"
+   ],
+   [
+    5645,
+    "G | Shutter"
+   ],
+   [
+    5720,
+    "H | Hanging"
+   ],
+   [
+    5776,
+    "I | Spiral"
+   ],
+   [
+    5832,
+    "J | Ink"
+   ],
+   [
+    5887,
+    "K | Six rows of keyholes"
+   ],
+   [
+    5942,
+    "L | A door"
+   ],
+   [
+    5998,
+    "M | Zero"
+   ],
+   [
+    6053,
+    "N | Lock"
+   ],
+   [
+    6108,
+    "O | Refusal"
+   ]
+  ],
+  "assets": [
+   {
+    "name": "ShipporiMincho-Regular.ttf",
+    "packed": true
+   }
+  ],
+  "verified": true
+ },
+ {
+  "file": "09_Occlusion.blend",
+  "start": 7465,
+  "end": 8240,
+  "items": 365,
+  "frameRate": 60.0,
+  "scene": "09   /   Captive",
+  "alpha": false,
+  "clips": [
+   [
+    7465,
+    "A | Cold light"
+   ],
+   [
+    7519,
+    "B | Engine of a word"
+   ],
+   [
+    7547,
+    "C | Four sides"
+   ],
+   [
+    7629,
+    "D | A face for the word"
+   ],
+   [
+    7687,
+    "E | Four walls give way"
+   ],
+   [
+    7769,
+    "F | Back inside"
+   ],
+   [
+    7867,
+    "G | Letters at my feet"
+   ],
+   [
+    7936,
+    "H | The last grip"
+   ],
+   [
+    7992,
+    "I | The aperture"
+   ],
+   [
+    8049,
+    "J | Braid"
+   ],
+   [
+    8102,
+    "K | No outer edge"
+   ],
+   [
+    8185,
+    "L | Nowhere"
+   ]
+  ],
+  "assets": [
+   {
+    "name": "ShipporiMincho-Regular.ttf",
+    "packed": true
+   }
+  ],
+  "verified": true
+ },
+ {
+  "file": "09_Trefoil.blend",
+  "start": 7465,
+  "end": 8240,
+  "items": 365,
+  "frameRate": 60.0,
+  "scene": "09   /   Captive",
+  "alpha": false,
+  "clips": [
+   [
+    7465,
+    "A | Cold light"
+   ],
+   [
+    7519,
+    "B | Engine of a word"
+   ],
+   [
+    7547,
+    "C | Four sides"
+   ],
+   [
+    7629,
+    "D | A face for the word"
+   ],
+   [
+    7687,
+    "E | Four walls give way"
+   ],
+   [
+    7769,
+    "F | Back inside"
+   ],
+   [
+    7867,
+    "G | Letters at my feet"
+   ],
+   [
+    7936,
+    "H | The last grip"
+   ],
+   [
+    7992,
+    "I | The aperture"
+   ],
+   [
+    8049,
+    "J | Braid"
+   ],
+   [
+    8102,
+    "K | No outer edge"
+   ],
+   [
+    8185,
+    "L | Nowhere"
+   ]
+  ],
+  "assets": [
+   {
+    "name": "ShipporiMincho-Regular.ttf",
+    "packed": true
+   }
+  ],
+  "verified": true
+ },
+ {
+  "file": "10_Anamorph.blend",
+  "start": 8403,
+  "end": 8712,
+  "items": 7,
+  "frameRate": 60.0,
+  "scene": "10   /   In a different light",
+  "alpha": true,
+  "clips": [
+   [
+    8403,
+    "A    Two engravings with a shared edge"
+   ],
+   [
+    8544,
+    "B    A wolf at the door"
+   ],
+   [
+    8573,
+    "C    Bits of mercury"
+   ],
+   [
+    8600,
+    "D    The lift"
+   ],
+   [
+    8640,
+    "E    The moon"
+   ]
+  ],
+  "assets": [],
+  "verified": true
+ },
+ {
+  "file": "10_Highlight.blend",
+  "start": 8712,
+  "end": 9044,
+  "items": 26,
+  "frameRate": 60.0,
+  "scene": "10.B   /   False morning",
+  "alpha": false,
+  "clips": [
+   [
+    8712,
+    "A  |  Orbit"
+   ],
+   [
+    8766,
+    "B  |  Glass"
+   ],
+   [
+    8821,
+    "C  |  White moon"
+   ],
+   [
+    8877,
+    "D  |  Out of sight"
+   ],
+   [
+    8932,
+    "E  |  Revolver"
+   ],
+   [
+    8988,
+    "F  |  Startle"
+   ]
+  ],
+  "assets": [],
+  "verified": true
+ },
+ {
+  "file": "11_Chimes.blend",
+  "start": 9154,
+  "end": 9597,
+  "items": 76,
+  "frameRate": 60.0,
+  "scene": "11.A   /   The melody box",
+  "alpha": false,
+  "clips": [
+   [
+    9154,
+    "A  |  Perforation"
+   ],
+   [
+    9181,
+    "B  |  Pins"
+   ],
+   [
+    9209,
+    "C  |  Keys"
+   ],
+   [
+    9250,
+    "D  |  At the hammer"
+   ],
+   [
+    9299,
+    "E  |  Reel"
+   ],
+   [
+    9320,
+    "F  |  Box"
+   ],
+   [
+    9348,
+    "G  |  Two chambers"
+   ],
+   [
+    9430,
+    "H  |  Name in red"
+   ],
+   [
+    9472,
+    "I  |  Missing in blue"
+   ],
+   [
+    9514,
+    "J  |  The governor"
+   ],
+   [
+    9541,
+    "K  |  What the paper holds"
+   ],
+   [
+    9583,
+    "L  |  Inside a note"
+   ]
+  ],
+  "assets": [],
+  "verified": true
+ },
+ {
+  "file": "11_Cylinder.blend",
+  "start": 9154,
+  "end": 9597,
+  "items": 76,
+  "frameRate": 60.0,
+  "scene": "11.A   /   The melody box",
+  "alpha": false,
+  "clips": [
+   [
+    9154,
+    "A  |  Perforation"
+   ],
+   [
+    9181,
+    "B  |  Pins"
+   ],
+   [
+    9209,
+    "C  |  Keys"
+   ],
+   [
+    9250,
+    "D  |  At the hammer"
+   ],
+   [
+    9299,
+    "E  |  Reel"
+   ],
+   [
+    9320,
+    "F  |  Box"
+   ],
+   [
+    9348,
+    "G  |  Two chambers"
+   ],
+   [
+    9430,
+    "H  |  Name in red"
+   ],
+   [
+    9472,
+    "I  |  Missing in blue"
+   ],
+   [
+    9514,
+    "J  |  The governor"
+   ],
+   [
+    9541,
+    "K  |  What the paper holds"
+   ],
+   [
+    9583,
+    "L  |  Inside a note"
+   ]
+  ],
+  "assets": [],
+  "verified": true
+ },
+ {
+  "file": "11_Parallel.blend",
+  "start": 9597,
+  "end": 10040,
+  "items": 178,
+  "frameRate": 60.0,
+  "scene": "11.B  /  A near miss",
+  "alpha": false,
+  "clips": [
+   [
+    9597,
+    "A  |  Through the puncture"
+   ],
+   [
+    9625,
+    "B  |  Other measure"
+   ],
+   [
+    9652,
+    "C  |  Advancing"
+   ],
+   [
+    9693,
+    "D  |  In between"
+   ],
+   [
+    9725,
+    "E  |  Loose ends"
+   ],
+   [
+    9763,
+    "F  |  Constellation"
+   ],
+   [
+    9791,
+    "G  |  They only seem to meet"
+   ],
+   [
+    9850,
+    "H  |  The empty distance"
+   ],
+   [
+    9873,
+    "I  |  Reach"
+   ],
+   [
+    9916,
+    "J  |  Beyond the glass"
+   ],
+   [
+    9958,
+    "K  |  Faster"
+   ],
+   [
+    9985,
+    "L  |  The last stave"
+   ],
+   [
+    10012,
+    "M  |  Bridge"
+   ]
+  ],
+  "assets": [
+   {
+    "name": "P121_FractureSky.png",
+    "packed": true
+   }
+  ],
+  "verified": true
+ },
+ {
+  "file": "11_Planes.blend",
+  "start": 9597,
+  "end": 10040,
+  "items": 178,
+  "frameRate": 60.0,
+  "scene": "11.B  /  A near miss",
+  "alpha": false,
+  "clips": [
+   [
+    9597,
+    "A  |  Through the puncture"
+   ],
+   [
+    9625,
+    "B  |  Other measure"
+   ],
+   [
+    9652,
+    "C  |  Advancing"
+   ],
+   [
+    9693,
+    "D  |  In between"
+   ],
+   [
+    9725,
+    "E  |  Loose ends"
+   ],
+   [
+    9763,
+    "F  |  Constellation"
+   ],
+   [
+    9791,
+    "G  |  They only seem to meet"
+   ],
+   [
+    9850,
+    "H  |  The empty distance"
+   ],
+   [
+    9873,
+    "I  |  Reach"
+   ],
+   [
+    9916,
+    "J  |  Beyond the glass"
+   ],
+   [
+    9958,
+    "K  |  Faster"
+   ],
+   [
+    9985,
+    "L  |  The last stave"
+   ],
+   [
+    10012,
+    "M  |  Bridge"
+   ]
+  ],
+  "assets": [],
+  "verified": true
+ },
+ {
+  "file": "12_NightPost.blend",
+  "start": 10040,
+  "end": 10926,
+  "items": 185,
+  "frameRate": 60.0,
+  "scene": "12 | The overnight post",
+  "alpha": false,
+  "clips": [
+   [
+    10040,
+    "A / Ignite"
+   ],
+   [
+    10095,
+    "B / Shoe spark"
+   ],
+   [
+    10136,
+    "C / A city"
+   ],
+   [
+    10192,
+    "D / Signal"
+   ],
+   [
+    10220,
+    "E / Crossing"
+   ],
+   [
+    10261,
+    "F / Catenary"
+   ],
+   [
+    10303,
+    "G / Hollow rail"
+   ],
+   [
+    10358,
+    "H / Coupling"
+   ],
+   [
+    10400,
+    "I / Mark"
+   ],
+   [
+    10442,
+    "J / High track"
+   ],
+   [
+    10483,
+    "K / Voltage"
+   ],
+   [
+    10538,
+    "L / Window"
+   ],
+   [
+    10579,
+    "M / Ignition"
+   ],
+   [
+    10635,
+    "N / Express"
+   ],
+   [
+    10691,
+    "O / Night arc"
+   ],
+   [
+    10746,
+    "P / Relays"
+   ],
+   [
+    10788,
+    "Q / Viaduct"
+   ],
+   [
+    10843,
+    "R / Speed"
+   ],
+   [
+    10898,
+    "S / Through"
+   ]
+  ],
+  "assets": [],
+  "verified": true
+ },
+ {
+  "file": "13_Escapement.blend",
+  "start": 10926,
+  "end": 11814,
+  "items": 194,
+  "frameRate": 60.0,
+  "scene": "13 | Dead letter office",
+  "alpha": false,
+  "clips": [
+   [
+    10926,
+    "A | Flight path"
+   ],
+   [
+    10981,
+    "B | Dial"
+   ],
+   [
+    11036,
+    "C | Minute"
+   ],
+   [
+    11092,
+    "D | Rail of light"
+   ],
+   [
+    11147,
+    "E | Imprint"
+   ],
+   [
+    11203,
+    "F | Hidden train"
+   ],
+   [
+    11257,
+    "G | Gear train"
+   ],
+   [
+    11313,
+    "H | Polar axis"
+   ],
+   [
+    11368,
+    "I | The collector"
+   ],
+   [
+    11424,
+    "J | Ninety degrees"
+   ],
+   [
+    11479,
+    "K | Wing"
+   ],
+   [
+    11535,
+    "L | Return by hand"
+   ],
+   [
+    11590,
+    "M | Under the flap"
+   ],
+   [
+    11646,
+    "N | Explosion"
+   ],
+   [
+    11687,
+    "O | Drift"
+   ],
+   [
+    11729,
+    "P | The last blow"
+   ],
+   [
+    11757,
+    "Q | Cut to paper"
+   ]
+  ],
+  "assets": [
+   {
+    "name": "ShipporiMincho-Regular.ttf",
+    "packed": true
+   }
+  ],
+  "verified": true
+ },
+ {
+  "file": "13_Separation.blend",
+  "start": 10926,
+  "end": 11814,
+  "items": 194,
+  "frameRate": 60.0,
+  "scene": "13 | Dead letter office",
+  "alpha": false,
+  "clips": [
+   [
+    10926,
+    "A | Flight path"
+   ],
+   [
+    10981,
+    "B | Dial"
+   ],
+   [
+    11036,
+    "C | Minute"
+   ],
+   [
+    11092,
+    "D | Rail of light"
+   ],
+   [
+    11147,
+    "E | Imprint"
+   ],
+   [
+    11203,
+    "F | Hidden train"
+   ],
+   [
+    11257,
+    "G | Gear train"
+   ],
+   [
+    11313,
+    "H | Polar axis"
+   ],
+   [
+    11368,
+    "I | The collector"
+   ],
+   [
+    11424,
+    "J | Ninety degrees"
+   ],
+   [
+    11479,
+    "K | Wing"
+   ],
+   [
+    11535,
+    "L | Return by hand"
+   ],
+   [
+    11590,
+    "M | Under the flap"
+   ],
+   [
+    11646,
+    "N | Explosion"
+   ],
+   [
+    11687,
+    "O | Drift"
+   ],
+   [
+    11729,
+    "P | The last blow"
+   ],
+   [
+    11757,
+    "Q | Cut to paper"
+   ]
+  ],
+  "assets": [
+   {
+    "name": "ShipporiMincho-Regular.ttf",
+    "packed": true
+   }
+  ],
+  "verified": true
+ },
+ {
+  "file": "14_Mirror.blend",
+  "start": 11935,
+  "end": 12699,
+  "items": 353,
+  "frameRate": 60.0,
+  "scene": "14 | Thin ice",
+  "alpha": false,
+  "clips": [
+   [
+    11935,
+    "A / Last centimetre"
+   ],
+   [
+    12034,
+    "B / Two sides of one surface"
+   ],
+   [
+    12142,
+    "C / Holding her breath"
+   ],
+   [
+    12221,
+    "D / The line outruns her"
+   ],
+   [
+    12368,
+    "E / Silvery ruin"
+   ],
+   [
+    12505,
+    "F / Passage through a missing facet"
+   ],
+   [
+    12605,
+    "G / No answer"
+   ]
+  ],
+  "assets": [
+   {
+    "name": "P117_Mirror.png",
+    "packed": true
+   },
+   {
+    "name": "P118_Window.png",
+    "packed": true
+   },
+   {
+    "name": "P19_Near.png",
+    "packed": true
+   },
+   {
+    "name": "P20_Closed.png",
+    "packed": true
+   },
+   {
+    "name": "P21_Factory.png",
+    "packed": true
+   }
+  ],
+  "verified": true
+ },
+ {
+  "file": "15a_Capillary.blend",
+  "start": 12699,
+  "end": 12803,
+  "items": 77,
+  "frameRate": 60.0,
+  "scene": "15a | Condensation",
+  "alpha": false,
+  "clips": [
+   [
+    12699,
+    "A / Full stop"
+   ]
+  ],
+  "assets": [
+   {
+    "name": "P119_Touch.png",
+    "packed": true
+   },
+   {
+    "name": "P21_Factory.png",
+    "packed": true
+   },
+   {
+    "name": "P54_Close.png",
+    "packed": true
+   },
+   {
+    "name": "P55_Shut.png",
+    "packed": true
+   },
+   {
+    "name": "P56_Lid.png",
+    "packed": true
+   }
+  ],
+  "verified": true
+ },
+ {
+  "file": "15b_Dart.blend",
+  "start": 13319,
+  "end": 13586,
+  "items": 21,
+  "frameRate": 60.0,
+  "scene": "15b | A reply",
+  "alpha": true,
+  "clips": [
+   [
+    13319,
+    "A / Corners"
+   ],
+   [
+    13378,
+    "B / Leading edge"
+   ],
+   [
+    13432,
+    "C / Repeated letter"
+   ],
+   [
+    13502,
+    "D / Try again"
+   ]
+  ],
+  "assets": [
+   {
+    "name": "P119_Touch.png",
+    "packed": true
+   },
+   {
+    "name": "P122_NightSilver.png",
+    "packed": true
+   }
+  ],
+  "verified": true
+ },
+ {
+  "file": "16_Beacons.blend",
+  "start": 13586,
+  "end": 14236,
+  "items": 149,
+  "frameRate": 60.0,
+  "scene": "16 | A quarter of an inch",
+  "alpha": false,
+  "clips": [
+   [
+    13586,
+    "A | From her hand to a single stamp"
+   ]
+  ],
+  "assets": [
+   {
+    "name": "P119_Touch.png",
+    "packed": true
+   },
+   {
+    "name": "P122_NightSilver.png",
+    "packed": true
+   },
+   {
+    "name": "P125_Distance.png",
+    "packed": true
+   }
+  ],
+  "verified": true
+ },
+ {
+  "file": "16_LastFlight.blend",
+  "start": 13586,
+  "end": 14236,
+  "items": 149,
+  "frameRate": 60.0,
+  "scene": "16 | A quarter of an inch",
+  "alpha": false,
+  "clips": [
+   [
+    13586,
+    "A | From her hand to a single stamp"
+   ]
+  ],
+  "assets": [
+   {
+    "name": "P119_Touch.png",
+    "packed": true
+   },
+   {
+    "name": "P122_NightSilver.png",
+    "packed": true
+   },
+   {
+    "name": "P125_Distance.png",
+    "packed": true
+   }
+  ],
+  "verified": true
+ },
+ {
+  "file": "17_Halo.blend",
+  "start": 14692,
+  "end": 15377,
+  "items": 218,
+  "frameRate": 60.0,
+  "scene": "17 | The return of gravity",
+  "alpha": true,
+  "clips": [
+   [
+    14692,
+    "01 | Three windows"
+   ]
+  ],
+  "assets": [],
+  "verified": true
+ }
+]

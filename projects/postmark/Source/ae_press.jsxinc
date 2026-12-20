@@ -1,0 +1,103 @@
+// 16    /    The canal becomes an engraving on her envelope.
+// In this one move we cross four orders of magnitude without changing subjects.
+function cancellingWaves(){
+    var q=cp('16.3    |    Die  /  no service',300,typebin,1500,600,false);
+    var l=sh(q,0,300,'Six broken waves'),g=rootv(l),v=[];
+    var c='381439';
+    for(var j=0;j<6;j++){
+        v=[];
+        for(var i=0;i<=121;i++){
+            var a=i/121;
+            v.push([588+859*a,153+j*59+Math.sin(a*6.57*pi+.2)*20]);
+        }
+        pathInto(g,v,false);
+    }
+    stroke(g,c,10);
+    var date=cancellation(q,0,300,320,300,262,c,c,'終点|00・00');
+    var star1=star(q,'End of line',0,300,318,141,29,c,.244);
+    var star2=star(q,'Start of line',0,300,318,447,19,c,.263);
+    for(i=0;i<2;i++){
+        var rim=ring(q,'Perforation',0,300,320,300,233-i*68,c,4);
+        pen(rootv(rim),0,17+i*7,(i?227:48));
+    }
+    softedge(adjust(q,'Dry stamp',0,300),2.37,12);
+    return q;
+}
+function stationReturn(q){
+    step='16 / stamp';
+    var b=885,a=593,stampPx=95.6;
+    // All the art stays in its own resolution, linked to a single moving anchor.
+    var master=ctrl(q,'From 1700 metres to the palm of one hand',a,b,[1225,251]);
+    var pos=[],z=[],spin=[],i,f,j,tr,tl,bl,br,mid,size,x,y;
+    for(i=a;i<=649;i++){
+        tl=sampleCamera(D.works,i,3);tr=sampleCamera(D.works,i,4);
+        bl=sampleCamera(D.works,i,5);br=sampleCamera(D.works,i,6);
+        x=(tl[0]+tr[0]+bl[0]+br[0])*.25;y=(tl[1]+tr[1]+bl[1]+br[1])*.25;
+        size=(tr[0]-tl[0]+br[0]-bl[0])*.5;
+        pos.push([i,[x,y]]);z.push([i,100*size/stampPx]);
+        spin.push([i,Math.atan2(tr[1]-tl[1],tr[0]-tl[0])*180/pi]);
+    }
+    // A logarithmic zoom. The pulse at 663 stamps the city, 761 stamps the words.
+    var pk=[[649,[x,y]],[662,[974,523],'drift'],[690,[1139,481]],[728,[1380,322],'soft'],[762,[1454,250]],[804,[1447,261]],[874,[1454,247]],[885,[1463,241]]];
+    var zk=[[649,size],[663,1306,'soft'],[696,446,'drift'],[737,149,'brake'],[764,119.4],[810,117.6],[885,123.1]];
+    var rk=[[649,spin[spin.length-1][1]],[662,-.1,'soft'],[692,-4.18],[733,1.26,'soft'],[761,-.37],[805,.46],[885,-.88]];
+    for(f=650;f<=885;f+=1){
+        pos.push([f,motionAmount(f,pk)]);z.push([f,100*motionAmount(f,zk)/stampPx]);spin.push([f,motionAmount(f,rk)]);
+    }
+    xform(master,pos,z,spin);
+    // Two planes lock on the edge of every feather, including the last flight of the letter.
+    var env=ad(q,'P03',604,b,'The original envelope');
+    xform(env,[836,470.5],100,0,[[604,0,'launch'],[629,41],[637,100]]);tie(env,master);
+    var shadow=ad(q,'P120',613,b,'Thin gum   /   0.4 mm');
+    xform(shadow,[1224.1,253.1],100*stampPx/1254,0,[[613,0],[636,56]]);
+    solidInk(shadow,'471641');blur(shadow,14);tie(shadow,master);
+    var ink=ad(q,'P120',a,b,'The town in miniature');
+    xform(ink,[1225,251],100*stampPx/1254,0,[[a,0,'launch'],[618,33],[628,79],[633,100]]);
+    dye(ink,'0D0A44','9DDBFF',[[a,93],[610,61],[631,3],[670,0]]);
+    setFX(ink,'CC Light Sweep','Paper grain / skylight',
+        [[1,[[615,[-160,784],'soft'],[690,[1697,456]]]],[2,19],[4,231],[5,31],[6,22],[7,1.17]]);
+    tie(ink,master);
+    var star0=star(q,'Last star in the sky',618,691,1203.73,221.11,11,PAPER,.058,.89,.89);
+    xform(star0,null,[[618,7,'drift'],[633,87],[690,0]],[[618,0],[653,93],[691,130]],[[618,0],[634,89],[684,0]]);
+    add(star0);tie(star0,master);
+    var w=ad(q,cancellingWaves(),663,b,'Postmark  /  midnight',31);
+    xform(w,[1202,263],12.1,-12.4,[[663,98],[665,80],[677,86]]);
+    w.blendingMode=BlendingMode.MULTIPLY;tie(w,master);
+    var destination=type(q,'Destination',693,b,'神様へ',841,322,58,'39103A',{gap:11,line:['290B37',.78]});
+    destination.blendingMode=BlendingMode.MULTIPLY;tie(destination,master);
+    var end=ad(q,postmarkAddress('Return','宛先不明','B10137',true),761,b,'Stamped  /   undeliverable');
+    xform(end,[[761,[858,516],'brake'],[768,[855,520]]],[[761,49,'brake'],[768,45.4]],-1,[[761,99],[771,90]]);
+    end.blendingMode=BlendingMode.MULTIPLY;tie(end,master);
+    softedge(end,2.6,12);
+    var impression=ad(q,postmarkAddress('Return','宛先不明','B10137',true),757,769,'A shadow arriving from overhead');
+    solidInk(impression,'69002D');blur(impression,[[757,38],[769,18]]);
+    xform(impression,[855,517],[[757,113],[761,53,'brake'],[768,45]],-1,[[757,0],[761,29],[769,0]]);
+    tie(impression,master);
+    // A travelling shadow between two pools of station light.
+    var over=block(q,'Midnight / passing under a girder',714,b,960,540,781,2911,'120838');
+    xform(over,[[714,[2642,518]],[803,[922,618]],[885,[-663,614]]],null,22,
+         [[714,0],[755,31],[787,24],[845,49],[885,0]]);
+    blur(over,171);
+    var edge=halo(q,'Warm sweep / off the carriage',771,b,1620,336,161,796,'ED2672',191,13);
+    xform(edge,[[771,[1740,251]],[885,[-320,612]]],null,21,[[771,0],[820,16],[885,0]]);
+    // Two small impacts preserve the size change and the pin register.
+    shutter(q,663,12,[960,540],9,1);
+    shutter(q,761,18,[960,540],15,-1);
+    zoomSmear(q,682,695,1037,487,8,true);
+    zoomSmear(q,695,714,1134,464,9,false);
+    mark(q,633,'The size of a postage stamp');
+    mark(q,663,'Midnight');mark(q,761,'宛先不明');
+}
+function lostWing(){
+    var q=shot('16','廃線   /   THE LAST FLIGHT',885);
+    step='16 / water';
+    longFlight(q);
+    mark(q,0,'Canal');mark(q,142,'The bridge');mark(q,190,'One bell');
+    mark(q,219,'Lift');mark(q,335,'Flight');
+    mark(q,441,'Overtake');mark(q,500,'No sky');mark(q,581,'A halo');
+    stationReturn(q);
+    vignette(q,0,885,27);
+    bloom(adjust(q,'Starlight on emulsion',0,885),27,195,[[0,.204],[175,.193],[229,.045],[314,.041],[369,.064],[421,.115],[574,.21],[643,.07],[753,.19]]);
+    grain(q,0,885,1.12);
+    return q;
+}

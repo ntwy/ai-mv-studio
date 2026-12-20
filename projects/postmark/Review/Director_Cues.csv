@@ -1,0 +1,96 @@
+﻿chapter,title,master,tc,chapter_frame,moment,comp,blender,blender_frame,plate,media_frame,camera,ae_function,ae_modules,chapter_art
+1,宛先,0,00:00:00,0,章首,01    宛先   /   WHO IS MISSING,01_Sorter.blend,0,01_Sorter.mov,0,01 | Rain shutter,address,address,P01 P02 P03 P04 P11 P21 P120 P132
+1,宛先,83,00:01:23,83,第一行字,01    宛先   /   WHO IS MISSING,01_Sorter.blend,83,01_Sorter.mov,83,01 | Rain shutter,address,address,P01 P02 P03 P04 P11 P21 P120 P132
+1,宛先,405,00:06:45,405,低头读信,01    宛先   /   WHO IS MISSING,,,,,,address,address,P01 P02 P03 P04 P11 P21 P120 P132
+1,宛先,684,00:11:24,684,机械翻牌,01    宛先   /   WHO IS MISSING,01_Sorter.blend,84,01_Sorter.mov,84,02 | Waiting board,address,address,P01 P02 P03 P04 P11 P21 P120 P132
+2,投函,958,00:15:58,0,章首,02    投函   /   INTO THE BOX,02_Footfall.blend,958,02_Footfall.mov,0,01   |   From a heel to her shoulder,posting,posting,P09 P10 P11 P12 P13 P14 P15 P18 P21 P53 P137 P138 P139 P140
+2,投函,1009,00:16:49,51,鞋跟破水,02    投函   /   INTO THE BOX,02_Footfall.blend,1009,02_Footfall.mov,51,01   |   From a heel to her shoulder,posting,posting,P09 P10 P11 P12 P13 P14 P15 P18 P21 P53 P137 P138 P139 P140
+2,投函,1025,00:17:05,67,前掌接触,02    投函   /   INTO THE BOX,02_Footfall.blend,1025,02_Footfall.mov,67,01   |   From a heel to her shoulder,posting,posting,P09 P10 P11 P12 P13 P14 P15 P18 P21 P53 P137 P138 P139 P140
+2,投函,1097,00:18:17,139,第二次落脚,02    投函   /   INTO THE BOX,02_Footfall.blend,1097,02_Footfall.mov,139,01   |   From a heel to her shoulder,posting,posting,P09 P10 P11 P12 P13 P14 P15 P18 P21 P53 P137 P138 P139 P140
+2,投函,1117,00:18:37,159,背影,02    投函   /   INTO THE BOX,02_Footfall.blend,1117,02_Footfall.mov,159,01   |   From a heel to her shoulder,posting,posting,P09 P10 P11 P12 P13 P14 P15 P18 P21 P53 P137 P138 P139 P140
+2,投函,1199,00:19:59,241,对焦投递口,02    投函   /   INTO THE BOX,02_Footfall.blend,1199,02_Footfall.mov,241,01   |   From a heel to her shoulder,posting,posting,P09 P10 P11 P12 P13 P14 P15 P18 P21 P53 P137 P138 P139 P140
+2,投函,1246,00:20:46,288,手环,02    投函   /   INTO THE BOX,,,,,,posting,posting,P09 P10 P11 P12 P13 P14 P15 P18 P21 P53 P137 P138 P139 P140
+2,投函,1550,00:25:50,592,信封的台阶,02    投函   /   INTO THE BOX,,,,,,posting,posting,P09 P10 P11 P12 P13 P14 P15 P18 P21 P53 P137 P138 P139 P140
+3,子羊,2065,00:34:25,0,章首,03    子羊   /   A RUN IN THE MARGIN,,,,,,firstDance,dance,P14 P18 P61 P62 P63 P64 P65 P67 P68
+3,子羊,2220,00:37:00,155,邮票上的羊,03    子羊   /   A RUN IN THE MARGIN,,,,,,firstDance,dance,P14 P18 P61 P62 P63 P64 P65 P67 P68
+3,子羊,2680,00:44:40,615,黑色的满月,03    子羊   /   A RUN IN THE MARGIN,,,,,,firstDance,dance,P14 P18 P61 P62 P63 P64 P65 P67 P68
+4,旋转剧场,2951,00:49:11,0,章首,04    嘘   /   MERRY-GO-ROUND,04_Theatre.blend,2951,04_Theatre.mov,0,A | One revolution,secondDance,dance theatre,P18 P29 P61 P62 P63 P64 P65 P67 P68
+4,旋转剧场,3260,00:54:20,309,眼睛,04    嘘   /   MERRY-GO-ROUND,04_Theatre.blend,3260,04_Theatre.mov,309,F | Eyes,secondDance,dance theatre,P18 P29 P61 P62 P63 P64 P65 P67 P68
+4,旋转剧场,3313,00:55:13,362,竖杆,04    嘘   /   MERRY-GO-ROUND,04_Theatre.blend,3313,04_Theatre.mov,362,G | The lift,secondDance,dance theatre,P18 P29 P61 P62 P63 P64 P65 P67 P68
+4,旋转剧场,3349,00:55:49,398,眨眼,04    嘘   /   MERRY-GO-ROUND,04_Theatre.blend,3349,04_Theatre.mov,398,G | The lift,secondDance,dance theatre,P18 P29 P61 P62 P63 P64 P65 P67 P68
+4,旋转剧场,3795,01:03:15,844,转盘收拢,04    嘘   /   MERRY-GO-ROUND,04_Theatre.blend,3795,04_Theatre.mov,844,O | Vortex,secondDance,dance theatre,P18 P29 P61 P62 P63 P64 P65 P67 P68
+5,满月,3838,01:03:58,0,章首,05    満月   /   TEAR AT THE PERFORATION,,,,,,thirdDance,dance tear,P18 P29 P54 P55 P56 P61 P62 P63 P64 P65 P67 P68
+5,满月,4451,01:14:11,613,瞳孔里的月亮,05    満月   /   TEAR AT THE PERFORATION,,,,,,thirdDance,dance tear,P18 P29 P54 P55 P56 P61 P62 P63 P64 P65 P67 P68
+5,满月,4724,01:18:44,886,坠落前一帧,05    満月   /   TEAR AT THE PERFORATION,,,,,,thirdDance,dance tear,P18 P29 P54 P55 P56 P61 P62 P63 P64 P65 P67 P68
+6,失重,4725,01:18:45,0,章首,06    無重力   /   FALLING,06_Archive.blend,4725,06_Archive.mov,0,A | Beneath the sun,gravity,projection gravity,P05 P06 P07 P71 P72 P78 P158 P159 P160 P162 P163 P164 P165 P166 P167 P168 P169
+6,失重,4946,01:22:26,221,收信人,06    無重力   /   FALLING,06_Archive.blend,4946,06_Archive.mov,221,B | The address,gravity,projection gravity,P05 P06 P07 P71 P72 P78 P158 P159 P160 P162 P163 P164 P165 P166 P167 P168 P169
+6,失重,5166,01:26:06,441,指尖还在纸上,06    無重力   /   FALLING,06_Archive.blend,5166,06_Archive.mov,441,C | All at once,gravity,projection gravity,P05 P06 P07 P71 P72 P78 P158 P159 P160 P162 P163 P164 P165 P166 P167 P168 P169
+6,失重,5167,01:26:07,442,信脱手,06    無重力   /   FALLING,06_Archive.blend,5167,06_Archive.mov,442,C | All at once,gravity,projection gravity,P05 P06 P07 P71 P72 P78 P158 P159 P160 P162 P163 P164 P165 P166 P167 P168 P169
+6,失重,5172,01:26:12,447,手追上去,06    無重力   /   FALLING,06_Archive.blend,5172,06_Archive.mov,447,C | All at once,gravity,projection gravity,P05 P06 P07 P71 P72 P78 P158 P159 P160 P162 P163 P164 P165 P166 P167 P168 P169
+6,失重,5191,01:26:31,466,伸到最远,06    無重力   /   FALLING,06_Archive.blend,5191,06_Archive.mov,466,C | All at once,gravity,projection gravity,P05 P06 P07 P71 P72 P78 P158 P159 P160 P162 P163 P164 P165 P166 P167 P168 P169
+6,失重,5333,01:28:53,608,剪影,06    無重力   /   FALLING,06_Archive.blend,5333,06_Archive.mov,608,D | The well,gravity,projection gravity,P05 P06 P07 P71 P72 P78 P158 P159 P160 P162 P163 P164 P165 P166 P167 P168 P169
+7,退回,5610,01:33:30,0,章首,07    返送   /   RETURNED TO SENDER,06_Archive.blend,5610,06_Archive.mov,885,F | Undeliverable,returned,projection gravity return,P02 P04 P10 P11 P12 P13 P21 P29 P76 P77 P120 P132 P141 P142 P143 P145 P146 P147
+7,退回,6108,01:41:48,498,拒收,07    返送   /   RETURNED TO SENDER,06_Archive.blend,6108,06_Archive.mov,1383,O | Refusal,returned,projection gravity return,P02 P04 P10 P11 P12 P13 P21 P29 P76 P77 P120 P132 P141 P142 P143 P145 P146 P147
+7,退回,6387,01:46:27,777,投递口,07    返送   /   RETURNED TO SENDER,,,,,,returned,projection gravity return,P02 P04 P10 P11 P12 P13 P21 P29 P76 P77 P120 P132 P141 P142 P143 P145 P146 P147
+8,红印,6497,01:48:17,0,章首,08    赤い印   /   The bell that never rings,,,,,,redStamp,projection dance bells unwind,P03 P18 P22 P80 P81 P82 P83 P84 P85 P86 P87 P88 P120
+8,红印,6758,01:52:38,261,红印与字,08    赤い印   /   The bell that never rings,,,,,,redStamp,projection dance bells unwind,P03 P18 P22 P80 P81 P82 P83 P84 P85 P86 P87 P88 P120
+8,红印,7381,02:03:01,884,回环前一帧,08    赤い印   /   The bell that never rings,,,,,,redStamp,projection dance bells unwind,P03 P18 P22 P80 P81 P82 P83 P84 P85 P86 P87 P88 P120
+9,轮回,7382,02:03:02,0,章首,09    輪廻   /   I am inside the letter,,,,,,knot,projection dance unwind gravity knot infinity,P18 P22 P89 P90 P91 P92 P93 P94
+9,轮回,7465,02:04:25,83,三叶结开场,09    輪廻   /   I am inside the letter,09_Trefoil.blend,7465,09_Trefoil.mov,0,A | Cold light,knot,projection dance unwind gravity knot infinity,P18 P22 P89 P90 P91 P92 P93 P94
+9,轮回,8137,02:15:37,755,俯视轨道,09    輪廻   /   I am inside the letter,09_Trefoil.blend,8137,09_Trefoil.mov,672,K | No outer edge,knot,projection dance unwind gravity knot infinity,P18 P22 P89 P90 P91 P92 P93 P94
+10,掌心,8269,02:17:49,0,章首,10    手紙を映   /   A false light,,,,,,falseLight,projection dance gravity vox menagerie wards halo,P61 P62 P94 P95 P96 P97 P98 P99 P100 P101 P102 P103 P104 P105 P106
+10,掌心,8403,02:20:03,134,掌心里的羊,10    手紙を映   /   A false light,10_Anamorph.blend,8403,10_Anamorph.mov,0,A    Two engravings with a shared edge,falseLight,projection dance gravity vox menagerie wards halo,P61 P62 P94 P95 P96 P97 P98 P99 P100 P101 P102 P103 P104 P105 P106
+10,掌心,8468,02:21:08,199,绕过投影面,10    手紙を映   /   A false light,10_Anamorph.blend,8468,10_Anamorph.mov,65,A    Two engravings with a shared edge,falseLight,projection dance gravity vox menagerie wards halo,P61 P62 P94 P95 P96 P97 P98 P99 P100 P101 P102 P103 P104 P105 P106
+10,掌心,8544,02:22:24,275,狼,10    手紙を映   /   A false light,10_Anamorph.blend,8544,10_Anamorph.mov,141,B    A wolf at the door,falseLight,projection dance gravity vox menagerie wards halo,P61 P62 P94 P95 P96 P97 P98 P99 P100 P101 P102 P103 P104 P105 P106
+10,掌心,8712,02:25:12,443,无影灯,10    手紙を映   /   A false light,10_Highlight.blend,8712,10_Highlight.mov,0,A  |  Orbit,falseLight,projection dance gravity vox menagerie wards halo,P61 P62 P94 P95 P96 P97 P98 P99 P100 P101 P102 P103 P104 P105 P106
+10,掌心,9043,02:30:43,774,被光刺痛,10    手紙を映   /   A false light,10_Highlight.blend,9043,10_Highlight.mov,331,F  |  Startle,falseLight,projection dance gravity vox menagerie wards halo,P61 P62 P94 P95 P96 P97 P98 P99 P100 P101 P102 P103 P104 P105 P106
+11,平行,9154,02:32:34,0,章首,11    平行   /   Two measures,11_Cylinder.blend,9154,11_Cylinder.mov,0,A  |  Perforation,parallelTime,projection gravity cylinder beat staves reach,P108 P109 P110 P111 P112
+11,平行,9181,02:33:01,27,铜钉,11    平行   /   Two measures,11_Cylinder.blend,9181,11_Cylinder.mov,27,B  |  Pins,parallelTime,projection gravity cylinder beat staves reach,P108 P109 P110 P111 P112
+11,平行,9244,02:34:04,90,簧片和光,11    平行   /   Two measures,11_Cylinder.blend,9244,11_Cylinder.mov,90,C  |  Keys,parallelTime,projection gravity cylinder beat staves reach,P108 P109 P110 P111 P112
+11,平行,9597,02:39:57,443,穿过针孔,11    平行   /   Two measures,11_Parallel.blend,9597,11_Clouds.mov,0,A  |  Through the puncture,parallelTime,projection gravity cylinder beat staves reach,P108 P109 P110 P111 P112
+11,平行,9799,02:43:19,645,双螺旋,11    平行   /   Two measures,11_Parallel.blend,9799,11_Clouds.mov,202,G  |  They only seem to meet,parallelTime,projection gravity cylinder beat staves reach,P108 P109 P110 P111 P112
+12,夜间飞行,10040,02:47:20,0,章首,12    夜間飛行   /   NIGHT POST,12_NightPost.blend,10040,12_Rail.mov,0,A / Ignite,nightPost,rail,P03 P05 P06 P07 P10 P11 P12 P14 P166
+12,夜间飞行,10162,02:49:22,122,车头的信号,12    夜間飛行   /   NIGHT POST,12_NightPost.blend,10162,12_Rail.mov,122,C / A city,nightPost,rail,P03 P05 P06 P07 P10 P11 P12 P14 P166
+12,夜间飞行,10521,02:55:21,481,列车井,12    夜間飛行   /   NIGHT POST,12_NightPost.blend,10521,12_Rail.mov,481,K / Voltage,nightPost,rail,P03 P05 P06 P07 P10 P11 P12 P14 P166
+12,夜间飞行,10898,03:01:38,858,迎面驶来,12    夜間飛行   /   NIGHT POST,12_NightPost.blend,10898,12_Rail.mov,858,S / Through,nightPost,rail,P03 P05 P06 P07 P10 P11 P12 P14 P166
+13,查无此人,10926,03:02:06,0,章首,13    宛先不明   /   THE WATCH,13_Escapement.blend,10926,13_Escapement.mov,0,A | Flight path,noAddress,projection rail clock,P27 P28 P29 P30 P57 P58 P59
+13,查无此人,10952,03:02:32,26,纸上的地址,13    宛先不明   /   THE WATCH,13_Escapement.blend,10952,13_Escapement.mov,26,A | Flight path,noAddress,projection rail clock,P27 P28 P29 P30 P57 P58 P59
+13,查无此人,11092,03:04:52,166,齿轮与「先」,13    宛先不明   /   THE WATCH,13_Escapement.blend,11092,13_Escapement.mov,166,D | Rail of light,noAddress,projection rail clock,P27 P28 P29 P30 P57 P58 P59
+13,查无此人,11433,03:10:33,507,退件章,13    宛先不明   /   THE WATCH,13_Escapement.blend,11433,13_Escapement.mov,507,J | Ninety degrees,noAddress,projection rail clock,P27 P28 P29 P30 P57 P58 P59
+13,查无此人,11757,03:15:57,831,退回手中,13    宛先不明   /   THE WATCH,13_Escapement.blend,11757,13_Escapement.mov,831,Q | Cut to paper,noAddress,projection rail clock,P27 P28 P29 P30 P57 P58 P59
+14,薄冰,11814,03:16:54,0,章首,14    薄氷   /   THE GLASS,,,,,,thinIce,projection gravity glass,P28 P58 P59 P113 P114 P115 P116 P151 P152 P153 P155 P156 P157
+14,薄冰,11935,03:18:55,121,镜前,14    薄氷   /   THE GLASS,14_Mirror.blend,11935,14_Mirror.mov,0,A / Last centimetre,thinIce,projection gravity glass,P28 P58 P59 P113 P114 P115 P116 P151 P152 P153 P155 P156 P157
+14,薄冰,12005,03:20:05,191,第一声钟,14    薄氷   /   THE GLASS,14_Mirror.blend,12005,14_Mirror.mov,70,A / Last centimetre,thinIce,projection gravity glass,P28 P58 P59 P113 P114 P115 P116 P151 P152 P153 P155 P156 P157
+14,薄冰,12256,03:24:16,442,眼睑,14    薄氷   /   THE GLASS,14_Mirror.blend,12256,14_Mirror.mov,321,D / The line outruns her,thinIce,projection gravity glass,P28 P58 P59 P113 P114 P115 P116 P151 P152 P153 P155 P156 P157
+14,薄冰,12447,03:27:27,633,破碎前一帧,14    薄氷   /   THE GLASS,14_Mirror.blend,12447,14_Mirror.mov,512,E / Silvery ruin,thinIce,projection gravity glass,P28 P58 P59 P113 P114 P115 P116 P151 P152 P153 P155 P156 P157
+14,薄冰,12448,03:27:28,634,窗碎,14    薄氷   /   THE GLASS,14_Mirror.blend,12448,14_Mirror.mov,513,E / Silvery ruin,thinIce,projection gravity glass,P28 P58 P59 P113 P114 P115 P116 P151 P152 P153 P155 P156 P157
+14,薄冰,12477,03:27:57,663,碎片散开,14    薄氷   /   THE GLASS,14_Mirror.blend,12477,14_Mirror.mov,542,E / Silvery ruin,thinIce,projection gravity glass,P28 P58 P59 P113 P114 P115 P116 P151 P152 P153 P155 P156 P157
+14,薄冰,12524,03:28:44,710,碎片落向空座,14    薄氷   /   THE GLASS,14_Mirror.blend,12524,14_Mirror.mov,589,F / Passage through a missing facet,thinIce,projection gravity glass,P28 P58 P59 P113 P114 P115 P116 P151 P152 P153 P155 P156 P157
+15,回信,12699,03:31:39,0,章首,15    返事   /   BY THE SAME HAND,15a_Capillary.blend,12699,15_Capillary.mov,0,A / Full stop,theReply,projection gravity nib reply,P16 P17 P21 P121 P126
+15,回信,12723,03:32:03,24,泪珠折射,15    返事   /   BY THE SAME HAND,15a_Capillary.blend,12723,15_Capillary.mov,24,A / Full stop,theReply,projection gravity nib reply,P16 P17 P21 P121 P126
+15,回信,12742,03:32:22,43,接触纸面,15    返事   /   BY THE SAME HAND,15a_Capillary.blend,12742,15_Capillary.mov,43,A / Full stop,theReply,projection gravity nib reply,P16 P17 P21 P121 P126
+15,回信,12803,03:33:23,104,写下「神」,15    返事   /   BY THE SAME HAND,,,,,,theReply,projection gravity nib reply,P16 P17 P21 P121 P126
+15,回信,12890,03:34:50,191,谁来保护神明,15    返事   /   BY THE SAME HAND,,,,,,theReply,projection gravity nib reply,P16 P17 P21 P121 P126
+15,回信,13005,03:36:45,306,回信,15    返事   /   BY THE SAME HAND,,,,,,theReply,projection gravity nib reply,P16 P17 P21 P121 P126
+15,回信,13141,03:39:01,442,写下「逃」,15    返事   /   BY THE SAME HAND,,,,,,theReply,projection gravity nib reply,P16 P17 P21 P121 P126
+15,回信,13217,03:40:17,518,落款,15    返事   /   BY THE SAME HAND,,,,,,theReply,projection gravity nib reply,P16 P17 P21 P121 P126
+15,回信,13319,03:41:59,620,起折,15    返事   /   BY THE SAME HAND,15b_Dart.blend,13319,15_Dart.mov,0,A / Corners,theReply,projection gravity nib reply,P16 P17 P21 P121 P126
+15,回信,13502,03:45:02,803,机翼,15    返事   /   BY THE SAME HAND,15b_Dart.blend,13502,15_Dart.mov,183,D / Try again,theReply,projection gravity nib reply,P16 P17 P21 P121 P126
+16,废线,13586,03:46:26,0,章首,16    廃線   /   THE LAST FLIGHT,16_LastFlight.blend,13586,16_LastFlight.mov,0,A | From her hand to a single stamp,lostWing,projection gravity flight press,P03 P120
+16,废线,13692,03:48:12,106,夜车下方,16    廃線   /   THE LAST FLIGHT,16_LastFlight.blend,13692,16_LastFlight.mov,106,A | From her hand to a single stamp,lostWing,projection gravity flight press,P03 P120
+16,废线,13917,03:51:57,331,飞进纸云,16    廃線   /   THE LAST FLIGHT,16_LastFlight.blend,13917,16_LastFlight.mov,331,A | From her hand to a single stamp,lostWing,projection gravity flight press,P03 P120
+16,废线,14167,03:56:07,581,光环,16    廃線   /   THE LAST FLIGHT,16_LastFlight.blend,14167,16_LastFlight.mov,581,A | From her hand to a single stamp,lostWing,projection gravity flight press,P03 P120
+16,废线,14219,03:56:59,633,天空只有一枚邮票大,16    廃線   /   THE LAST FLIGHT,16_LastFlight.blend,14219,16_LastFlight.mov,633,A | From her hand to a single stamp,lostWing,projection gravity flight press,P03 P120
+16,废线,14235,03:57:15,649,飞行底片尾帧,16    廃線   /   THE LAST FLIGHT,16_LastFlight.blend,14235,16_LastFlight.mov,649,A | From her hand to a single stamp,lostWing,projection gravity flight press,P03 P120
+16,废线,14249,03:57:29,663,午夜,16    廃線   /   THE LAST FLIGHT,,,,,,lostWing,projection gravity flight press,P03 P120
+16,废线,14347,03:59:07,761,宛先不明,16    廃線   /   THE LAST FLIGHT,,,,,,lostWing,projection gravity flight press,P03 P120
+17,终点,14471,04:01:11,0,章首,17    終点   /   NO FURTHER SERVICE,,,,,,lastStop,projection gravity press terminus endband tail,P01 P02 P04 P21 P120 P123 P124 P127 P128 P129 P130 P131 P132 P133
+17,终点,14563,04:02:43,92,抬眼,17    終点   /   NO FURTHER SERVICE,,,,,,lastStop,projection gravity press terminus endband tail,P01 P02 P04 P21 P120 P123 P124 P127 P128 P129 P130 P131 P132 P133
+17,终点,14663,04:04:23,192,信号映入瞳孔,17    終点   /   NO FURTHER SERVICE,,,,,,lastStop,projection gravity press terminus endband tail,P01 P02 P04 P21 P120 P123 P124 P127 P128 P129 P130 P131 P132 P133
+17,终点,14692,04:04:52,221,同一个座位,17    終点   /   NO FURTHER SERVICE,17_Halo.blend,14692,17_Halo.mov,0,01 | Three windows,lastStop,projection gravity press terminus endband tail,P01 P02 P04 P21 P120 P123 P124 P127 P128 P129 P130 P131 P132 P133
+17,终点,14802,04:06:42,331,片名,17    終点   /   NO FURTHER SERVICE,17_Halo.blend,14802,17_Halo.mov,110,01 | Three windows,lastStop,projection gravity press terminus endband tail,P01 P02 P04 P21 P120 P123 P124 P127 P128 P129 P130 P131 P132 P133
+17,终点,15105,04:11:45,634,最后一声钟前,17    終点   /   NO FURTHER SERVICE,17_Halo.blend,15105,17_Halo.mov,413,01 | Three windows,lastStop,projection gravity press terminus endband tail,P01 P02 P04 P21 P120 P123 P124 P127 P128 P129 P130 P131 P132 P133
+17,终点,15106,04:11:46,635,光环碎裂,17    終点   /   NO FURTHER SERVICE,17_Halo.blend,15106,17_Halo.mov,414,01 | Three windows,lastStop,projection gravity press terminus endband tail,P01 P02 P04 P21 P120 P123 P124 P127 P128 P129 P130 P131 P132 P133
+17,终点,15138,04:12:18,667,低头,17    終点   /   NO FURTHER SERVICE,17_Halo.blend,15138,17_Halo.mov,446,01 | Three windows,lastStop,projection gravity press terminus endband tail,P01 P02 P04 P21 P120 P123 P124 P127 P128 P129 P130 P131 P132 P133
+17,终点,15392,04:16:32,921,停驶,17    終点   /   NO FURTHER SERVICE,,,,,,lastStop,projection gravity press terminus endband tail,P01 P02 P04 P21 P120 P123 P124 P127 P128 P129 P130 P131 P132 P133
+17,终点,15545,04:19:05,1074,最后一帧,17    終点   /   NO FURTHER SERVICE,,,,,,lastStop,projection gravity press terminus endband tail,P01 P02 P04 P21 P120 P123 P124 P127 P128 P129 P130 P131 P132 P133

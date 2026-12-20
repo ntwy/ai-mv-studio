@@ -1,0 +1,100 @@
+// The chase lamp, orbit and travelling type are on different depth planes.
+function reelsOfType(q){
+    var i,h,t,l,p,x,y;
+    var key=cp('09.D    |    Two banks of type',221,cbin);
+    var entries=[['輪',0,247,323,318],['廻',35,317,649,332],['の',55,434,895,152],
+                 ['終',80,1413,269,244],['着',108,1507,546,233],['駅',136,1598,833,240]];
+    // Split the two words across the knots. More than one cut occurs under the same screen text.
+    for(i=0;i<entries.length;i++){
+        var row=entries[i],side=i<3?-1:1;
+        var c=row[0];
+        t=row[1];x=row[2];y=row[3];var z=row[4],r=side*(7+.74*i);
+        var master=ctrl(key,'Mobile type   /   '+c,t,221,[x,y]);
+        var grip=block(key,'Stock',t,221,x,y,z*1.086,z*1.097,i===1?'9F173F':'160A30');
+        tie(grip,master);
+        op(grip,i<3?91:87);
+        scale(grip,[[t,[16,100],'brake'],[t+13,[100,100]]]);
+        var ink=i<3?PAPER:ICE;
+        l=type(key,c+'   /   shadow key',t,221,c,x+5,y+7,z,RED,{line:[INK,3]});
+        tie(l,master);
+        l=type(key,c,t,221,c,x,y,z,ink,{line:[INK,2.7]});tie(l,master);
+        var star0=star(key,'In the margin',t+3,221,x+z*.529*side,y+.477*z,19,GOLD,.112,1,1.13);
+        tie(star0,master);
+        xform(master,[[t,[x+451*side,y-327],'brake'],[t+17,[x,y]],[177,[x-54*side,y-18],'launch'],[221,[x+748*side,y+158*side]]],
+           [[t,211,'brake'],[t+18,100],[180,92,'launch'],[221,126]],
+           [[t,-51*side,'brake'],[t+22,r],[180,r*.563,'launch'],[221,41*side]]);
+    }
+    var layer=ad(q,key,637,858,'Sung title    /   arranged around the knot');
+    var a=ad(q,'Knot',637,858,'Passing through the ink',554);
+    holdOut(q,a,'Loops',637,858,554,2,'In front of the type');op(a,[[637,22],[668,27],[714,12],[785,9],[833,33],[858,0]]);
+    var band=cp('09.E    |    Debris on the orbital plane',218,cbin),n;
+    for(i=0;i<2;i++){
+        var v=sh(band,0,218,'Celestial latitude '+(i+1));var g=rootv(v);
+        for(var j=0;j<126;j++){
+            if(j%7===0)continue;
+            var theta=2*pi*j/126;
+            var r1=996+93*i;
+            var r2=r1-14-(j%6===0?55:0);
+            pathInto(g,[[r1*Math.cos(theta),r1*Math.sin(theta)],[r2*Math.cos(theta),r2*Math.sin(theta)]],false);
+        }
+        stroke(g,i?PINK:ICE,2.5);
+        plane(v,[960,540,88*i],100,
+             [[0,53-62*i],[119,-14+44*i],[218,-55+84*i]],[[0,-28+44*i],[133,26-67*i],[218,58]],[[0,-49+88*i],[218,163-423*i]]);
+    }
+    trueCamera(band,'Outside the train',0,218,1732,[[0,[1213,344,-1120]],[137,[1067,645,-2235]],[218,[470,506,-914]]],[960,540,0],[[0,-23],[218,108]]);
+    add(ad(q,band,640,858,'Lines of latitude'),24);
+    var l=adjust(q,'The blue of the hour',686,858);
+    dye(l,'0D0520','EB8795',[[686,0],[719,28],[775,7],[804,12],[856,44]]);
+    var lamp=halo(q,'Fading red',620,858,960,540,358,230,'AB093E',355,31);
+    position(lamp,[[620,[55,1023]],[757,[1039,497]],[858,[1989,246]]]);
+    scale(lamp,[[620,34],[786,88,'launch'],[858,189]]);
+    op(lamp,[[620,9],[720,31],[778,16],[852,24],[858,4]]);
+    pulseCircle(q,947,533,720,39,706,'EE8E7E',48);
+    zoomSmear(q,844,858,960,540,62,true);
+    jolt(q,666,7);
+}
+function threeErased(q){
+    // One ring of the knot disappears on each hit. Last exposure matches the next drawing exactly.
+    var a=858,k,n,l,t;
+    for(k=0;k<3;k++){
+        t=858+9*k;var b=k==2?887:t+9;
+        var h=['0C0620','631438','D7BEC5'][k];
+        base(q,t,b,h,'Broken lock '+(k+1));
+        if(!k){
+            l=ad(q,'Knot',t,b,'A negative   /   sunrise',689);
+            threshold(l,.34,'1B0528','EE2948');
+            scale(l,[[t,155,'brake'],[b,98]]);
+            angle(l,[[t,9],[b,0]]);
+            stripe(q,'Lines on the print',t,b,-21,COAL,24,8);
+        }else if(k===1){
+            l=ad(q,'Knot',t,b,'A negative   /   full moon',708);
+            threshold(l,.18,'781642','DEB098');
+            scale(l,[[t,124,'brake'],[b,85]]);
+            angle(l,[[t,119,'brake'],[b,99]]);
+            var v=ring(q,'Distant sun',t,b,960,540,175,COAL);
+            scale(v,[[t,155,'brake'],[b,65]]);
+        }else{
+            l=content(q,'P94',t,b,'A negative   /   the palm');
+            dye(l,'150A23','592A4C',100);
+            var gain=tg(l).property('ADBE Scale').value;
+            scale(l,[-gain[0],gain[1]]);
+            var v=ring(q,'One sound',t,b,638,684,37,'A8083C');
+            scale(v,[[t,172,'brake'],[b,17]]);
+            var rule=poly(q,'Horizontal',t,b,[[926,682],[-19,682]],'860633',3,false);
+            pen(rootv(rule),[[t,0],[b,95]],100);
+        }
+        shutter(q,t,8,[960,540],13,k===1?1:-1);
+    }
+}
+function knot(){
+    var q=shot('09','輪廻   /   I am inside the letter',887);
+    mark(q,0,'風');mark(q,194,'囚');mark(q,387,'A tunnel without an end');mark(q,610,'Outside');mark(q,720,'A knot');mark(q,858,'Three strokes');
+    base(q,0,887,COAL);
+    railsUnderInk(q);
+    theLastLetter(q);oneLetter(q);interruptedSleep(q);reelsOfType(q);threeErased(q);
+    filmDrift(q,0,876,.534);vignette(q,0,876,27);
+    var glaze=adjust(q,'Winter emulsion',0,858);bloom(glaze,26,179,.242);
+    lensDots(q,83,858,91,'6E46AF','BEBDF2',23,6);
+    grain(q,0,887,1.911);
+    return q;
+}

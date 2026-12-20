@@ -1,0 +1,63 @@
+function soundtrack(q,offset,n){
+    var l=ad(q,'Sound',0,n,"MASTER / 44 100 Hz",offset);l.label=14;l.audioEnabled=true;
+    l.outPoint=Math.min(q.duration,l.source.duration-offset*F);
+    for(var i=0;i<D.hits.length;i++){
+        var h=D.hits[i],f=h[0]-offset;if(f>=0&&f<n)l.property("ADBE Marker").setValueAtTime(f*F,new MarkerValue(h[1]));
+    }
+    return l;
+}
+function queue(q,id,low){
+    var rq=app.project.renderQueue.items.add(q);
+    rq.timeSpanStart=0;rq.timeSpanDuration=q.duration;
+    if(low)rq.resolutionFactor=[2,2];
+    var om=rq.outputModule(1),li=om.templates,chosen="",quality=-1;
+    for(var k=0;k<li.length;k++){
+        var la=li[k];
+        if(!/H[. ]?264/i.test(la))continue;
+        var weight=1;
+        if(/40 |40M|40\u00a0|50 |50M|High|高/i.test(la))weight+=3;
+        if(/15 |15M/i.test(la))weight+=1;
+        if(weight>quality){quality=weight;chosen=la;}
+    }
+    if(!chosen)throw new Error("H.264 template unavailable");
+    om.applyTemplate(chosen);rq.outputModule(1).file=path(id+".mp4");
+    q.comment+="  /  AE "+app.version+"  /  "+chosen;
+}
+function arrange(){
+    app.project.bitsPerChannel=16;
+    root=folder("POSTMARK     夜行郵便日誌     /     Study mix",null);
+    cbin=folder("02     SEQUENCES     /     楽章",root);
+    typebin=folder("03     LETTERPRESS     /     活字",root);
+    rigbin=folder("06     CONTROLS     /     制御",root);
+    mbin=folder("05     PLATES     /     列車と音",root);
+    bin=folder("04     CELS     /     原画",root);
+    story=folder("01     PROGRAM     /     全片",root);
+    for(var id in D.files)if(D.files.hasOwnProperty(id)){step="import "+id;src(id);}
+    step="build";
+    main=buildEdit();step="queue";
+    main.parentFolder=story;
+    queue(main,TAG,D.half);
+    if(review.length>0){
+        for(var ii=0;ii<review.length;ii++)queue(review[ii],TAG+"_"+(ii+2),false);
+    }
+    app.project.save(path(TAG+".aep"));
+    if(MANUAL)main.openInViewer();
+}
+if(app.project&&(app.project.file!==null||app.project.numItems!==0||app.project.renderQueue.numItems!==0)){
+    if(MANUAL)alert("请先打开独立的空白项目。当前项目没有改动。");
+    return;
+}
+if(!MANUAL)app.exitAfterLaunchAndEval=true;
+if(path(TAG+".aep").exists||path(TAG+".mp4").exists||path(TAG+"_Err.aep").exists){
+    if(MANUAL)alert("请在没有同名工程或成片的副本内运行。不会覆盖已存文件。");return;
+}
+if(!app.project)app.newProject();
+app.beginSuppressDialogs();app.beginUndoGroup("POSTMARK");
+try{arrange();}
+catch(err){
+    var diagnosis=("AE ERROR "+err.line+" "+step+" "+String(err)).substr(0,213);
+    if(MANUAL)alert(diagnosis);
+    else try{if(app.project&&!app.project.file){app.project.items.addFolder(diagnosis);app.project.save(path(TAG+"_Err.aep"));}}catch(ignored){}
+}
+finally{app.endUndoGroup();app.endSuppressDialogs(false);}
+}());

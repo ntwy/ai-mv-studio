@@ -1,0 +1,101 @@
+// 11.A   |   Two measures. Exposure and position of each pin are stored per view.
+// This bin also holds contact accents for the paper aircraft, in a different projection.
+function cylinderContacts(){
+    var q=cp('11.A   |   Combs in two registers',443,cbin);
+    var i,g,p,x,y,z,d,t,u,w,ix,keys,l,a,b,s,hi;
+    for(i=0;i<D.cylinder.length;i++){
+        var r=D.cylinder[i];a=r[0];b=r[1];
+        var v=ad(q,'Cylinder',a,b,r[2]+'   /   Paper drum',a);mark(q,a,r[2]+' view');
+    }
+    // Photographic compensation for the different reflectance of the paper.
+    l=ad(q,'Cylinder',0,443,'Ink settles into the paper');
+    holdOut(q,l,'Chimes',0,443,0,3,'G   /   The paper and pins');
+    dye(l,'241339','F1C1BE',66);
+    op(l,[[0,22],[55,26],[96,11],[162,8],[220,24],[314,11],[361,22],[399,14],[439,33]]);
+    var l0=ad(q,'Cylinder',0,443,'Specular mirror');
+    holdOut(q,l0,'Chimes',0,443,0,4,'B   /   36 reeds');
+    bloom(l0,23,177,.293);op(l0,75);
+    for(i=0;i<D.cuts.length;i++){
+        var row=D.cuts[i];t=row[0];ix=row[1];w=row[2];hi=row[3];
+        var seg=0;
+        while(seg<D.cylinder.length-1&&t>=D.cylinder[seg][1])seg++;
+        var shot=D.cylinder[seg];
+        p=shot[3][t-shot[0]][ix];
+        x=p[0];y=p[1];z=p[2];
+        if(z<.19||x<-110||x>2050||y<-155||y>1215||/^[EGJF]$/.test(shot[2]))continue;
+        a=Math.max(shot[0],t-2);b=Math.min(shot[1],t+14);
+        if(b-a<4)continue;
+        var xy=[],sz=[],o=[],ink=hi?'A1EFFF':'FF8756';
+        for(d=a;d<b;d++){
+            p=shot[3][d-shot[0]][ix];
+            x=p[0];y=p[1];z=Math.max(.31,p[2]);
+            var gain=d<t?progress(d,t-3,t):Math.exp(-(d-t)*.223);
+            var power=gain*(.32+w*.65);
+            xy.push([d,[clamp(x,-462,2378),clamp(y,-375,1455)]]);
+            sz.push([d,clamp((.4+.63*gain)*205/z,11,141)]);
+            o.push([d,76*power]);
+        }
+        var ref=glass(q,a,b,xy,sz,o,'Pluck  '+(ix+1)+'   /   '+t);if(hi)dye(ref,COAL,ink,92);
+        var tick=star(q,'Vibration',a,b,0,0,107,hi?'D6F5FF':'FFF2DF',.066,.413,1.17);
+        xform(tick,xy,sz,[[a,hi?-16:13],[b,hi?31:-38]],o);add(tick);
+    }
+    for(i=0;i<2;i++){
+        var start=i===0?145:360,stop=i===0?166:387;
+        var pt=[],sz=[];
+        for(d=start;d<stop;d++){
+            p=sampleCamera(D.cylinder,d,i===0?37:36);
+            pt.push([d,[p[0],p[1]]]);
+            sz.push([d,clamp(466/Math.max(p[2],.33),16,283)]);
+        }
+        var circ=ring(q,'The pulse of the governor',start,stop,960,540,189,ICE,3.4);
+        xform(circ,pt,sz,null,[[start,11],[start+3,51],[stop,0]]);
+        pen(rootv(circ),[[start,0],[stop,68]],[[start,21],[stop,100]],[[start,36],[stop,264]]);
+        add(circ);
+        var col0=glass(q,start,stop,pt,sz,[[start,38],[start+8,61],[stop,4]],'Revolving jewel');
+        if(i)dye(col0,'030B18',ICE,81);
+    }
+    vignette(q,0,443,19);grain(q,0,443,1.42);
+    return q;
+}
+function fallingKeys(q){
+    var k=ctrl(q,'Parallel harmonics',0,61,[960,394]),i,l,x,t,v,n;
+    var times=[0,13,27,40];
+    for(i=0;i<4;i++){
+        var a=times[i],x=568+242*i,y=278+92*i;
+        var g=ctrl(q,'Plate '+(i+1),a,61,[x,y]);
+        var shade=ring(q,'Enamel',a,61,x+7,y+7,118,i===0||i===2?'C2104A':'343268');tie(shade,g);
+        var face=ring(q,'Face',a,61,x,y,116,PAPER);tie(face,g);
+        var line=ring(q,'Knurl',a,61,x,y,106,INK,3);tie(line,g);
+        l=type(q,'Printed key',a,61,'くるくる'.charAt(i),x,y-4,166,INK,{line:[INK,1.9]});tie(l,g);
+        xform(g,[[a,[x-76,y+328],'brake'],[a+13,[x,y]],[55+i,[x,y-39]]],
+                [[a,21,'brake'],[a+12,98]],[[a,52,'brake'],[a+14,4-i*3]]);
+        tie(g,k);
+    }
+    xform(k,[[0,[916,336]],[27,[922,319]],[45,[866,272],'launch'],[61,[537,-693]]],
+          [[0,142,'brake'],[24,97],[51,94]],[[0,-1],[43,-25],[61,-68]]);
+    var key0=ctrl(q,'The clipped refrain',55,121,[947,282]);
+    for(i=0;i<4;i++){
+        t=[55,68,82,96][i];x=528+274*i;y=286+(i%2?34:-18);
+        var c='ほどける'.charAt(i);
+        var v=type(q,'Out of time / '+c,t,121,c,x,y,233,i%2===0?'23132F':'B80F3D',{times:[t],dy:-131,turn:-41,time:13,grow:2.19,line:[PAPER,7]});
+        var s=i%2?1:-1;
+        xform(v,[[t,[x,y]],[104+i*2,[x+12,y-15*s],'launch'],[121,[x+217*s,y-636]]],null,
+               [[t,11*s],[101+i*2,-8*s,'launch'],[121,-44*s]]);
+        tie(v,key0);
+    }
+    xform(key0,[[55,[880,246]],[81,[796,257]],[107,[1128,268]],[121,[1251,-264]]],[[55,115],[85,84],[115,104]],[[55,8],[81,-8],[121,12]]);
+    var duo=ctrl(q,'Frequency',108,205,[960,535]);
+    for(i=0;i<3;i++){
+        t=[110,137,166][i];x=[637,1074,1482][i];y=[389,541,736][i];
+        var dr=type(q,'Mechanical   /   '+'五線譜'.charAt(i),t,205,'五線譜'.charAt(i),x+7,y+7,i===2?228:406,'BE1243',{times:[t],turn:19,grow:.14,time:12,line:[INK,15]});
+        tie(dr,duo);
+        var clear=type(q,'Sound',t,205,'五線譜'.charAt(i),x-6,y-6,i===2?228:406,PAPER,{times:[t],turn:19,grow:.14,time:12,line:[INK,16]});
+        tie(clear,duo);
+    }
+    xform(duo,[[108,[821,492]],[165,[989,551]],[185,[957,524],'launch'],[205,[408,-1292]]],
+          [[108,139,'brake'],[141,106],[181,90],[206,123]],[[108,-22],[146,-9],[166,-29],[194,-12],[205,61]]);
+    var arm1=ad(q,'Cylinder',138,179,'Between the wheels',138);
+    holdOut(q,arm1,'Chimes',138,179,138,2,'The brass in front of the word');op(arm1,[[138,17],[153,35],[179,0]]);
+    shutter(q,55,13,[960,540],11,1);shutter(q,96,11,[960,540],9,-1);
+    splash(q,145,166,1762,229,'F85C49',33);shutter(q,166,9,[897,520],13);
+}

@@ -1,0 +1,76 @@
+// A mechanical cancellation. Coordinates in the parent comp's native pixels.
+function gauge(q,n,a,b,x,y,r,num,c,interior,major,phase){
+    var l=sh(q,a,b,n),g=rootv(l),i,th,d,u,v;
+    for(i=0;i<num;i++){
+        th=(i+(phase||0))*2*pi/num;
+        u=Math.cos(th);v=Math.sin(th);d=r-(i%major===0?1:interior)*r*.116;
+        pathInto(g,[[u*d,v*d],[u*r,v*r]],false);
+    }
+    stroke(g,c,Math.max(1.1,r*.0069));position(l,[x,y]);return l;
+}
+function cancellation(q,a,b,x,y,r,h,second,txt){
+    var ctrlr=ctrl(q,'Postmark / '+txt,a,b,[x,y]),l,d=b-a,t=Math.min(26,Math.floor(d*.36));
+    l=ring(q,'Doubled rim',a,b,x,y,r,h,Math.max(r*.020,2.5));
+    pen(rootv(l),null,[[a,0,'brake'],[a+t,100]]);tie(l,ctrlr);
+    l=ring(q,'Hairline',a,b,x,y,r*.952,h,Math.max(r*.0075,1.7));
+    pen(rootv(l),null,[[a,0,'soft'],[a+t,100]],-80);tie(l,ctrlr);
+    l=gauge(q,'Calendar / sixty',a,b,x,y,r*.924,60,h,.39,5,0);tie(l,ctrlr);
+    angle(l,[[a,-94,'brake'],[a+t,-9],[b,19]]);
+    op(l,[[a,0],[a+t*.36,100]]);
+    if(txt){
+        var lines=txt.split('|');
+        var pos1=lines.length>1?y-r*.185:y;
+        tie(type(q,"Address",a,b,lines[0],x,pos1,r*.337,h,{gap:r*.021,stagger:1,dy:-6}),ctrlr);
+        if(lines.length>1){
+            l=block(q,"Fold rule",a,b,x,y+r*.083,r*1.39,Math.max(1,r*.009),h);
+            tie(l,ctrlr);scale(l,[[a,[0,100],'brake'],[a+t,[100,100]]]);
+            tie(type(q,"Date",a,b,lines[1],x,y+r*.306,r*.202,second||h,{gap:r*.012,stagger:1,dy:6}),ctrlr);
+        }
+    }
+    return ctrlr;
+}
+function streak(q,a,b,x0,x1,slant,width,h,o,feather){
+    var m=block(q,"Fly-by / window light",a,b,960,540,width,2300,h);
+    xform(m,[[a,[x0,540]],[b,[x1,540]]],null,slant);
+    if(feather)blur(m,feather);screen(m,o);
+    return m;
+}
+function sweep(q,a,b,reverse,strength){
+    var x0=reverse?2490:-515,x1=reverse?-520:2510;
+    var l=streak(q,a,b,x0,x1,16,391,GOLD,9*strength,82);
+    streak(q,a+1,b+1,x0,x1,16,18,PAPER,17*strength,10);
+    streak(q,a+5,b+5,x0,x1,16,69,PINK,13*strength,8);
+}
+function aperture(q,a,b,incoming,h){
+    var d=b-a,w=2208;
+    for(var i=-1;i<=1;i+=2){
+        var l=block(q,'Mailbox / '+i,a,b,960,0,w,650,h);
+        var p0=[960,540+i*326],p1=[960,540+i*881];
+        position(l,[[a,incoming?p0:p1,incoming?'brake':'launch'],[b,incoming?p1:p0]]);
+        mb(l);
+    }
+}
+function setCel(q,start,end,which,a0,a1,opacity,order){
+    var c=ad(q,which,start,end,order||which),fac=100*Math.max(1920/c.source.width,1080/c.source.height);
+    var p=[],r=[],s=[],k,i;
+    for(i=0;i<a0.length;i++){
+        k=a0[i];
+        var z=fac*k[3],an=k[4]||0,cx=(k[1]-.5)*c.source.width*z*.01,cy=(k[2]-.5)*c.source.height*z*.01;
+        var sn=Math.sin(an*pi/180),cs=Math.cos(an*pi/180);
+        p.push([k[0],[960-(cx*cs-cy*sn),540-(cx*sn+cy*cs)],k[5]]);
+        r.push([k[0],an,k[5]]);s.push([k[0],z,k[5]]);
+    }
+    xform(c,p,s,r,opacity);
+    if(a1)tie(c,a1);
+    return c;
+}
+function sampleCel(q,n,first,last,id){
+    var l=content(q,id,first,last,n);return l;
+}
+function directed(q,name,a,b,ctrl,x,y,z,h,wide){
+    var o=type(q,name,a,b,name,x,y,z,h,{only:wide});if(ctrl)tie(o,ctrl);return o;
+}
+function cut(q,l,m){
+    l.setTrackMatte(m,TrackMatteType.ALPHA);return l;
+}
+

@@ -1,0 +1,127 @@
+
+// 08. A letter is the only company in the night train.
+// Chatter of the wheel becomes the ringing of the suspended hand grips.
+function drier(){
+    var q=cp('08.1   |   A letter without a name',275,cbin),l,i;
+    var paper0=content(q,'P03',0,275,'Returned envelope');
+    dye(paper0,'160F37','C3ACCA',22);
+    var corner=ad(q,'P120',0,275,'Blue town / seen again');
+    xform(corner,[1406.6,288],8.91,0,96);
+    dye(corner,'5A1937','FDD9C7',28);
+    var stain=postmarkAddress('Needle','宛先不明','A60B35',true);
+    var tag=ad(q,stain,0,275,'Old postage');
+    xform(tag,[802,586],33,-8,[[0,81],[18,88],[39,0]]);
+    tag.blendingMode=BlendingMode.MULTIPLY;
+    var un=type(q,'Faded print',0,74,'神様へ',1251,430,90,'551745',{gap:6,r:-6});
+    op(un,[[0,66],[19,47],[37,26],[74,0]]);
+    var strip=poly(q,'Cross out',4,69,[[1090,473],[1434,389]],RED,6.7,false);
+    pen(rootv(strip),0,[[4,0],[13,98]]);op(strip,[[4,52],[24,82],[67,0]]);
+    var k=kanji(q,15,260,'逃',734,487,388,'251138',61,'C3395C');
+    var sc=type(q,'Has gone',37,253,'げた星に',1219,429,103,'471029',
+                {times:[37,51,67,82],gap:5,turn:18,dy:14,dx:-79,time:15});
+    var second=type(q,'Far away',95,259,'手を伸ばす',1214,608,93,'771639',
+              {times:[95,107,121,138,165],gap:6,turn:-13,dy:-18,dx:10,time:16});
+    var underline=poly(q,'Baseline',61,252,[[978,523],[1464,523]],'5B1439',3.1,false);
+    pen(rootv(underline),0,[[61,0,'drift'],[111,100]]);
+    for(i=0;i<3;i++){
+        l=[sc,second,underline][i];
+        xform(l,null,null,i===2?0:-2.35,[[179,100],[204,89],[231,0]]);
+        turb(l,165,245,[[165,0],[207,6],[224,61]],22,150);
+    }
+    // A second copy of each contour detaches in the gust, leaving a pale counterform.
+    for(i=0;i<3;i++){
+        var drop=k.duplicate();place(drop,169,267,'逃   /   separation '+(i+1),138);
+        var tone=['A90637','341244','D41134'][i];
+        solidInk(drop,tone);
+        var u=185+7*i;
+        mask(drop,box(267+332*i,616,340,1281),1);
+        xform(drop,[[169,[734,487]],[u,[734,487],'launch'],[u+47,[965+610*i,-762]]],38.8,
+             [[169,0],[u,0,'launch'],[u+47,41-13*i]],[[169,0],[u,73],[u+51,0]]);
+        mb(drop);
+    }
+    op(k,[[168,100],[199,27],[231,0]]);
+    var l=halo(q,'Return melts in sunlight',108,271,926,561,76,468,'FC9669',116,31);
+    xform(l,[[108,[243,721]],[225,[1660,387]]],null,31,[[108,6],[170,21],[209,11],[271,0]]);
+    return q;
+}
+function palmEye(){
+    var q=cp('08.2   |   I have read this before',173,cbin);
+    var plate=content(q,'P80',0,173,'At the window');
+    var close=content(q,'P83',122,136,'She cannot look');
+    circleCut(close,1094,349,369,302,13);
+    var flame=glass(q,5,168,[[5,[139,379]],[168,[137,382]]],[[5,16],[68,36],[136,32],[168,66]],
+        [[5,4],[22,45],[75,21],[155,29],[166,69]],'Signal on snow');
+    var g=star(q,'Reflected in the iris',0,122,1106,436,53,'FF675D',.076,1.08,.451);
+    xform(g,null,[[0,4],[39,87],[84,33],[121,4]],[[0,0],[84,31],[121,94]],62);add(g);
+    ring(q,'In the lens',137,173,1104,437,17,'FF7B87',4);
+    var v=halo(q,'Reflection',136,173,1104,436,23,17,'FD133E',34,49);
+    scale(v,[[136,12],[162,143,'launch'],[173,677]]);
+    exhale(q,17,125,646,955,-1,.977);
+    return q;
+}
+// A hardware drawing repeated along the measured rail. Origin of rotation is the top screw.
+function strap(key,w,a,n,h){
+    var q=cp('08.4   |   Grip '+w+' '+key,n,rigbin,480,876),l;
+    var strap=block(q,'Band',0,n,240,207,41,367,'100B31');
+    var light=block(q,'Inner face',0,n,231,216,11,312,'343165');
+    block(q,'Rim',0,n,221,206,3,367,'9865A5');
+    block(q,'Reflected',0,n,258,193,2.34,333,'636EE2');
+    for(var j=0;j<2;j++){
+        var y=j===0?68:372;
+        block(q,'Chrome',0,n,240,y,62,45,'121435');
+        block(q,'Metal edge',0,n,237,y-16,53,5,LINE);
+        var c=ring(q,'Stud',0,n,240,y,15,'5E66A6');
+        ring(q,'Recess',0,n,242,y+2,11,'201039');
+        ring(q,'Highlight',0,n,235,y-6,3.34,ICE);
+    }
+    // Radius at each corner of a moulded triangular grip. The negative space remains transparent.
+    var points=[[207,397],[272,397],[425,658],[386,713],[94,713],[55,658]];
+    var ins=[[0,0],[-9,-21],[0,0],[29,0],[0,0],[-12,22]];
+    var outs=[[9,-21],[0,0],[12,22],[0,0],[-31,0],[0,0]];
+    var c=['120A32','54306A','20173B','191641','39265D'],ww=[69,62,58,49,27],off=[3,0,2,7,-3];
+    for(j=0;j<5;j++){
+        l=sh(q,0,n,'Bakelite   /   '+j);var gr=rootv(l);pathInto(gr,points,true,ins,outs);stroke(gr,c[j],ww[j]);position(l,[off[j],off[j]]);
+    }
+    var r=sh(q,0,n,'Window and train reflected'),rg=rootv(r);
+    pathInto(rg,points,true,ins,outs);stroke(rg,h,4.21);pen(rg,[[0,43],[a+3,2],[a+17,18],[n,54]],[[0,52],[a,23],[a+11,97],[n,59]],[[0,0],[n,156]]);
+    position(r,[-19,-11]);
+    var s=sh(q,a,n,'Ring');
+    pathInto(rootv(s),points,true,ins,outs);stroke(rootv(s),h,12.9);bloom(s,44,68,1.12);
+    op(s,[[a,7],[a+3,94,'drift'],[a+23,22],[n,8]]);
+    var t=type(q,w,a,n,w,237,592,key===5?140:156,h,{line:[h,5.6]});
+    xform(t,[[a,[245,528],'brake'],[a+13,[234,592]]],[[a,196,'brake'],[a+13,100]],[[a,35,'brake'],[a+17,0]],[[a,2],[a+3,100]]);
+    fixedBacking(t,'170A35',7);
+    return q;
+}
+function hangers(){
+    var n=277,q=cp('08.3   |   Seven bells',n,cbin);
+    var back=content(q,'P82',0,n,'Northbound   /   rail');
+    dye(back,'060828','6671CD',32);blur(back,2.3);
+    var dark=base(q,0,n,'0D042C','Tunnel');
+    op(dark,[[0,4],[28,19],[83,31],[172,46],[220,42],[276,18]]);
+    var hits=[28,42,56,83,111,137,167],txt='夜がほどけてく';
+    var xy=[[186,33,.715],[493,123,.652],[768,213,.599],[1012,309,.556],[1227,396,.502],[1418,477,.449],[1598,567,.402]];
+    var focal=1660,ii,j,l,t;
+    for(ii=6;ii>=0;ii--){
+        var here=xy[ii],hit=hits[ii],title=txt.charAt(ii);
+        var c=strap(ii,title,hit,n,ii==5?'FF5174':ii%2?PAPER:ICE);
+        l=ad(q,c,0,n,'Handhold    /    '+title+'  '+ii);
+        var worldDepth=focal/here[2]-focal,s=here[2];
+        var px=960+(here[0]-960)/s,py=540+(here[1]-540)/s;
+        var hinge=[],rx=[],rz=[];
+        for(j=0;j<n+3;j+=3){
+            var v=(j-hit)/60,u=Math.max(0,v),growth=progress(j,210,277);
+            var accel=v<0?0:Math.sin(7.83*u+.172)*Math.exp(-1.212*u);
+            var air=Math.sin((j+ii*4)*.0653)*5.41+3.036*Math.cos((j-ii*3)*.122)-42*growth*growth;
+            rx.push([j,-7+22*accel+air*.89]);
+            hinge.push([j,-7+(-11+ii*1.3)*accel+air*.65+(ii%2?8:-5)*growth]);
+            rz.push([j,air*.58+6.31*accel]);
+        }
+        plane(l,[px,py,worldDepth],100,hinge,rx,rz);anchor(l,[240,43,0]);mb(l);
+    }
+    trueCamera(q,'Along the rail',0,n,focal,[960,540,-focal],[960,540,0],0);
+    var v=halo(q,'Brake lamp',0,n,81,755,255,711,'BE1756',267,24);
+    xform(v,[[0,[212,613]],[87,[963,569]],[172,[2010,612]],[277,[1164,686]]],null,28,[[0,21],[134,9],[200,39],[271,24]]);
+    field(q,0,n,96,['FFB2AA',ICE,UV],1.35,1137,342,'Gale');
+    return q;
+}

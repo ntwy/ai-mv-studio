@@ -1,0 +1,61 @@
+
+// 10.B   |   The back of the paper is a wolf.
+function waltzLabel(q){
+    // The paper is independent of the lettering so the turning of the sculpture can be seen.
+    var t=183,l,k,i;
+    var tab=ctrl(q,'Open the jaws',183,310,[438,293]);
+    var g=type(q,'Lie',183,310,'夜',296,278,283,'F9F0DC',{times:[183],grow:1.47,turn:-18,time:15,line:[INK,5]});
+    var plate=block(q,'Lie   /   plate',183,310,295,274,329,319,'9B143E');plate.moveAfter(g);
+    xform(plate,null,[[183,[116,11],'brake'],[198,[100,100]]],-7.1);
+    tie(g,tab);tie(plate,tab);
+    l=type(q,'Word',196,310,'更け',574,261,113,'3A142E',{times:[201,221],turn:-9,grow:2.01,time:12,dy:-21,line:['F8D6CE',3]});tie(l,tab);
+    xform(tab,[[183,[346,156],'brake'],[207,[365,216]],[265,[327,213],'launch'],[302,[-731,-15]]],[[183,119,'brake'],[214,83],[287,87]],[[183,-11],[231,-3],[281,4],[304,-91]]);
+    var word=type(q,'The wolf',234,322,'の白い狼が',1336,228,128,INK,
+        {gap:5,times:[234,247,259,273,295],grow:1.41,time:10,turn:5,dy:72,line:[PAPER,6],blur:true});
+    var tag=block(q,'The label tears',238,322,1333,326,711,4,'A61C36');
+    scale(tag,[[238,[1,100],'drift'],[268,[100,100]],[289,[96,100]],[322,[8,100]]]);
+    var hook=ctrl(q,'An untrue name',234,322,[1343,249]);
+    tie(word,hook);tie(tag,hook);
+    xform(hook,[[234,[1339,259]],[273,[1425,203]],[307,[1428,196],'launch'],[322,[1732,-393]]],
+          [[234,92],[270,87],[304,99]],[[234,-3],[287,-7],[322,33]]);
+    // The red eye is the same as the signal on the window.
+    var eye=star(q,'Signal',223,279,476,461,58,'FF4261',.111,1.12,.63);
+    xform(eye,[[223,[547,451]],[240,[481,454]],[270,[440,445]],[279,[402,447]]],
+        [[223,0],[235,100],[257,26],[271,91],[279,0]],[[223,13],[261,-17],[279,51]]);
+    bloom(eye,22,135,1.1);
+    var storm=adjust(q,'A room turns inside out',273,305);
+    dye(storm,'220729','F8BBB3',[[273,0],[275,73,'brake'],[288,32],[305,0]]);
+    var burst=ad(q,'Anamorph',288,377,'Flare on paper',154);
+    setFX(burst,'CC Light Burst 2.5','In the paper',[[1,[[288,[556,399]],[332,[983,546]],[377,[1221,627]]]],[2,164],[3,[[288,1],[304,82],[336,43],[376,12]]],[4,2]]);
+    add(burst,[[288,0],[306,33],[346,31],[376,0]]);
+    splash(q,274,298,142,283,'F0593A',27);
+    shutter(q,275,9,[960,540],14,-1);zoomSmear(q,301,314,960,540,29,false);
+    shutter(q,331,12,[960,540],23,1);
+}
+function oneWaltz(q){
+    var up=ctrl(q,'Scale of the waltz',310,443,[960,540]);
+    var z=[267,157,171,173,172],word='運ぶ雪の駅',when=[311,331,349,369,387],x=[476,731,987,1185,1383],y=[592,636,491,516,544];
+    for(var i=0;i<5;i++){
+        var t=when[i],w=word.charAt(i);
+        var k=type(q,'Shadow   /   '+w,t,443,w,x[i],y[i],z[i],i%2?PAPER:ICE,
+              {times:[t],dy:i%2?-145:145,grow:1.81,turn:19,time:14,line:[COAL,15]});
+        tie(k,up);
+    }
+    xform(up,[[310,[935,517],'brake'],[339,[941,536]],[397,[962,566],'launch'],[441,[982,-893]]],
+        [[310,131,'brake'],[349,112],[401,106,'launch'],[443,288]],
+        [[310,-32,'brake'],[346,-7],[409,6],[441,56]]);
+    var v=halo(q,'Moon   /   first light',364,443,962,534,314,314,'BDA1EF',264,29);scale(v,[[364,87],[408,129],[443,98]]);
+    var c=ring(q,'Moon   /   second light',371,443,960,540,477,PAPER,2.7);
+    pen(rootv(c),0,[[371,0,'drift'],[439,96]],[[371,-43],[441,65]]);
+    scale(c,[[371,123,'brake'],[405,64],[433,89],[443,107]]);
+}
+function mobile(){
+    var q=cp('10.1   |   Front and verso',443,cbin);
+    mark(q,0,'A cappella');mark(q,165,'Lamb');mark(q,206,'Quarter turn');mark(q,239,'Wolf');mark(q,275,'Dissolve');mark(q,408,'The moon');
+    base(q,0,443,'0D0924');
+    wool(q);waltzLabel(q);oneWaltz(q);
+    vignette(q,0,443,16);
+    var v=adjust(q,'Print bleeds',140,443);bloom(v,21,183,.214);
+    grain(q,0,443,1.73);
+    return q;
+}

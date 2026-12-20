@@ -1,0 +1,177 @@
+
+// 06   A held chord. A single subject in free fall with a perspective-matched letter.
+// Poses are original drawings. Projection, scale, and foreground hold-outs come from the well.
+function sampleCamera(table,f,index){
+    for(var i=0;i<table.length;i++){
+        var s=table[i];
+        if(f>=s[0]&&f<s[1])return s[3][f-s[0]][index];
+    }
+    throw new Error('Camera sample missing '+f);
+}
+function motionAmount(t,keys){
+    if(t<=keys[0][0])return keys[0][1];
+    for(var k=1;k<keys.length;k++){
+        if(t<=keys[k][0]){
+            var p=keys[k-1],u=progress(t,p[0],keys[k][0]);
+            return lerp(p[1],keys[k][1],ease(u,p[2]));
+        }
+    }
+    return keys[keys.length-1][1];
+}
+function archiveMap(f,ax,ay){
+    var def=D.archive,P=sampleCamera(def,f,0),lens=sampleCamera(def,f,1);
+    var d=1.90*lens[0]/Math.max(P[2],.01);
+    // Her palm travels to the exact location of the paper at 5167, independent of focal length.
+    var az=motionAmount(f,[[0,-9,'drift'],[94,19],[187,28],[220,33],[221,-25,'drift'],[290,9],[331,14],[332,13,'drift'],[373,6],[427,0],[445,0],[473,-3],[537,14],[607,28],[608,21],[709,73],[773,131]]);
+    var t=az*pi/180;
+    var xx=((ax||.5)-.5)*d,yy=((ay||.5)-.5)*d;
+    return [P[0]+xx*Math.cos(t)-yy*Math.sin(t),P[1]+xx*Math.sin(t)+yy*Math.cos(t),d,az];
+}
+function descent(){
+    var q=cp('06.1   |   Cold hands',774,cbin);
+    var table=[
+       [0,121,'P71','Folded'],[121,146,'P78','Fingers moving'],
+       [146,242,'P05','Asleep'],[242,257,'P72','Slit of light'],[257,269,'P158','Stirring'],
+       [269,327,'P07','Looks at the letter'],[327,335,'P159','Flinch'],[335,354,'P160','Halfway up'],
+       [354,428,'P06','Looks up'],[428,442,'P162','One finger left'],[442,447,'P163','Slips away'],
+       [447,456,'P164','Fingertips'],[456,466,'P165','Reaches for it'],[466,494,'P166','At full stretch'],
+       [494,509,'P165','Losing it'],[509,524,'P167','Hand closes'],[524,538,'P169','Recoiling'],
+       [538,683,'P168','Empty hand'],[683,774,'P168','Gravity']];
+    var i,j,k,l,p,r,s,f,b;
+    for(i=0;i<table.length;i++){
+        var row=table[i],a=row[0];b=row[1];
+        l=ad(q,row[2],a,b,row[3]);p=[];r=[];s=[];
+        for(f=a;f<b;f++){
+            var g=archiveMap(f);
+            p.push([f,[g[0],g[1]]]);s.push([f,g[2]*100/l.source.height]);r.push([f,g[3]]);
+        }
+        xform(l,p,s,r);
+        mark(q,a,row[3]);
+    }
+    var gl=adjust(q,'Moon dust',0,774);
+    bloom(gl,12,154,.24);
+    return q;
+}
+function wellLight(q,a,b,shift){
+    var root=ad(q,'Archive',a,b,'Rose   /   exposure',shift);
+    threshold(root,.618,'010116','4F9DF7');
+    setFX(root,'CC Light Burst 2.5','Glass scatters light',[[1,[[a,[992,527]],[a+(b-a)*.621,[999,429]],[b,[1678,251]]]],[2,147],[3,[[a,51],[b,29]]],[4,2]]);
+    screen(root,[[a,6],[a+23,52,'drift'],[a+(b-a)*.57,43],[b,0]]);
+}
+function featherDust(q,a,b,num){
+    var n=cp('06.2   |   The weight of light',b-a,rigbin,480,480),d=b-a;
+    var g=halo(n,'Crystal',0,d,240,240,26,26,'6D87DB',33,74);
+    ring(n,'Inner edge',0,d,240,240,15,ICE,3);
+    var v=star(n,'Cut glass',0,d,240,240,63,'DDD9FF',.073,.19,1.11);angle(v,18);
+    var v2=star(n,'Cut glass',0,d,240,240,51,TEAL,.057,.84,.082);angle(v2,-27);
+    var u=ctrl(q,'Angular velocity',a,b,[960,540]);angle(u,[[a,-13],[b,38]]);
+    for(var i=0;i<num;i++){
+        var k=ad(q,n,a,b,'Mote '+i),s=between(5,58),x=between(-180,2190),y=between(75,2160),t=between(40,210);
+        var end=Math.min(b,a+between(d*.68,d));
+        xform(k,[[a,[x,y]],[end,[x-(120+s*7.5),y-(560+s*21)]]],[[a,s],[end,s*(1.24+s*.016)]],[[a,-t],[end,t]],
+            [[a,1],[a+d*.16,34],[end-d*.1,53],[end,0]]);
+        tie(k,u);add(k);
+    }
+}
+function precipice(q){
+    // A droplet suspended in the dark picks up the rose window.
+    var top=base(q,0,48,COAL,'The last blink');
+    var cut=circleCut(top,0,0,80,91,11,MaskMode.SUBTRACT),maskKey=cut.property("ADBE Mask Shape");
+    var rings=[[0,13,9,0],[4,27,18,6],[11,67,78,8],[24,317,395,-5],[39,1043,944,0],[47,1734,1269,0]];
+    for(var i=0;i<rings.length;i++){
+        var row=rings[i],k=disk(3,row[3],row[1],row[2]);
+        maskKey.setValueAtTime(F*row[0],shape(k[0],true,k[1],k[2]));
+    }
+    var r=ring(q,'One drop',0,37,966,540,99,ICE,3);
+    xform(r,null,[[0,[12,8]],[4,[27,17]],[11,[66,77]],[24,[311,385]],[37,[932,868]]],0,[[0,44],[12,75],[25,14],[37,0]]);
+    bloom(r,28,84,.336);
+    var l=adjust(q,'Refraction',0,67);
+    setFX(l,'ADBE Optics Compensation','Tear film',[[1,[[0,87,'drift'],[43,33],[66,0]]],[2,1],[4,[966,540]]]);
+}
+function gravity(){
+    var q=shot('06','無重力   /   FALLING',885);
+    var i,k,l,a,b,t;
+    step='06 / a tower of letters';
+    var def=D.archive;
+    for(i=4;i>=0;i--){
+        a=def[i][0];b=def[i][1];
+        l=ad(q,'Archive',a,b,def[i][2]+'    /    Spiral',a);l.label=10;
+        mark(q,a,'View    /    '+def[i][2]);
+        if(i===0){dye(l,'090520','A39DFF',29);blur(l,[[0,5],[104,1.72],[166,.7],[219,2]]);}
+        if(i===1){dye(l,'050728','8A90EF',57);blur(l,[[221,16],[295,9],[331,3]]);}
+        if(i===2){dye(l,'0B052D','A084D2',[[332,41],[445,38],[520,19],[607,4]]);blur(l,[[332,6],[432,4.34],[494,2.53],[572,0]]);}
+        if(i===3)dye(l,'030421','818BD8',[[608,48],[733,67],[774,21]]);
+        if(i===4){dye(l,'080327','DA88B3',47);blur(l,[[774,6],[854,1],[885,.5]]);}
+    }
+    wellLight(q,0,221,0);
+    var edge=halo(q,'Umbra',127,220,941,514,337,397,'6994E5',337,41);
+    op(edge,[[127,0],[175,37],[211,51],[220,4]]);
+    var next=halo(q,'Opening',221,442,683,407,312,588,'7080CA',377,38);
+    position(next,[[221,[387,319]],[320,[1558,430]],[442,[289,464]]]);
+    angle(next,-36);
+    op(next,[[221,7],[276,29],[330,12],[434,38]]);
+    // Edge of the character is re-exposed by the light on the tiles.
+    step='06 / hand-drawn cels';
+    var her=descent();
+    var back=ad(q,her,0,774,'Edge   /   falling snow');
+    solidInk(back,ICE);blur(back,14);screen(back,[[0,0],[131,19],[197,64],[221,11],[419,27],[442,59],[507,23],[574,32],[681,72],[773,13]]);
+    var silhouette=ad(q,her,0,774,'Pencil   /   perspective');
+    dye(silhouette,'040324','CEDAFF',[[0,75],[79,91],[131,66],[202,29],[221,5],[464,2],[513,26],[613,69],[741,96],[773,99]]);
+    var warm=ad(q,her,0,197,'Cutout against the sun');
+    solidInk(warm,'100A34');op(warm,[[0,87],[49,72],[126,43],[183,0]]);
+    var trace=ad(q,her,219,365,'A thin, wet rim',219);
+    engrave(trace,'030111','FFA4A9',0,87);screen(trace,[[219,0],[246,46],[267,33],[332,17],[365,0]]);
+    // Matte depth is evaluated for every visible surface along the camera ray.
+    var near=ad(q,'Archive',0,774,'Anything closer than her');
+    holdOut(q,near,'Depth',0,774,0,2,'Red   /   Z < cel plane');
+    var letterA=ad(q,'Archive',442,885,'One letter',442);
+    holdOut(q,letterA,'Depth',442,885,442,3,'Green   /   first letter');
+    bloom(letterA,23,170,.294);
+    // Re-register the tiny printed paper on the true four corners as it slips out of her hand.
+    // The fall turns in 3D. The dark ink and the perforation stay in focus as she misses it.
+    var printBed=cp('06.3   |   Ink still in focus',151,rigbin,W,H,false);
+    var air=ad(printBed,env(false,false,0),0,151,'Vermilion and indigo');
+    scale(air,200);
+    dye(air,'220D42','FFD6F7',32);
+    var cornerInk=cornerLink(q,printBed,def[2],'The last clear thing',442,563,3);
+    op(cornerInk,[[442,62],[445,91],[453,95],[487,89],[523,70],[542,45],[562,0]]);
+    holdOut(q,cornerInk,'Depth',442,563,442,3,'Green   /   print registration');
+    blur(cornerInk,[[442,.89],[448,.22],[496,.37],[541,.68],[562,2.14]]);
+    var clear=ad(q,'Archive',774,885,'Ejected letters',774);
+    holdOut(q,clear,'Depth',774,885,774,4,'Blue   /   captured letters');
+    dye(clear,'10072E',ICE,52);
+    featherDust(q,8,224,14);
+    var tag=add(star(q,'Tear   /   the hand',433,469,681,475,131,PAPER,.048,.912,1.21),52);
+    xform(tag,[[433,[673,479]],[442,[698,468]],[459,[634,312]],[469,[631,291]]],
+         [[433,0,'soft'],[441,119,'brake'],[460,19],[469,0]],[[433,-9],[466,96]]);
+    var flash=halo(q,'Loss of contact',431,471,684,454,79,36,'F3B0B9',114,49);
+    xform(flash,[[431,[703,477]],[448,[655,425]],[471,[609,246]]],null,39,[[431,0],[443,66],[471,0]]);
+    // One thread unravels. Both endpoints come from the camera sampling on the contact frame.
+    var thread=sh(q,444,535,'Break   /   between hand and paper'),v=rootv(thread);
+    var pos0=sampleCamera(def,444,2),end0=sampleCamera(def,517,2);
+    pathInto(v,[[pos0[0],pos0[1]],[612,354],[558,219],[783,291],[829,389],[end0[0],end0[1]]],false,
+       [[0,0],[12,56],[39,-18],[-18,-68],[18,-31],[-16,8]],[[4,-66],[-8,-61],[-38,63],[28,76],[-14,29],[0,0]]);
+    stroke(v,'FA577B',2.4);pen(v,[[444,0],[459,0,'drift'],[526,100]],[[444,0,'drift'],[492,100]]);
+    bloom(thread,14,115,.44);
+    var p=ring(q,'Eclipse / inner',612,774,914,555,351,'B881FC',3.1);
+    xform(p,[[612,[616,917]],[673,[894,557]],[774,[960,540]]],[[612,230,'drift'],[696,51],[774,4]],null,[[612,0],[645,59],[740,28],[774,3]]);
+    pen(rootv(p),0,[[612,4],[703,94],[770,100]],[[612,0],[774,289]]);
+    var shift=adjust(q,'Absence in the deep',618,773);
+    dye(shift,'090422','E49FE4',[[618,0],[666,27],[720,41],[755,56],[773,66]]);
+    var light=ad(q,her,608,774,'Keyhole in the dark',608);
+    solidInk(light,'D7E7FF');
+    op(light,[[608,0],[673,19],[734,62],[773,98]]);
+    flashink(q,774,789,'Archive',774,-22,31,'FF7B89');
+    zoomSmear(q,771,786,826,478,24,false);
+    splash(q,776,815,1258,416,PINK,28);
+    zoomSmear(q,872,885,941,554,18,true);
+    vignette(q,0,885,35);
+    lensDots(q,0,885,187,'998BEC','D6CEFF',24,9);
+    precipice(q);
+    // Preserve the transition made by real paper without burning the full negative white.
+    var shade=base(q,579,608,'1A1147','Exposure   /   near paper');
+    op(shade,[[579,0,'soft'],[598,16],[607,32]]);
+    grain(q,0,885,1.76);
+    mark(q,442,'The hand lets go   /   5167');mark(q,608,'Silhouette');
+    return q;
+}

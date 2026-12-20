@@ -1,0 +1,87 @@
+// 17  /  The last sound belongs to that tiny speck of red. 
+function arcTrack(q,a,t,b,idx,sz,colour){
+    var p=[],f,point;
+    for(f=a;f<b;f++){
+        point=sampleCamera(D.halo,f-221,idx);
+        p.push([f,[point[0],point[1]]]);
+    }
+    var x=star(q,'Glass  /  '+idx,a,b,0,0,sz,colour,.074,1,.391);
+    var yy=[[a,0],[t,100],[b,0]];
+    xform(x,p,yy,[[a,-11],[b,116]],yy);add(x);
+    var h=halo(q,'Ice in the air',a,b,0,0,32,15,'5BCEFF',26,51);
+    xform(h,p,yy,null,[[a,1],[t,38],[b,0]]);
+}
+function nimbusIce(q){
+    var a=221,b=906;
+    var l=ad(q,'Nimbus',a,b,'01   /   Glass tubing');
+    op(l,[[221,78],[556,71],[623,89],[635,98],[678,86],[737,73],[813,31],[870,8],[905,0]]);
+    var d=ad(q,'Nimbus',a,826,'02   /   Fluorescence');
+    blur(d,[[221,7],[631,8],[642,19],[709,12],[808,9]]);
+    add(d,[[221,58],[545,37],[627,67],[638,100],[709,82],[793,41],[826,0]]);
+    var k=ad(q,'Nimbus',632,774,'03   /   Ghost of the red signal',411);
+    dye(k,'4A0937','FC4852');position(k,[[632,[962,541]],[642,[954,543]],[772,[956,535]]]);
+    blur(k,4);add(k,[[632,0],[635,56],[657,35],[729,29],[774,0]]);
+    var cold=halo(q,'04   /   Glass blue',a,862,1489,380,96,34,'3386F3',52,44);
+    angle(cold,[[221,23],[613,29],[657,36],[741,0],[858,0]]);
+    position(cold,[[221,[1489,378]],[619,[1487,381]],[635,[1487,383],'soft'],[745,[1459,1031]],[862,[1459,1031]]]);
+    scale(cold,[[221,88],[603,63],[641,131],[764,[235,113]],[862,121]]);
+    op(cold,[[221,36],[417,16],[594,13],[635,58],[719,18],[834,0]]);
+    var pool=halo(q,'Reflected on the floor',693,885,1482,1033,279,29,'6A8FFF',31,41);
+    op(pool,[[693,0],[743,36],[772,16],[819,9],[885,0]]);
+    arcTrack(q,277,306,367,1,18,'CDF3FF');
+    arcTrack(q,556,592,619,6,23,'B7FFF3');
+    arcTrack(q,602,623,639,2,32,'B2F4FF');
+    arcTrack(q,619,635,665,3,57,'E7F3FF');
+    arcTrack(q,630,639,674,0,37,'A8CBFF');
+    arcTrack(q,653,670,691,5,25,'FF90B8');
+    arcTrack(q,666,694,716,2,27,'D0EBFF');
+    arcTrack(q,702,717,747,3,41,'7CE3FF');
+    arcTrack(q,725,740,763,6,36,'7CE3FF');
+    arcTrack(q,735,764,789,8,24,'EFAAD0');
+    arcTrack(q,780,804,849,1,17,'AFE0FF');
+}
+function lastStop(){
+    var q=shot('17','終点   /   NO FURTHER SERVICE',1075);
+    step='17 / blink';
+    var face=signalEye(),l;
+    stills(q,face,0,221,[[0,812,678,146,-1.3,'brake'],[64,936,567,109,.37],
+           [129,976,536,105,.042,'soft'],[192,1081,497,124,-.227],[221,1091,491,129,-.38]],
+           'The one person waiting');
+    // Optical match to the signal on the opposite face.
+    var fang=halo(q,'Last spark',175,220,1268,412,422,21,'ED3657',68,83);
+    angle(fang,-3);op(fang,[[175,0],[192,27],[220,0]]);
+    step='17 / passing the last gantry';
+    var w=cp('17.4   |   The red light is still there',1075,cbin);
+    seated(w);nimbusIce(w);
+    var f=field(w,237,997,35,['758AB0','8C8FBC','CFC9FA'],1.16,57,523,'Still air');
+    var cam=stills(q,w,221,1075,
+        [[221,1322,558,183,-.56,'drift'],[273,1247,539,155,.24,'soft'],
+         [402,998,539,107,.028],[536,973,544,103.6,-.14,'soft'],
+         [780,960,540,100.7,.01],[1075,960,540,100,0]],'One seat at the right',221);
+    // The station is upside down in the window sheen. All foreground streaks die away.
+    var frame=block(q,'Pillar',221,267,2251,517,135,2194,'0D0827');
+    position(frame,[[221,[2166,542]],[267,[-329,527]]]);angle(frame,3);mb(frame);blur(frame,31);op(frame,78);
+    field(q,221,331,47,['B675B5','5E90F4','E4B4CF'],2.37,-438,238,'Snow crystals');
+    step='17 / title';
+    var title=lastTitle();
+    var shadow=ad(q,title,331,668,'Title / reflected on the sill',0);
+    solidInk(shadow,'0A0823');position(shadow,[960,548]);op(shadow,[[331,0],[412,79],[559,79],[635,0]]);
+    blur(shadow,11);
+    var relief=ad(q,title,331,668,'Title / reflected light',0);
+    blur(relief,26);add(relief,[[331,0],[414,21],[509,17],[618,14],[653,0]]);
+    var paper=ad(q,title,331,668,'夜行郵便日誌  /  神様、宛先不明。',0);
+    op(paper,[[331,0],[359,100],[557,100],[592,86],[616,51],[635,0]]);
+    setFX(paper,'ADBE Turbulent Displace','Withdraw the ink',[[2,[[331,1.7],[566,1.66],[606,3],[635,28]]],[3,17],[5,1.4],[6,[[331,0],[558,27],[635,117]]]]);
+    var dark=base(q,221,1075,'060419','The lamps in the train');
+    op(dark,[[221,3],[386,9],[609,2],[635,1],[678,13],[724,3],[887,21],[907,17],[924,27],[965,23,'soft'],[1075,48]]);
+    var red=halo(q,'Brakes / a glimmer of red',846,963,888,418,218,78,'CF012A',117,14);
+    op(red,[[846,0],[904,11],[924,5],[963,0]]);
+    var glow=adjust(q,'The light dies',0,1075);
+    bloom(glow,26,175,[[0,.25],[146,.193],[218,.24],[433,.138],[634,.36],[697,.17],[909,.04],[1075,0]]);
+    vignette(q,0,1075,27);
+    grain(q,0,1075,1.256);
+    mark(q,0,'Reading');mark(q,92,'Recognition');mark(q,192,'The light in her eye');
+    mark(q,221,'The same seat');mark(q,331,'Title');mark(q,635,'Last bell');mark(q,667,'Her head is down');
+    mark(q,717,'Contact');mark(q,921,'No service');
+    return q;
+}

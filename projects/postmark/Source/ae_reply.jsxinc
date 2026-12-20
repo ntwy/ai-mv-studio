@@ -1,0 +1,164 @@
+// 15   /   The question, the answer and the hand. No third-person voice.
+function paperCamera(){
+    var q=cp('15.4   |   Read back',620,cbin);
+    var written=readingHerOwnHand(),l=ad(q,written,104,620,'Stationery   /   raised nib',104);
+    plane(l,[0,0,0],100);
+    // X and Y are in the same units as the points in the pen track, at twice the art size.
+    var cuts=[
+       ['Wet',104,219,[
+          [104,-707,-421,323,39,-15,2.3,'drift'],
+          [126,-655,-411,489,103,21,3],
+          [168,-371,-417,723,171,187,1.14,'drift'],
+          [197,-49,-416,975,97,284,-2.46],
+          [219,123,-398,1221,67,291,-3.3]]],
+       ['Who',219,306,[
+          [219,75,-343,1361,324,177,-1.47,'drift'],
+          [264,5,-276,1541,78,178,.418],
+          [306,-61,-216,1632,-119,82,.671]]],
+       ['For you',306,442,[
+          [306,-543,-93,763,-76,386,6.9,'drift'],
+          [358,-297,-81,948,-161,426,3.72],
+          [400,-24,-48,1218,-233,309,-2.3],
+          [442,264,-64,955,-354,331,-7.31]]],
+       ['Escape',442,518,[
+          [442,199,-117,833,-352,292,-8.91,'drift'],
+          [463,248,-135,1333,-114,261,-3.43,'drift'],
+          [518,21,-142,1711,-47,109,.62]]],
+       ['Signature',518,620,[
+          [518,202,193,992,222,-129,5.6,'drift'],
+          [565,266,222,1302,84,-39,2.1,'soft'],
+          [611,0,0,2840,2,1,-.74],
+          [620,0,0,2842,0,0,-.74]]]
+    ];
+    for(var j=0;j<cuts.length;j++){
+        var ah=cuts[j],base=[],point=[],bank=[];
+        for(var i=0;i<ah[3].length;i++){
+            var k=ah[3][i];base.push([k[0],[k[1]+k[4],k[2]+k[5],-k[3]],k[7]]);
+            point.push([k[0],[k[1],k[2],0],k[7]]);bank.push([k[0],k[6],k[7]]);
+        }
+        trueCamera(q,ah[0],ah[1],ah[2],1632,base,point,bank);
+        mark(q,ah[1],ah[0]);
+    }
+    return q;
+}
+function lacrima(q){
+    var l=ad(q,'Tear',0,104,'Water / 104 frames of high speed');
+    var path=[],i,p;
+    for(i=0;i<44;i++){
+        p=sampleCamera(D.drop,i,0);
+        var s=motionAmount(i,[[0,33],[21,81],[36,151],[43,106]]);
+        path.push([i,[p[0]+.797*s,p[1]-.855*s]]);
+    }
+    // A highlight survives the cut from her chin.
+    var light=star(q,'One surviving shard',0,43,0,0,103,'DCCEFF',.064,1.26,.322);
+    add(xform(light,path,[[0,33],[14,108],[23,45],[39,17],[43,104]],[[0,37],[17,57],[43,117]],
+         [[0,61],[12,84],[32,29],[43,10]]));
+    var shade=base(q,0,29,'090521','Dilation');
+    op(shade,[[0,41,'brake'],[29,0]]);
+    var h=halo(q,'Blue-white',0,42,0,0,114,42,'6697FF',87,44);
+    position(h,path);op(h,[[0,31],[18,63],[40,14]]);
+    var shadow=adjust(q,'A whole town reflected',0,104);
+    dye(shadow,'0C0B26','E8CDF6',[[0,19],[33,14],[72,12],[102,3]]);
+    lensDots(q,0,46,31,'497CEF','D0E0FE',63,12);
+    var splash0=halo(q,'Recoil',40,67,957,692,366,58,'B2C5FA',113,[[40,0],[44,31,'drift'],[56,8],[67,0]]);
+    position(splash0,[[40,[960,748]],[46,[962,690]],[53,[961,544]],[67,[961,481]]]);
+    zoomSmear(q,43,52,963,612,6,false);
+    // Prismatic blue rim from the real highlights only.
+    var rim=ad(q,'Tear',42,83,'Meniscus / relief',42);
+    engrave(rim,'000000','BDDEFF');
+    blur(rim,2.12);screen(rim,[[42,0],[51,38],[71,18],[83,0]]);
+    var star0=star(q,'On the crest',47,67,1119,443,177,PAPER,.035,.87,1.41);
+    add(xform(star0,[[47,[1141,446]],[55,[1243,311]],[67,[1381,380]]],
+      [[47,4],[54,66],[67,1]],[[47,3],[67,37]],[[47,1],[54,81],[67,0]]));
+    var seal=ad(q,'Tear',104,105,'The blot',103);seal.timeRemapEnabled=true;
+    var time=seal.property('ADBE Time Remapping');
+    for(i=1;i<=time.numKeys;i++)time.setValueAtKey(i,103*F);
+    time.setValueAtTime(121*F,103*F);
+    seal.outPoint=121*F;
+    circleCut(seal,937,544,420,461,85);op(seal,[[104,95,'drift'],[121,0]]);
+    scale(seal,[[104,100],[121,79]]);
+    position(seal,[[104,[960,540]],[121,[825,495]]]);
+}
+
+function paperGuide(q,a,b,ch,k){
+    var p=[],t,i;
+    for(i=a;i<b;i++){
+        t=sampleCamera(D.dart,i-620,ch);
+        p.push([i,[t[0],t[1]]]);
+    }
+    var e=halo(q,'Lamplight / fold',a,b,0,0,91*k,41*k,'FEAD9F',73*k,28);
+    position(e,p);
+    var u=star(q,'Fold / flare',a,b,0,0,158*k,'F9EFD6',.044,1.39,.45);
+    xform(u,p,[[a,8],[a+6,68],[b,0]],[[a,-26],[b,49]],[[a,0],[a+6,72],[b,0]]);
+    add(u);
+    op(e,[[a,0],[a+7,76],[b,0]]);
+}
+function releaseBird(q){
+    var a=620,b=887;
+    base(q,a,679,INK,'Safety behind the open fingers');
+    var handsBoth=cp('15.5   |   She lets go',59,cbin);
+    content(handsBoth,'P126',0,18,'Between thumb and paper');
+    content(handsBoth,'P16',18,59,'Palms open');
+    var hands=ad(q,handsBoth,a,679,'Open hands');
+    xform(hands,[[620,[960,540]],[636,[958,536]],[679,[996,583]]],
+        [[620,102.2,'soft'],[636,107.8],[679,145]],[[620,.67],[679,6.84]]);
+    blur(hands,[[620,1.07],[635,3.8],[641,9.6],[653,8.3],[679,26]]);
+    var fog=base(q,653,679,'121949','The change in scale');
+    op(fog,[[653,0],[679,64]]);
+    var coast=ad(q,'P21',679,b,'Railway through ice');
+    xform(coast,[[679,[1207,538]],[765,[931,536]],[887,[718,499]]],[[679,219],[817,174],[887,161]],
+       [[679,-6.3],[714,1.66],[804,3.45],[887,0]]);
+    blur(coast,[[679,45],[704,21],[803,17],[887,2]]);
+    var clouds=ad(q,'P121',679,866,'The sky she imagines');
+    xform(clouds,[[679,[960,615]],[866,[927,428]]],173,4.8,[[679,47],[733,71],[803,24],[866,0]]);
+    clouds.blendingMode=BlendingMode.SCREEN;
+    var night=base(q,679,b,'060929','Fall of light');op(night,[[679,28],[771,54],[805,39],[886,26]]);
+    sweep(q,694,745,true,.78);
+    lensDots(q,679,b,106,'895CCE','F6CEE3',43,7);
+    field(q,679,b,75,['F27E8D','659EE5',ICE],2.41,-451,164,'Frost on the wind');
+    var paperSil=ad(q,'Dart',620,679,'Shadow under the paper',0);
+    solidInk(paperSil,'201540');
+    position(paperSil,[[620,[959,569]],[678,[914,751]]]);blur(paperSil,[[620,14],[679,99]]);
+    op(paperSil,[[620,73],[657,34],[679,5]]);
+    // A projected trace in three passes rebuilds a letter that has no destination.
+    var tail=sh(q,801,887,'Light reaching for the tail'),p=[],g=rootv(tail);
+    for(var i=803;i<887;i+=2){
+        var v=sampleCamera(D.dart,i-620,1);p.push([v[0],v[1]]);
+    }
+    pathInto(g,p,false);
+    stroke(g,'FF5767',1.24);pen(g,[[801,0],[824,3],[887,89]],[[801,0],[887,100]]);
+    blur(tail,2.47);add(tail,53);
+    var body=ad(q,'Dart',620,b,'The answer turns over',0);
+    dye(body,'191034','A8C4F7',[[620,0],[650,6],[721,18],[803,12],[887,34]]);
+    var sweep0=ad(q,'Dart',645,802,'The edge of each crease',25);
+    engrave(sweep0,'030319','D48FDB');blur(sweep0,3.8);screen(sweep0,22);
+    paperGuide(q,640,678,6,.64);
+    paperGuide(q,696,732,0,.75);
+    paperGuide(q,757,792,0,.92);
+    paperGuide(q,849,887,0,.52);
+    var e=halo(q,'Postmark afterimage',826,887,1101,487,328,113,'ED2A48',126,[[826,0],[855,31],[887,6]]);
+}
+function theReply(){
+    var q=shot('15','返事   /   BY THE SAME HAND',887);
+    step='15 / handwriting';
+    var lesson=paperCamera(),z=ad(q,lesson,104,620,'Read the question',104);
+    lacrima(q);
+    var ticks=[0,43,104,191,220,306,442,518,620,634,679,733,761,803,855];
+    var words=['Tear','Impact','神','誰','The question','あなたのために','逃','あたしより','Release','Corner','Leading edge','Keel','Centre','Wings','Signal'];
+    for(var i=0;i<ticks.length;i++)mark(q,ticks[i],words[i]);
+    var light=adjust(q,'Light / ink through the paper',104,620);
+    dye(light,'120E39','FEE9D6',[[104,17],[219,23],[409,7],[507,17],[620,1]]);
+    var rim=block(q,'Falloff over the fold',112,584,989,-51,3874,429,'332451');
+    xform(rim,[[112,[916,-69]],[201,[919,-146]],[342,[1010,-126]],[492,[1019,-56]],[584,[960,-227]]],
+      null,[[112,6],[223,-6],[364,-1],[584,7]],[[112,24],[248,21],[436,39],[584,0]]);
+    blur(rim,171);
+    sweep(q,175,222,false,.47);sweep(q,424,464,true,.41);
+    var red=halo(q,'Last signal',488,620,1519,723,337,157,'DA144D',146,[[488,0],[544,21],[620,0]]);
+    step='15 / paper gives way';
+    releaseBird(q);
+    zoomSmear(q,669,679,1179,617,11,true);
+    zoomSmear(q,679,696,1072,566,17,false);
+    var flare=halo(q,'Over the wing',757,803,1342,211,218,76,'A6DAFF',113,[[757,0],[766,33],[803,0]]);
+    vignette(q,0,887,26);bloom(adjust(q,'Pink halation',0,887),29,196,.106);grain(q,0,887,1.3);
+    return q;
+}

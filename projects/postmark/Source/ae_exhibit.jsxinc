@@ -1,0 +1,272 @@
+
+// POSTMARK   |   UNDERPRINT
+// A short technical film. Each reveal takes place in the source camera's time.
+// Graphics drawn in AE. The last pass is always the live chapter composition.
+function exType(q,n,a,b,v,x,y,z,h,s){
+    var tmp=G,l;
+    G=D.labels;
+    try{l=type(q,n,a,b,v,x,y,z,h,s);}
+    finally{G=tmp;}
+    return l;
+}
+function exSplit(q,l,a,b,direction){
+    // Seed a glint of silver along the moving boundary. For all flips put a
+    // precomp underneath so that the mask has the same image-space coordinates.
+    var d=direction,skew=d*171,keys=[
+        [a,-203],[a+4,118],[a+10,628],[Math.floor((a+b)*.5),965],
+        [b-9,1350],[b-4,1810],[b,2134]],k;
+    function blade(p){
+        var right=d>0?p:W-p,x=d>0?-2350:4270;
+        return [[x,-8],[right+skew,-8],[right-skew,H+8],[x,H+8]];
+    }
+    var m=mask(l,blade(-203),.7,MaskMode.ADD,'Optical wipe');
+    var ps=m.property('ADBE Mask Shape');
+    var line=poly(q,'Edge of the print',a,b,[[skew,-8],[-skew,H+8]],'FFC990',3.1,false);
+    var z=[];
+    for(k=0;k<keys.length;k++){
+        var f=keys[k][0],x=keys[k][1];
+        ps.setValueAtTime(f*F,shape(blade(x),true));
+        z.push([f,[d>0?x:W-x,0]]);
+    }
+    position(line,z);
+    var flare=poly(q,'Halation at the edge',a,b,[[skew,-8],[-skew,H+8]],'FF3447',13,false);
+    position(flare,z);blur(flare,15);add(flare,74);
+}
+function exBridge(q,d,a,b,start,srcA,n,side,time){
+    var l=ad(q,srcA,a,b,n,start);mark(q,a,n);
+    if(side)exSplit(q,l,a,a+(time||41),side);
+    return l;
+}
+function exFilm(part,i,t,stop,offset){
+    var b=D.blocks[i-1],off=t-b[0];
+    if(off<0||off+stop-offset>b[1]-b[0])throw new Error('Bad conform '+i+' / '+off);
+    return [part[i],off];
+}
+function exPlace(row,i,srcA,tag,origin,first,stop){
+    var d=row[1]-row[0],a=first||0,b=stop||d;
+    if(b<=a||b>d)throw new Error(tag+' interval');
+    var q=cp('X0'+(i+1)+'.    '+tag,d,rigbin,1920,1080,false);
+    base(q,a,b,'080D20','Optical bed');
+    var l=ad(q,srcA,a,b,tag,origin+a);
+    if(i===6){
+        scale(l,[-100,100]);
+        if(srcA==='XRay07'){
+            // One additional exposure keeps the glass edges legible at screening size.
+            var silk=l.duplicate();silk.name='Ice   /   exposure of the edges';
+            dye(silk,'000009','CDEFFF',90);add(silk,85);
+        }
+    }
+    if(i===1){
+        if(srcA==='Anamorph'){
+            var m=base(q,a,b,'E5B5B1','Paper facing the beam');
+            m.moveAfter(l);
+        }else{
+            dye(l,'060C1D','E4F7FF',79);add(l,100);
+            var j=ad(q,srcA,a,b,'Brighten the very fine edges',origin+a);
+            add(j,71);
+            xform(j,[[134,[1087,587],'s'],[157,[958,534]],[187,[1009,502]],[215,[939,558]],[266,[974,610]],[275,[960,540]]],
+                [[134,24,'s'],[158,90],[180,86],[228,94],[256,91],[275,100]],[[134,-7,'drift'],[170,-1],[253,0]]);
+        }
+        xform(l,[[134,[1087,587],'s'],[157,[958,534]],[187,[1009,502]],[215,[939,558]],[266,[974,610]],[275,[960,540]]],
+          [[134,24,'s'],[158,90],[180,86],[228,94],[256,91],[275,100]],[[134,-7,'drift'],[170,-1],[253,0]]);
+    }
+    return q;
+}
+function exClock(q){
+    // Four real corners of the paper, in TL, TR, BR, BL order. The two
+    // binding points are keyed off on cut C when the receiver is occluded.
+    var ink=postmarkAddress('To','神様へ','371436',false),c=[0,1,3,4],ord=[1,2,4,3];
+    for(var i=0;i<c.length;i++){
+        var r=D.clock[c[i]],a=r[0],b=r[1];
+        var h=sh(q,a,b,'Address plane   /   '+r[2]),g=rootv(h);
+        var k,j,p,z=[[],[],[],[]],corners=[];
+        var s=g.addProperty('ADBE Vector Shape - Group').property('ADBE Vector Shape');
+        for(var f=a;f<b;f++){
+            corners=[];
+            for(k=0;k<4;k++){
+                p=r[3][f-a][ord[k]];
+                corners.push([p[0],p[1]]);
+                z[k].push([f,[p[0],p[1]]]);
+            }
+            s.setValueAtTime(f*F,shape(corners,true));
+        }
+        stroke(g,'FF5170',4.6);
+        for(k=0;k<4;k++){
+            var pt=ring(q,'Corner 0'+(k+1),a,b,0,0,12,'FFFFE7',3.6);
+            position(pt,z[k]);
+            pt=ring(q,'Pin',a,b,0,0,5.8,'FF2D5C');
+            position(pt,z[k]);
+        }
+        var letter=cornerLink(q,ink,r,'Registered',a,b,1);
+        if(i<2){solidInk(letter,'FFE1AA');op(letter,89);}
+        else{letter.blendingMode=BlendingMode.MULTIPLY;holdOut(q,letter,'Key',a,b,a,2,'Mask with RED');}
+    }
+}
+function exKeys(q,d){
+    // Thirty-six resonating tines and their audio-derived attacks.
+    var i,x,g,row,j,m,s,keys;
+    for(i=0;i<36;i++){
+        x=672+i*16.4;
+        keys=[];var top=0;
+        for(j=0;j<d;j++){
+            var level=0;
+            for(m=0;m<D.cuts.length;m++){
+                row=D.cuts[m];
+                if(row[1]!==i||row[0]>j||j-row[0]>23)continue;
+                level=Math.max(level,(.29+row[2]*.71)*Math.exp(-.157*(j-row[0])));
+            }
+            if(level>.002||top>.002||j===0||j===d-1){
+                if(level>0&&top===0&&j>0&&keys[keys.length-1][0]<j-1)keys.push([j-1,[100,4]]);
+                keys.push([j,[100,4+level*105]]);
+            }
+            top=level;
+        }
+        var bg=block(q,'Rest',0,d,x,53,10,2,'4D5074');
+        var pin=block(q,'Tine '+(i+1),0,d,x,54,10,33,i>21?'98E1F9':'FB546A');
+        anchor(pin,[0,16.5]);scale(pin,keys);
+    }
+}
+
+function exPage(i,row,panel,labels){
+    var q=cp('PLATE   0'+(i+1)+'      /      '+row[7],lengthOf(panel),cbin,1920,1080,false);
+    var d=lengthOf(q),a,b,x,y,n,z,j,k,l,f,rose='FF4865',paper='F1E9D7',water='ACB9D8',g,white='F3F4FE';
+    base(q,0,d,'090A19','Gutter');
+    var frame=ad(q,panel,0,d,'Camera negative');
+    scale(frame,84.375);position(frame,[960,533]);
+    var el=sh(q,0,d,'Registration crosshairs');
+    g=rootv(el);
+    for(j=0;j<4;j++){
+        var dx=j%2===0?-1:1,dy=j<2?-1:1;
+        x=960+dx*810;y=533+dy*456;
+        pathInto(g,[[x+dx*8,y],[x+dx*35,y]],false);
+        pathInto(g,[[x,y+dy*7],[x,y+dy*27]],false);
+    }
+    stroke(g,'4D567F',1.4);
+    var nb='0'+(i+1);
+    var number=exType(q,'Section number',0,d,nb,181,40,29,rose,{left:true,gap:1});
+    block(q,'Seal divider',0,d,248,42,3,23,rose);
+    exType(q,'Title',0,d,row[7],277,40,34,paper,{left:true,gap:4,stagger:1,time:13,turn:6,dy:7});
+    exType(q,'Technique',0,d,row[8],1741,42,25,water,{right:true,gap:2.13});
+    if(i===2)exKeys(q,d);
+    exType(q,'Studio',0,d,'POSTMARK',87,536,24,'E9C8B8',{gap:9,r:-90});
+    // A single line along the edge advances once per stage, without interrupting a cut.
+    for(j=0;j<8;j++){
+        y=533+(j-3.5)*58;
+        if(j===i){
+            var v=ring(q,'Current',0,d,1830,y,11,rose,2.9);
+            var e=pen(rootv(v),0,[[0,3],[d,100]],-90);
+            ring(q,'Dot',0,d,1830,y,4.4,rose);
+        }else ring(q,'Cut '+(j+1),0,d,1830,y,3.3,j<i?'D1B5B1':'495073');
+    }
+    var tx=exType(q,'Caption   /   '+row[7],0,d,row[9],179,1033,32,white,{left:true,gap:1.32});
+    position(tx,[[0,[179,1040],'brake'],[13,[179,1033]]]);
+    op(tx,[[0,71],[5,100]]);
+    for(j=0;j<labels.length;j++){
+        a=labels[j][0];b=j+1<labels.length?labels[j+1][0]:d;
+        l=exType(q,'Shown   /   '+labels[j][1],a,b,labels[j][1],1739,1035,23,
+            labels[j][2]||'AACEE8',{right:true,gap:3.26});
+        position(l,[[a,[1726,1035],'brake'],[a+13,[1739,1035]]]);
+        mark(q,a,labels[j][1]);
+    }
+    return q;
+}
+function exSection(i,row,part){
+    var d=row[1]-row[0],inF=row[3],a=row[5]-inF,b=row[6]-inF;
+    var live=exFilm(part,row[2],inF,d,0),origin=[225,-134,0,332,0,230,295][i];
+    var plateLimit=[443,443,443,443,443,420,443][i];
+    var q=cp('X0'+(i+1)+'     /     '+row[7],d,rigbin,1920,1080,false),l,tag;
+    var lines=exPlace(row,i,'XRay0'+(i+1),'BLENDER   /   Mesh',-a,a,b);
+    var plate=exPlace(row,i,row[4],'BLENDER   /   Negative',origin,Math.max(-origin,0),plateLimit);
+    var sep=['Depth',null,'Chimes','Loops','Key','Navigation',null][i];
+    var rgb=sep?exPlace(row,i,sep,'MATTE   /   RGB',origin,0,plateLimit):null;
+    var cut=[],red='FF7681',ice='97DEE9',paper='FBE4B8';
+    function bridge(it,a0,b0,off,title,side,time,tone){
+        cut.push([a0===0?0:a0+Math.round((time||41)*.44),title,tone||ice]);
+        return exBridge(q,d,a0,b0,a0+off,it,title,side,time);
+    }
+    function expose(a0,dr,t){
+        bridge(live[0],a0,d,live[1],'AFTER EFFECTS  /  FILM',dr,t,paper);
+    }
+    if(i===0){
+        var z=cp('X01.a    /    Spin in the well',d,rigbin,1920,1080,false);
+        ad(z,lines,0,247,'The drawers');
+        var u=ad(z,descent(),46,247,'Pencil  /  her point in space',origin+46);
+        op(u,[[46,0],[54,100]]);
+        var win=ad(z,'Archive',93,247,'Closest sheets',origin+93);
+        var key=holdOut(z,win,'Depth',93,247,origin+93,2,'Red channel');
+        var keyed=ad(z,'Depth',93,165,'Isolation   /   red',origin+93);
+        screen(keyed,[[93,0],[102,58],[135,72],[165,0]]);
+        bridge(z,0,225,0,'BLENDER  /  WIRE',0);
+        cut.push([46,'WIRE  +  CEL',paper],[93,'CEL  +  HOLDOUT',red]);
+        expose(158,1,52);
+        mark(q,217,'CLOSE   /   The paper slips at 5167');mark(q,222,'CLOSE   /   Fingertips at 5172');
+    }else if(i===1){
+        bridge(live[0],0,193,live[1],'AE  /  VOICE',0,0,paper);
+        bridge(lines,134,262,0,'BLENDER  /  WIRE',-1,38);
+        bridge(plate,194,319,0,'BLENDER  /  PAPER',1,55,red);
+        expose(255,-1,44);
+    }else if(i===2){
+        bridge(lines,0,131,0,'BLENDER  /  WIRE',0);
+        bridge(rgb,64,218,0,'RGB  /  TINES',1,45,red);
+        bridge(plate,146,284,0,'BLENDER  /  LIGHT',-1,43);
+        expose(211,1,56);
+    }else if(i===3){
+        bridge(plate,0,163,0,'BLENDER  /  RENDER',0);
+        bridge(rgb,89,267,0,'RGB  /  TRACK',1,53,red);
+        bridge(lines,205,363,0,'BLENDER  /  WIRE',-1,47);
+        expose(282,1,69);
+    }else if(i===4){
+        var view=cp('X05.b    /    Mapping the corners',d,rigbin,1920,1080,false);
+        ad(view,lines,0,150,'Clock  /  brass');
+        var separate=ad(view,rgb,56,193,'RGB  /  registered envelope',56);
+        exSplit(view,separate,56,99,-1);
+        var neg=ad(view,plate,126,288,'Paper and its ink',126);exSplit(view,neg,126,166,1);
+        exClock(view);
+        bridge(view,0,275,0,'WIRE  +  PINS',0);
+        cut.push([76,'MATTE  +  PINS',red],[145,'PLATE  +  TYPE',ice]);
+        expose(211,-1,60);
+    }else if(i===5){
+        bridge(lines,0,150,0,'BLENDER  /  WIRE',0);
+        bridge(rgb,69,203,0,'RGB  /  LIGHT',1,58,red);
+        bridge(plate,137,271,0,'BLENDER  /  RENDER',-1,51);
+        expose(203,1,61);
+    }else{
+        bridge(live[0],0,166,live[1],'AE  /  REFLECTION',0,0,paper);
+        bridge(plate,98,262,0,'BLENDER  /  GLASS',-1,52);
+        bridge(lines,197,335,0,'BLENDER  /  WIRE',1,42);
+        expose(259,-1,64);
+    }
+    return exPage(i,row,q,cut);
+}
+function exCoda(i,row,part){
+    var d=row[1]-row[0],q=cp('X08    /    What is left',d,rigbin,1920,1080,false);
+    var scenes=[[0,143,15,12699,'OPTICS'],[143,219,16,14289,'LETTER'],[219,d,17,15087,'END']];
+    var tags=[],k,x;
+    for(k=0;k<scenes.length;k++){
+        var r=scenes[k];x=exFilm(part,r[2],r[3],r[1],r[0]);
+        ad(q,x[0],r[0],r[1],r[4],x[1]);mark(q,r[0],r[4]);
+        tags.push([r[0],r[4],k===2?'FF728A':'F2E6C7']);
+    }
+    return exPage(i,row,q,tags);
+}
+function exhibit(){
+    var sections=D.sections,part=[],i,j,r,item;
+    var cuts=[null,null,null,null,null,null,gravity,null,null,knot,falseLight,parallelTime,null,noAddress,thinIce,theReply,lostWing,lastStop];
+    var q=cp('POSTMARK    /    UNDERPRINT     60p',N,story,1920,1080,false);
+    for(i=1;i<cuts.length;i++){
+        if(!cuts[i])continue;
+        counter=(i-1)*24191+1;step='Live chapter '+i;
+        part[i]=cuts[i]();
+        if(lengthOf(part[i])!==D.blocks[i-1][1]-D.blocks[i-1][0])throw new Error('duration ch. '+i);
+    }
+    for(i=0;i<sections.length;i++){
+        r=sections[i];step='Underprint '+(i+1);
+        item=i<7?exSection(i,r,part):exCoda(i,r,part);
+        var l=ad(q,item,r[0],r[1],'0'+(i+1)+'   /   '+r[7]);
+        l.label=[9,14,10,9,14,10,9,2][i];
+        mark(q,r[0],r[7]+'   /   '+r[8]);
+    }
+    soundtrack(q,9154,N);q.time=115*F;
+    q.comment='TECHNICAL REEL   /   Seven animated camera passes. All chapters remain editable.';
+    return q;
+}

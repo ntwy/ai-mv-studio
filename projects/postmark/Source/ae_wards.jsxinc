@@ -1,0 +1,77 @@
+// 10.C   |   The round paper moon becomes an operating lamp.
+// Lens centres follow the six real reflector cups, not an expression orbit.
+function medicalLight(){
+    var q=cp('10.2   |   Six cups of light',332,cbin),i,p,j,l,a,b,h;
+    var table=D.lamps;
+    for(i=0;i<table.length;i++){
+        var r=table[i];a=r[0];b=r[1];
+        l=ad(q,'Lamp',a,b,r[2]+'   /   Reflector',a);
+        dye(l,'09052C',i==4?'FF737A':'B2CEFF',i==4?63:29);
+        op(l,100);
+        // A pinprick and the larger refracted light have separate exposure curves.
+        for(j=0;j<6;j++){
+            var xy=[],ef=[],sz=[],eh=[];
+            var gate=0;
+            for(var k=a;k<b;k++){
+                p=r[3][k-a][j+1];
+                var x=p[0],y=p[1],z=Math.max(p[2],.15);
+                var comp=progress(z,2.1,4);
+                var visible=clamp(Math.min((x+73)/163,(1983-x)/163,(y+104)/156,(1182-y)/156),0,1);
+                var flashAt=[443,476+j*8,552+j*4,607+j*4,636+j*5,692+j*4,719+j*4,759+j*2];
+                var flash=.0;
+                for(var m=0;m<flashAt.length;m++){
+                    var off=k+443-flashAt[m];
+                    if(off>-6&&off<31)flash=Math.max(flash,off<0?progress(off,-6,0):Math.exp(-off*.139));
+                }
+                var lum=visible*(.107+.893*flash);
+                xy.push([k,[clamp(x,-450,2370),clamp(y,-321,1422)]]);
+                ef.push([k,lum*(i===4?54:42)]);eh.push([k,visible*(9+27*flash)]);
+                sz.push([k,clamp((i===4?177:262)/z,24,127)]);
+                gate+=visible;
+            }
+            if(gate<1)continue;
+            var v=glass(q,a,b,xy,sz,ef,'White arc   /   '+(j+1));dye(v,'040321',i===4?'FFA2A1':'A8D6FF',74);
+            var skirt=halo(q,'Air   /   '+j,a,b,55,42,255,244,i===4?'F52040':'A6A4EB',206,eh);
+            position(skirt,xy);scale(skirt,sz);
+        }
+    }
+    var arc=adjust(q,'Colour backing',0,332);
+    bloom(arc,37,182,.318);
+    vignette(q,0,332,38);
+    return q;
+}
+function feverDream(){
+    var q=cp('10.3   |   A sudden memory',443,cbin);
+    var table=[[0,212,'P100','Shut'],[212,224,'P102','Drowsy'],[224,308,'P101','All the way open'],
+               [308,317,'P106','Recoils'],[317,335,'P103','To the light'],
+               [335,350,'P105','Shields one eye'],[350,365,'P104','The glare'],
+               [365,389,'P105','Tries to look'],[389,443,'P104','Gives up']];
+    for(var i=0;i<table.length;i++){
+        var row=table[i];
+        content(q,row[2],row[0],row[1],row[3]);mark(q,row[0],row[3]);
+    }
+    var drip=star(q,'Cold',44,301,1347,675,44,ICE,.104,1.31,.541);
+    xform(drip,null,[[44,0],[71,39],[93,11],[174,0],[222,78],[301,14]],[[44,26],[301,109]],81);add(drip);
+    var pupils=[[1107,375],[1337,533]];
+    for(var j=0;j<2;j++){
+        var p=pupils[j],t=j?384:331;
+        var disk=ring(q,'Reflection   /   '+(j+1),224,t,p[0],p[1],44,'ADD5FF',2.04);
+        pen(rootv(disk),0,[[224,0,'brake'],[234,32],[300,65]],[[224,-116],[304,63],[t,93]]);
+        add(disk,[[224,26],[254,37],[311,19],[t,0]]);
+        var flash=halo(q,'Reflection on tears',224,t,p[0],p[1]-22,38,25,'C3EDFF',32,31);
+        if(j===0)op(flash,[[224,14],[244,63],[291,11],[324,11],[331,0]]);
+        else op(flash,[[224,14],[244,61],[291,12],[324,34],[347,18],[350,0],[364,0],[372,39],[384,0]]);
+        if(j===1)op(disk,[[224,26],[254,37],[311,19],[347,11],[350,0],[364,0],[376,46],[384,0]]);
+    }
+    // Moving blockage, not a white frame. The hand darkens the cheek when it crosses.
+    for(i=0;i<5;i++){
+        var t1=[12,123,207,293,377][i];
+        var u=block(q,'Light between mullions',t1,t1+88,0,0,i===2?318:126,2755,i%3===0?'F59390':'E2EDFF');
+        xform(u,[[t1,[2213,343]],[t1+88,[-306,772]]],null,27,i===2?29:18);
+        blur(u,71);screen(u);
+    }
+    var d=base(q,333,443,'071030','Under her arm');
+    op(d,[[333,0],[346,12],[351,51],[367,39],[375,7],[389,51],[417,37],[442,17]]);
+    exhale(q,134,206,1063,611,-1,.464);exhale(q,388,443,1076,657,-1,.813);
+    return q;
+}

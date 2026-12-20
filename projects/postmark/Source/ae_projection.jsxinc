@@ -1,0 +1,65 @@
+
+// All data in these helpers comes from either a render pass or a real camera.
+// The shifted channel becomes a track matte, not the colour of the content.
+function holdOut(q,live,matte,a,b,off,index,label,invert){
+    var m=ad(q,matte,a,b,label||'Foreground / Z',off);
+    setFX(m,'ADBE Shift Channels','Recorded channel',[[1,index]]);
+    m.label=13;
+    live.setTrackMatte(m,invert?TrackMatteType.ALPHA_INVERTED:TrackMatteType.ALPHA);
+    m.enabled=false;return m;
+}
+function cornerLink(q,bed,shot,mark,first,last,srcIndex,sheet,delta){
+    var pos=[[],[],[],[]],label=shot[2]+'   /   '+mark;
+    for(var frame=first;frame<last;frame++){
+        var r=shot[3][frame-shot[0]];
+        for(var k=0;k<4;k++){
+            var p=r[k+srcIndex];
+            pos[k].push([frame-(delta||0),[p[0],p[1]]]);
+        }
+    }
+    var l=ad(q,bed,first-(delta||0),last-(delta||0),label,sheet||0);
+    fold(l,label,pos[0],pos[1],pos[2],pos[3]);
+    l.label=2;
+    return l;
+}
+function postmarkAddress(label,word,h,r){
+    if(kit[label])return kit[label];
+    var q=cp('Ink on paper   /   '+label,2048,typebin,W,H,false);
+    // Envelope UVs occupy the whole surface. Letter height varies with the small strokes.
+    var compass=ctrl(q,'Bearing',0,2048,[960,542]);
+    var z=word.length<=3?244:215;
+    var l=type(q,word,0,2048,word,960,539,z,h,{gap:31,line:[h,2.83]});
+    tie(l,compass);
+    if(r){
+        var w=measure(word,z,31,false)+113;
+        l=poly(q,label,0,2048,box(958,541,w,313),h,14);tie(l,compass);
+        l=poly(q,label,0,2048,box(958,541,w-39,272),h,4);tie(l,compass);
+        angle(compass,-13);
+    }
+    kit[label]=q;return q;
+}
+function lensDots(q,a,b,n,ink,light,rad,amount){
+    var l=sh(q,a,b,'Dust on the objective'),g=rootv(l),i;
+    for(i=0;i<n;i++){
+        var x=between(-100,2070),y=between(-110,1210),m=rad*(.079+.921*Math.pow(random(),6));
+        var pts=[];
+        for(var u=0;u<7;u++){
+            var t=u*pi*2/7;pts.push([x+Math.cos(t)*m,y+Math.sin(t)*m*.932]);
+        }
+        pathInto(g,pts);
+    }
+    fill(g,ink);stroke(g,light,1.2);
+    position(l,[[a,[-11,31]],[b,[29,-13]]]);
+    blur(l,9.7);
+    screen(l,amount||9);
+    return l;
+}
+function shutter(q,t,secs,center,k,sg){
+    var a=t,end=t+secs,shove=(sg||1)*k;
+    var l=adjust(q,'Impulse   /   '+t,t,end);
+    var x=center[0],y=center[1];
+    var pos=[[a,[x+shove,y-k*.23]],[a+2,[x-shove*.46,y+k*.32],'brake'],[a+6,[x+shove*.19,y]],[end,[x,y]]];
+    setFX(l,"ADBE Geometry2","Shock mount",[[1,center],[2,pos],[4,[[a,101.1+k*.22,'brake'],[end,100]]],[8,[[a,-shove*.027,'brake'],[a+6,shove*.008],[end,0]]]]);
+    return l;
+}
+

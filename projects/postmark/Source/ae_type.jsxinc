@@ -1,0 +1,141 @@
+// Native brush travelling mattes, hand placed against the cubic outlines.
+// One path per gesture, all timing editable in Trim Paths.
+var brushBook={
+    "神":[
+        [110,[-277,-495],[-259,-263]],
+        [105,[-473,-248],[-145,-269],[-266,-68],[-478,161]],
+        [106,[-264,-111],[-262,468]],
+        [88,[-269,-74],[-175,-22],[-88,93]],
+        [114,[-52,-345],[-42,242]],
+        [110,[-67,-269],[380,-284],[384,221]],
+        [81,[-76,-79],[416,-79]],
+        [86,[-69,129],[406,129]],
+        [117,[156,-497],[168,476]]
+    ],
+    "逃":[
+        [103,[-195,-389],[-92,-248],[-49,-117]],
+        [109,[-245,42],[-107,-18],[14,-117]],
+        [126,[17,-495],[24,-166],[3,66],[-73,234],[-220,339]],
+        [105,[402,-379],[267,-202],[198,-95]],
+        [102,[184,-111],[308,-28],[433,101]],
+        [125,[168,-503],[174,237],[264,263],[403,244],[401,95]],
+        [128,[-443,-460],[-299,-337],[-221,-212]],
+        [110,[-465,-14],[-277,-39],[-280,304]],
+        [112,[-456,422],[-270,277],[-129,373],[103,403],[462,394]]
+    ],
+    "交":[
+        [126,[0,-505],[0,-278]],
+        [105,[-476,-286],[463,-314]],
+        [112,[-112,-295],[-239,-114],[-417,45]],
+        [101,[69,-272],[284,-124],[384,16]],
+        [124,[179,-115],[63,172],[-157,350],[-463,470]],
+        [124,[-193,81],[-155,-71],[-72,86],[155,317],[479,437]]
+    ]
+};
+function calligraphy(letter,d,h,accent){
+    var tag="brush_"+letter+"_"+d+"_"+h+"_"+accent;
+    if(kit[tag])return kit[tag];
+    var data=brushBook[letter],q=cp(letter+"    /    "+data.length+" strokes    /    "+d+" fr",d+2,typebin,1200,1200);
+    var matter=cp(letter+"    /    ink track "+h+" "+d,d+2,typebin,1200,1200);
+    var i,st,fx1,line,points,w,delay,j,start,end,g;
+    for(i=0;i<data.length;i++){
+        st=data[i];w=st[0];start=Math.floor(i*.8*d/data.length);end=Math.min(d-2,start+Math.max(4,Math.ceil(d*.22)));
+        line=sh(matter,start,d+2,letter+"   brush "+(i+1));
+        points=[];for(j=1;j<st.length;j++)points.push(st[j]);
+        g=rootv(line);pathInto(g,points,false);var pp=stroke(g,"FFFFFF",w*1.16);
+        pp.property("ADBE Vector Stroke Line Cap").setValue(2);
+        pp.property("ADBE Vector Stroke Line Join").setValue(2);
+        pen(g,0,[[start,0,'drift'],[end,100]]);
+        position(line,[600,600]);line.label=i%2?11:14;
+        mark(matter,start,"画 "+(i+1));
+    }
+    var clean=type(q,"Final ink",d-3,d+2,letter,600,600,1000,h);
+    var form=type(q,"Cut metal",0,d-3,letter,600,600,1000,h);
+    var ink=ad(q,matter,0,d+2,"Stroke speed");
+    cut(q,form,ink);
+    if(accent){
+        var trace=sh(q,0,d+2,'Copperplate');
+        g=rootv(trace);
+        for(i=0;i<G[letter][1].length;i++){
+            st=G[letter][1][i];pathInto(g,st[0],true,st[1],st[2]);
+        }
+        stroke(g,accent,5);
+        pen(g,[[0,0],[d,100]],[[0,0,'brake'],[d-1,100]]);
+        position(trace,[600,600]);op(trace,[[0,91],[d-1,82],[d+1,0]]);
+    }
+    kit[tag]=q;return q;
+}
+function kanji(q,a,b,letter,x,y,z,h,d,accent){
+    var c=calligraphy(letter,d,h,accent),l=ad(q,c,a,b,letter+"   /   brush");
+    if(b-a>d+2){
+        l.timeRemapEnabled=true;
+        var rem=l.property("ADBE Time Remapping");
+        while(rem.numKeys>1)rem.removeKey(rem.numKeys);
+        l.outPoint=b*F;rem.setValueAtTime((a+d)*F,d*F);rem.setValueAtTime((b-1)*F,d*F);
+    }
+    xform(l,[x,y],z*.1);
+    return l;
+}
+function printBand(q,a,b,x,y,r,phrase,col1,z,rot,limit,reverse){
+    var c=ctrl(q,'Wheel / '+phrase,a,b,[x,y]),step=(limit||360)/phrase.length,theta,ch,k,ang,l;
+    for(var i=0;i<phrase.length;i++){
+        ch=phrase.charAt(i);if(ch==' '||ch=='　')continue;
+        ang=step*i+(rot||0);
+        theta=ang*pi/180;
+        var v=x+Math.sin(theta)*r,u=y-Math.cos(theta)*r;
+        l=type(q,"Ring   /   "+ch,a,b,ch,v,u,z,col1);
+        angle(l,ang+(reverse?180:0));tie(l,c);
+    }
+    return c;
+}
+function masterTitle(q,a,b,x,y,z,light,dark){
+    var title='夜行郵便日誌',l,p,r;
+    var hub=ctrl(q,'Title / body',a,b,[x,y]),unit=z*.911;
+    var offsets=[-.07,.158,-.134,.07,-.045,.117],dd=Math.min(32,Math.floor((b-a)/4));
+    for(var i=0;i<title.length;i++){
+        var dx=(i-2.47)*unit,dy=z*offsets[i],c=title.charAt(i);
+        var t=a+Math.floor(i*dd/6);
+        var finaldeg=[-4,8,-3,-5,6,3][i];
+        var v=type(q,c+'  relief',t,b,c,x+dx,y+dy,z,dark,{line:[dark,5]});
+        var r=type(q,c+'  print',t,b,c,x+dx,y+dy,z,light);
+        function go(l,n){
+            var at=[x+dx+n,y+dy+n*1.55];
+            xform(l,[[t,[at[0]+(i-2)*120,at[1]+(i%2==0?1:-1)*z*1.82],'brake'],[t+dd*.72,at],[b,[at[0],at[1]+(i%2?-.041:.041)*z]]],[[t,124,'brake'],[t+dd*.84,100]],[[t,finaldeg-26,'brake'],[t+dd,finaldeg],[b,finaldeg+3]],[[t,0],[t+4,100]]);
+            mb(l);tie(l,hub);
+        }
+        go(v,z*.037);go(r,0);
+    }
+    return hub;
+}
+function lineIn(q,a,b,text,x,y,size,h,times,vert,cue){
+    var p=type(q,cue||text,a,b,text,x,y,size,h,{times:times,v:vert,gap:size*.054,dx:vert?size*.4:0,dy:vert?0:size*.47,time:12,turn:6,blur:true});
+    return p;
+}
+function fitbar(q,a,b,words,x,y,size,light,dark,k,angle1){
+    var width=measure(words,size,size*.075,false)+size*.6;
+    var hub=ctrl(q,"Placard / "+words,a,b,[x,y]);
+    var l=block(q,"Paper / "+words,a,b,x,y,width,size*1.34,dark);
+    tie(l,hub);scale(l,[[a,[2,100],'brake'],[a+Math.min(12,(b-a)*.3),[100,100]]]);
+    var v=type(q,words,a,b,words,x,y,size,light,{gap:.075*size,stagger:k||1,dy:size*.18,turn:3,time:9});
+    tie(v,hub);angle(hub,angle1||0);return hub;
+}
+function trueCamera(q,name,a,b,zoom,where,focus,bank){
+    var c=q.layers.addCamera(name,[q.width/2,q.height/2]);
+    place(c,a,b,name);
+    var cam=c.property("ADBE Camera Options Group");
+    val(cam.property("ADBE Camera Zoom"),zoom);
+    var tr=tg(c);val(tr.property("ADBE Anchor Point"),focus);
+    val(tr.property("ADBE Position"),where);angle(c,bank||0);
+    c.label=13;
+    return c;
+}
+function plane(l,xyz,scale3,ry,rx,rz){
+    l.threeDLayer=true;
+    var t=tg(l);val(t.property('ADBE Position'),xyz);
+    if(scale3!==null&&scale3!==undefined)val(t.property('ADBE Scale'),typeof scale3=='number'?[scale3,scale3,scale3]:scale3);
+    if(ry!==undefined)val(t.property("ADBE Rotate Y"),ry);
+    if(rx!==undefined)val(t.property("ADBE Rotate X"),rx);
+    if(rz!==undefined)val(t.property("ADBE Rotate Z"),rz);
+    return l;
+}
+

@@ -1,0 +1,183 @@
+// 17   /   No announcement. Her eyes lift. The red signal hasn't moved.
+function eyeLetter(q,d){
+    var v=cp('17.1   |   Registered envelope  /  in hand',d,rigbin,1672,941,false);
+    var stamp0=ad(v,'P120',0,d,'The wing   /   back in her hand');
+    // The printed envelope is sheared across the place from which we saw the town.
+    xform(stamp0,[1196,254],9.83,0,98);
+    dye(stamp0,'26133C','C8ADDE',53);
+    var w=ad(v,cancellingWaves(),0,d,'The time',28);
+    xform(w,[1170,269],12.5,-12.4,79);
+    var dest=type(v,'Destination',0,d,'神様へ',861,322,58,'26103A',{gap:11,line:['290B37',.78]});
+    op(dest,83);
+    var seal=ad(v,postmarkAddress('Return','宛先不明','B10137',true),0,d,'GPO   /   return');
+    xform(seal,[862,520],45.4,-1,74);
+    var l=content(q,v,0,d,'Emulsion on the airmail');
+    fold(l,'The four points',[49,448],[888,640],[263,1021],[1102,1213]);
+    blur(l,.39);
+}
+function eyeOnly(q,id,a,b,u,v,wd,ht,k){
+    var l=content(q,id,a,b,id+'   /   '+(u==1113?'Lid':'Mouth'));
+    circleCut(l,u,v,wd,ht,Math.min(wd*.16,15));
+    if(k)dye(l,'040028','D2B9E9',k);
+    return l;
+}
+function signalEye(){
+    var q=cp("17.2   |   An instant of recognition",221,cbin);
+    content(q,'P02',0,221,'Reference view');
+    eyeLetter(q,221);
+    var draws=[[11,26,'P132'],[26,41,'P04'],[41,47,'P132'],
+          [92,99,'P131'],[99,136,'P130'],[136,139,'P131'],[139,150,'P130'],
+          [150,157,'P131'],[157,200,'P130'],[200,204,'P131'],[206,209,'P132'],[209,215,'P04'],[215,219,'P132']];
+    var j,k;
+    for(j=0;j<draws.length;j++){
+        k=draws[j];eyeOnly(q,k[2],k[0],k[1],1113,315,159,130,7);
+    }
+    eyeOnly(q,'P04',8,57,1056,557,57,33,5);
+    eyeOnly(q,'P130',89,150,1056,557,57,33,9);
+    eyeOnly(q,'P04',153,221,1056,557,57,33,4);
+    // Exhalation, very small. The same pin of red is both outside and inside.
+    exhale(q,59,203,1188,650,-1,.763);
+    var ext=halo(q,'Unchanged signal',0,221,189,369,91,73,'EF1743',79,
+        [[0,49],[61,14],[91,29],[118,39],[184,64],[195,76],[214,16]]);
+    var ray=star(q,'Window / signal',0,221,189,369,270,'FF7844',.019,1,.131);
+    xform(ray,null,[[0,42],[106,27],[193,83],[221,36]],-4,[[0,48],[72,6],[176,23],[194,37],[221,4]]);
+    add(ray);
+    var refl=halo(q,'A red mote on her iris',93,207,1264,384,19,17,'FF1848',21,
+         [[93,0],[109,55],[156,26],[184,52],[192,91],[203,0]]);
+    var little=star(q,'Inverted image',93,204,1264,384,92,'FF8A63',.055,.97,.46);
+    add(little,[[93,0],[98,53],[141,26],[177,31],[192,93],[204,0]]);
+    angle(little,[[93,-27],[192,11],[204,39]]);
+    scale(little,[[93,7],[127,23],[176,15],[192,56],[204,0]]);
+    // Line of water moving toward the inner corner of the eye.
+    var tear=sh(q,99,209,'Lacrimal meniscus'),g=rootv(tear);
+    pathInto(g,[[1362,367],[1321,399],[1273,411],[1232,408],[1201,408]],false,
+            [[0,0],[24,-15],[17,-2],[12,3],[11,0]],[[-9,9],[-19,9],[-17,2],[-12,-1],[0,0]]);
+    stroke(g,'C3DDFF',2.05);pen(g,[[99,19],[166,24],[189,43],[207,62]],[[99,20],[171,82],[192,93],[207,100]]);
+    add(tear,[[99,0],[153,37],[192,62],[203,21],[209,0]]);blur(tear,1.37);
+    var drop=star(q,'Water catches the signal',127,210,1275,413,31,'F1EDE4',.045,1,.53);
+    xform(drop,[[127,[1309,403]],[172,[1257,411]],[191,[1245,408]],[210,[1239,408]]],
+        [[127,0],[146,36],[174,17],[192,88],[210,13]],[[127,3],[210,63]],[[127,0],[143,48],[192,74],[210,0]]);
+    add(drop);
+    var frost=halo(q,'Wind / fading',0,221,491,199,181,472,'1451C8',156,16);
+    xform(frost,[[0,[629,315]],[109,[370,235]],[221,[184,267]]],null,-7,
+         [[0,37],[62,22],[192,16],[221,0]]);
+    return q;
+}
+
+// Calibrated studio coordinates. A red light goes by twice and comes to rest.
+function overWire(q,b,kk,a1,end,a2,e2,pole){
+    var parent=ctrl(q,'Rail side   /   '+kk,a1,end,[0,0]),i,l;
+    var o='0F0E36',r='352D66';
+    var line=sh(q,a1,end,'Iron lattice / '+kk),g=rootv(line);
+    for(i=-4;i<7;i++){
+        var y=294+42*i;
+        pathInto(g,[[i%2?-14:14,y],[i%2?14:-14,y+42]],false);
+    }
+    pathInto(g,[[-14,134],[-14,603]],false);
+    pathInto(g,[[14,134],[14,603]],false);
+    stroke(g,o,4.7);tie(line,parent);
+    var rack=block(q,'Catenary tie',a1,end,71,251,301,8,o);tie(rack,parent);
+    var post=block(q,'Siding',a1,end,0,439,6,433,o);tie(post,parent);
+    for(var j=0;j<=4;j++){
+        l=block(q,'Cap',a1,end,7,215+4*j,77-j*4,3.1,r);tie(l,parent);
+    }
+    var brace=poly(q,'Brace',a1,end,[[14,337],[94,254]],o,6,false);
+    tie(brace,parent);
+    if(pole){
+        var frame=block(q,'Arm',a1,end,161,303,6,128,o);tie(frame,parent);
+        var body=ring(q,'Housing',a1,end,161,385,29,o,0,61);tie(body,parent);
+        tie(ring(q,'Shade',a1,end,161,385,29,'615883',1.75,61),parent);
+        for(i=0;i<3;i++){
+            var lit=i==2;
+            l=ring(q,'Signal '+i,a1,end,161,351+i*33,12.2,lit?'F93A34':'090B2B');tie(l,parent);
+            l=ring(q,'Rim',a1,end,161,351+i*33,13.7,lit?'FFA062':'242956',1.1);tie(l,parent);
+        }
+        var spot=halo(q,'One red light',a1,end,161,418,22,21,'FB1235',32,90);tie(spot,parent);
+        var lamp=star(q,'Indication',a1,end,161,417,97,'FF7643',.029,1,.23);tie(lamp,parent);add(lamp,76);
+        tie(add(ring(q,'Lens',a1,end,161,417,6.3,'FFAE62'),82),parent);
+    }
+    position(parent,kk?[[a1,[a2,0],'drift'],[end,[e2,0]]]:
+        [[a1,[1919,0],'brake'],[398,[734,0]],[471,[728,0]],[end,[728,0]]]);
+}
+function stationPlate(){
+    var q=cp("17.3   |   The halt",1075,rigbin,W,H,false),l,i;
+    l=ad(q,"P21",221,1075,'Road to the station');
+    xform(l,[[221,[1206,402],'brake'],[419,[656,409]],[478,[655,409]],[1075,[655,409]]],136);
+    dye(l,'171435','7C9EE4',61);
+    // Two appearances of the very same stop light, in the very same aspect.
+    overWire(q,1075,2,221,303,626,-531,true);
+    overWire(q,1075,1,222,336,1440,-619,false);
+    overWire(q,1075,0,221,1075,0,0,true);
+    field(q,221,1075,213,[ICE,'BCD3FF','91A4FF'],2.47,-351,572,'Snow on the far side');
+    var l0=sh(q,221,1075,'Wind through the wires'),w=rootv(l0);
+    for(i=0;i<3;i++){
+        var r=273+i*11;
+        pathInto(w,[[4,r],[722,r-28],[2038,r-7]],false,
+           [[0,0],[-214,51],[-402,31]],[[241,16],[515,39],[0,0]]);
+    }
+    stroke(w,'161034',2.67);op(l0,71);
+    return q;
+}
+function seated(q){
+    // The sleeping pose never overlays the entire car. A single held drawing
+    // keeps outlines on the window frames and the moquette weave stationary.
+    content(q,'P124',221,1075,'The same three windows');
+    var cells=[[221,287,'P01'],[287,299,'P133'],[299,645,'P124'],[645,652,'P129'],
+            [652,658,'P127'],[658,667,'P128'],[667,1075,'P123']];
+    var i,u,l;
+    for(i=0;i<cells.length;i++){
+        u=cells[i];
+        if(u[2]=='P124')continue;
+        l=content(q,u[2],u[0],u[1],u[2]+'    /    one passenger');
+        var pts=[[1186,471],[1219,385],[1268,350],[1309,355],[1361,380],[1437,398],
+            [1524,477],[1519,627],[1442,686],[1414,705],[1168,694],[1159,643],[1190,578]];
+        mask(l,pts,7,MaskMode.ADD,'Identity / sealed envelope');
+        if(i==0){
+            // Lift out her painted halo and put an independent glass ring above it.
+            mask(l,[[1225,298],[1366,294],[1362,364],[1313,352],[1253,347]],3,MaskMode.SUBTRACT,'The ring');
+        }
+        if(i==3||i==4||i==5)dye(l,'0F1135','C5A9C1',12);
+    }
+    // The stamp, the ink and both thumbs move on the same exposure sheet.
+    // Positions are in the native 1672x941 drawings (not in comp space).
+    var reg=[[1274,585,66,1],[1282,613,63,2],[1282,621,62,0],
+          [1281,626,57,-2],[1291,622,51,0],[1290,621,49,0],[1293,620,43,-2]];
+    for(i=0;i<cells.length;i++){
+        var row=reg[i],sc=1920/1672,ww=row[2],xx=row[0]*sc,yy=540+(row[1]-470.5)*sc;
+        var s0=cells[i][0],s1=cells[i][1];
+        var hit=ad(q,postmarkAddress('Return','宛先不明','B10137',true),s0,s1,'The address / still rejected');
+        xform(hit,[xx-1,yy+.03*ww],ww*.051,row[3]-1,78);
+        var corner=ad(q,'P120',s0,s1,'Wing / the same coordinates');
+        xform(corner,[xx+ww*.430,yy-ww*.169],ww*.012,row[3],78);
+        dye(corner,'28102B','D39DAD',48);
+    }
+    var sig=ad(q,stationPlate(),221,1075,'Statement / the same signal',221);
+    mask(sig,box(366,439,544,253),16,MaskMode.ADD,'Left light');
+    mask(sig,box(955,439,502,257),14,MaskMode.ADD,'Centre light');
+    var up=[[1280,305],[1819,305],[1819,547],[1733,518],[1637,489],
+       [1585,434],[1544,397],[1502,385],[1448,395],[1401,437],[1388,551],[1280,562]];
+    var down=[[1280,305],[1819,305],[1819,547],[1734,537],[1632,530],
+       [1574,483],[1530,446],[1485,437],[1436,452],[1398,489],[1388,555],[1280,562]];
+    var rightLight=mask(sig,up,9,MaskMode.ADD,'Right pane   /   her silhouette');
+    var edgeProp=rightLight.property("ADBE Mask Shape");
+    edgeProp.setValueAtTime(642*F,shape(up,true));
+    edgeProp.setValueAtTime(669*F,shape(down,true));
+    op(sig,[[221,82],[320,76],[391,68],[841,60],[978,39],[1075,31]]);
+    // Train decelerates under the sodium lamps. The one point of signal red
+    // leaks into the near glass before the lettering drops away.
+    var power=halo(q,'Signal on glass',363,1075,893,417,71,57,'E52432',59,43);
+    op(power,[[363,0],[425,42],[635,12],[732,41],[885,29],[909,6],[916,37],[932,0],[1075,0]]);
+    l=sh(q,218,1075,'Window lights / the floor');
+    var g=rootv(l);
+    for(i=0;i<3;i++)pathInto(g,box(-541+i*511,0,399,52));
+    fill(g,'FF6844');
+    xform(l,[[218,[2271,1051],'brake'],[411,[1134,1052]],[1075,[1134,1052]]],null,0,
+        [[218,4],[307,19],[464,9],[671,4],[853,0]]);
+    add(l);blur(l,33);
+    sweep(q,236,321,true,.53);
+    var shade=block(q,'The last girder',259,403,960,540,359,2521,INK);
+    xform(shade,[[259,[2320,529],'drift'],[403,[-510,514]]],null,14,28);blur(shade,114);
+    var dust=halo(q,'Reflected blue',254,853,1379,318,336,226,'2A38B9',281,18);
+    op(dust,[[254,5],[436,17],[617,24],[649,2],[853,0]]);
+    exhale(q,340,495,1472,536,-1,.299);
+}

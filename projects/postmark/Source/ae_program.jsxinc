@@ -1,0 +1,32 @@
+
+// Music and all chapter cuts live in one program. No audio is nested.
+// Timing is in frames at exactly 60.00 fps. A chapter's out point is exclusive.
+function program(cuts,first,last,still){
+    var start=D.blocks[first-1][0],end=D.blocks[last-1][1];
+    var q=cp((first===1&&last===17?'POSTMARK     夜行郵便日誌    /    Study mix':'Proof   /   '+first+' – '+last),end-start,story,1920,1080,false);
+    var ch=[],total=0;
+    for(var i=first-1;i<last;i++){
+        counter=i*24191+1;
+        var row=D.blocks[i],a=row[0]-start,b=row[1]-start;
+        mark(q,a,row[2]+'    '+row[4]+'   /   '+row[3]);
+        step='Chapter '+row[2];
+        var part=cuts[i-first+1]();
+        if(lengthOf(part)!==b-a)throw new Error('Wrong chapter length '+row[2]);
+        var l=ad(q,part,a,b,row[2]+'    '+row[4]+'   /   '+row[3]);l.label=[11,10,14,12,2,9][i%6];
+        ch.push(part);total+=b-a;
+    }
+    if(total!==lengthOf(q)||N!==total)throw new Error('Conform mismatch');
+    q.comment='A solitary passenger on the night train. 1920 × 1080 / 60p.';
+    for(i=0;i<D.lines.length;i++){
+        var sec=D.lines[i],rel=sec[0]-start;
+        if(rel>1&&rel<total){
+            var lyric=new MarkerValue(sec[1]);
+            lyric.label=2;
+            var crowded=false,m=q.markerProperty;
+            if(m.numKeys>0&&Math.abs(m.keyTime(m.nearestKeyIndex(rel*F))/F-rel)<9)crowded=true;
+            if(!crowded)m.setValueAtTime(rel*F,lyric);
+        }
+    }
+    soundtrack(q,start,total);q.time=F*Math.min(total-1,(still||89));
+    return q;
+}

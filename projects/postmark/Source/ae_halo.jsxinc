@@ -1,0 +1,84 @@
+// 10.D   |   What the moon really is
+function underGlass(q){
+    var shade=medicalLight(),act=feverDream(),l,t;
+    var iris=ad(q,shade,443,775,'The reverse of the moon');
+    // Open out from a disc of letters through a circular window.
+    var join=ring(q,'Iris opens',427,468,960,540,362,'ECC7C2',5.5);
+    scale(join,[[427,76,'soft'],[443,115,'launch'],[468,344]]);
+    op(join,[[427,0],[438,65],[451,47],[467,0]]);bloom(join,41,132,.31);
+    shutter(q,443,12,[960,540],7,-1);
+    var cel=stills(q,act,498,552,[[498,1138,425,239,-11,'brake'],[515,1110,427,186,-12],[545,997,480,158,-6,'launch'],[552,1012,460,171,-8]],'An unanswered call',56);
+    var shadow=ad(q,shade,498,552,'Veiled light',55);
+    op(shadow,[[498,52,'brake'],[509,9],[537,11],[551,25]]);screen(shadow);
+    l=stills(q,act,634,691,[[634,993,533,119,-2,'drift'],[662,1069,497,147,1.3,'brake'],[676,1163,443,195,6.2],[691,1183,432,203,5]],'Between two stations',192);
+    shutter(q,666,12,[1028,416],12);
+    // The iris fills the frame. The machine runs on inside it for eleven frames.
+    var ks=[[719,1104,373,459,-17,'brake'],[743,1209,462,225,-6,'drift'],[758,991,521,117,-.78],[781,978,523,111,-1.5,'brake'],[797,1051,492,138,4.2],[817,1112,457,155,-1.2,'launch'],[831,1136,459,158,-1.4,'brake'],[842,1046,503,126,-2.1],[857,1084,463,143,-2.8,'s'],[873,1398,359,374,13,'launch'],[879,1400.8,359.4,419,18,'launch'],[882,1400.8,359.4,727,30,'launch'],[885,1400.8,359.4,1366,43]];
+    l=stills(q,act,719,885,ks,'A memory of falling asleep',277);
+    var glow=ad(q,shade,719,775,'The impossible pupil',276);
+    var cut=ring(q,'Iris',719,775,960,540,288,'FFFFFF');
+    xform(cut,[[719,[959,523],'brake'],[743,[713,369]],[758,[1143,356]],[775,[1102,359]]],[[719,142,'brake'],[743,70],[766,16]]);
+    blur(cut,37);glow.setTrackMatte(cut,TrackMatteType.ALPHA);cut.enabled=false;
+    screen(glow,[[719,67,'brake'],[742,19],[750,0]]);
+    // Re-project the five holes in the wrist tag through the same camera as the painting.
+    var dots=[[1195,267],[1205,282],[1214,297],[1220,313],[1224,330],[1226,348],[1225,365]];
+    for(var j=0;j<dots.length;j++){
+        var first=833+j*4;
+        var pulse=ring(q,'Perforation   /   '+(j+1),first,885,dots[j][0]*1.14833,dots[j][1]*1.14833,j===3?6.56:4.4,j===3?'FE5E68':ICE);
+        tie(pulse,l);
+        op(pulse,[[first,0],[first+2,94],[first+16,j===3?96:22],[884,j===3?67:21]]);
+        if(j===3){bloom(pulse,19,128,.91);scale(pulse,[[first,97],[873,86,'launch'],[885,931]]);}
+    }
+    splash(q,552,578,1867,423,'A1E4ED',37);
+    splash(q,607,642,201,87,'FF6163',36);
+    splash(q,718,762,974,518,'B5EBFD',42);
+    splash(q,758,780,482,246,'F7D2D1',26);
+    shutter(q,761,11,[970,465],9,-1);shutter(q,790,12,[975,589],17);
+    shutter(q,831,10,[867,461],14,-1);
+    zoomSmear(q,871,885,957,540,64,true);
+}
+function moonNames(q){
+    var i,l;
+    for(i=0;i<4;i++){
+        var d=[443,455,469,483][i],sign=i<2?-1:1,cy=i%2===0?389:643,cx=960+641*sign;
+        var label=type(q,'Parallel',d,508,'くるくる'.charAt(i),cx,cy,212,PAPER,{times:[d],grow:1.84,turn:sign*37,time:13,line:[INK,11]});
+        xform(label,[[d,[cx,cy-15]],[491,[cx-19*sign,cy+12],'launch'],[508,[cx+723*sign,cy+66]]],null,[[d,1],[496,-6],[508,48]]);
+    }
+    var lit=type(q,'Shiver',497,552,'真白な',1384,816,213,PAPER,{times:[497,523,537],turn:-14,dy:93,time:13,grow:1.24,line:[COAL,7]});
+    xform(lit,[[497,[1355,773]],[552,[1387,857]]],null,[[497,1.5],[551,-4.6]]);
+    var fold0=poly(q,'Stutter',500,551,[[814,845],[1565,901],[1582,939],[1607,799],[1627,932],[1647,878],[1664,896],[1843,905]],'FFA5AC',4.8,false);
+    pen(rootv(fold0),[[500,0],[539,0],[551,98]],[[500,1],[537,100]]);
+    for(i=0;i<2;i++){
+        var a=i?576:552,sg=i?1:-1,x=960+sg*662,y=530+sg*103;
+        var word=type(q,i?'Luna':'Full',a,641,'満月'.charAt(i),x,y,419,ICE,{times:[a],grow:.245,time:19,turn:sg*52,line:[COAL,17]});
+        xform(word,[[a,[x+151*sg,y-543*sg],'brake'],[a+17,[x,y]],[611,[x+29*sg,y+73*sg],'launch'],[640,[x+838*sg,y+441*sg]]],
+              [[a,146,'brake'],[a+19,96],[620,109],[641,159]],[[a,sg*19],[607,sg*4],[641,sg*77]]);
+        var rim=word.duplicate();rim.moveAfter(word);solidInk(rim,'DE2054');
+        position(rim,[[a,[x+198*sg,y-556*sg],'brake'],[a+17,[x+11,y+9]],[611,[x+29*sg+17,y+73*sg+13],'launch'],[640,[x+838*sg,y+441*sg]]]);
+    }
+    l=type(q,'And',606,641,'が',1635,939,134,PAPER,{times:[607],grow:2.6,turn:41,time:11,line:[INK,9]});
+    position(l,[[607,[1687,927]],[621,[1644,924],'launch'],[641,[2144,998]]]);
+    var void0=type(q,'Hollow',636,699,'凍った',1611,532,191,'F1EBE1',{v:true,times:[636,663,677],gap:29,grow:1.41,time:14,dx:-79,line:[INK,6]});
+    angle(void0,[[636,-8],[683,1],[699,13]]);op(void0,[[636,100],[690,100],[699,0]]);
+    var disk=ring(q,'Empty sun',688,742,970,515,212,'A31041');
+    xform(disk,[[688,[1044,539]],[719,[950,509]],[742,[983,480]]],[[688,0,'brake'],[702,156],[717,147,'launch'],[742,0]],null,[[688,9],[691,92],[718,95],[725,0]]);
+    var morning=type(q,'A hollow morning',691,755,'窓に',960,519,266,PAPER,{times:[691,719],turn:-28,dy:122,grow:1.51,line:['530932',9]});
+    xform(morning,[[691,[968,557]],[718,[950,539],'brake'],[744,[1527,805]],[755,[1577,850]]],[[691,121],[717,102,'brake'],[741,79],[755,81]],
+        [[691,-8],[719,4],[742,-12]],[[691,100],[748,100],[755,0]]);
+    var pulse=type(q,'Dizzy',759,866,'手紙を映す',1203,838,174,PAPER,
+              {times:[759,774,788,816,829],grow:1.68,time:13,gap:25,turn:12,dy:-115,line:[INK,9],blur:true});
+    xform(pulse,[[759,[1178,817]],[837,[1222,883],'launch'],[866,[2894,1337]]],
+       [[759,107],[801,98],[849,101]],[[759,5.2],[832,-8.1],[865,-18]]);
+}
+function falseLight(){
+    var q=shot('10','手紙を映   /   A false light',885);
+    mark(q,0,'The silent girl sings');mark(q,165,'Paper sheep');mark(q,443,'A false light');mark(q,666,'Eyes open');mark(q,831,'Cannot look');
+    base(q,0,885,INK);ad(q,mobile(),0,443,'Voice   /   the turn of the paper');
+    var dazzle=cp('10.4   |   Left arm under the lights',885,cbin);
+    underGlass(dazzle);
+    scale(ad(q,dazzle,443,885,'Lamp   /   her left sleeve',443),[-100,100]);
+    moonNames(q);
+    var n=adjust(q,'Cyan dyes',443,885);bloom(n,21,175,.197);
+    vignette(q,443,885,21);filmDrift(q,443,885,.69);grain(q,443,885,1.62);
+    return q;
+}

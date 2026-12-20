@@ -1,0 +1,309 @@
+
+// 13  A mechanical refusal. This sequence uses the three separations photographed by
+// the CG cameras. Red tracks the unique airmail, green the clock, blue other letters.
+function rejectedClock(){
+    var q=cp('13.1   |   Disorder in a watch',888,cbin);
+    var r=D.clock,l,i,pass,g,h,w,grade0;
+    for(i=r.length-1;i>=0;i--){
+        var a=r[i][0],b=r[i][1],id=r[i][2];
+        l=ad(q,'Clock',a,b,id+'    /    watch',a);l.label=10;
+        mark(q,a,id+'    /    plate');
+        if(i<=4)dye(l,'080428','847BCC',34);
+        else if(i<=7)dye(l,'110320','DB6482',43);
+        else if(i<=12)dye(l,'070626','9282E2',31);
+        else dye(l,'0F0014','FF3657',63);
+    }
+    // Relight the gear train while keeping the tiny black type on the moving paper legible.
+    l=ad(q,'Clock',0,888,'Metal only   /   keys');
+    dye(l,'14042C','EE8372',42);
+    op(l,[[0,77],[199,44],[300,68],[386,87],[417,12],[498,100],[593,81],[701,31],[822,55]]);
+    holdOut(q,l,'Key',0,888,0,3,'Green   /   gear train');
+    l=ad(q,'Clock',0,888,'Background paper, alternate exposure');
+    dye(l,'331645','7694D5',57);op(l,83);
+    holdOut(q,l,'Key',0,888,0,4,'Blue   /   the pile');
+    l=ad(q,'Clock',0,888,'Key letter, natural light');
+    dye(l,'221138','F1C4A4',27);
+    holdOut(q,l,'Key',0,888,0,2,'Red   /   the one letter');
+    // Two seals share one UV coordinate system. They never cover a foreground sleeve.
+    var ink=postmarkAddress('To','神様へ','371436',false);
+    var wrong=postmarkAddress('Return','宛先不明','B10137',true);
+    var cuts=[0,1,3,4,8,9,10,11,13,14,15,16];
+    for(i=0;i<cuts.length;i++){
+        var ix=cuts[i];a=r[ix][0];b=r[ix][1];
+        // Above the fold the paper actually lifts. Suppress the old text as that happens.
+        if(ix==11)b=635;
+        var marked=ix>=9;
+        w=cornerLink(q,marked?wrong:ink,r[ix],marked?'Returned':'To',a,b,1);
+        w.blendingMode=BlendingMode.MULTIPLY;
+        holdOut(q,w,'Key',a,b,a,2,'Keep the edge   /   '+r[ix][2]);
+        op(w,ix===11?[[a,96],[624,94],[635,0]]:ix===9?[[498,0],[501,100],[553,93]]:95);
+    }
+    lensDots(q,0,888,146,'9683FF','FCCCBA',43,9);
+    vignette(q,0,888,41);
+    return q;
+}
+function clockFracture(q,base0,t0){
+    var t=t0,i;
+    // A narrow band picks up each skipped subdivision before the next hard cut.
+    var z=[14,27,34,41,69,76,83,96,117,124,138,145,152,159,180,194,207,235,249,263,291,304,318,332,346,359,366,374,381,
+       401,408,415,423,429,437,457,470,477,484,512,519,526,539,567,581,588,595,602,623,637,651,659,678,692,699,706,712,
+       734,740,747,754,766,775,782,789,796,810,817,823];
+    for(i=0;i<z.length;i++){
+        t=z[i];
+        var v=(i%2?1:-1),n=Math.min(829,t+6),col1=(i%3==1?RED:i%3===0?TEAL:PAPER),y=(i*381)%981;
+        if(t>=553&&t<610)continue;
+        if(i%4===0||t>=760){
+            var band=splitPrint(q,t,n,'Clock',t,[[y-19,13],[y+11,31+27*(i%3)],[122+((i*83)%801),8]],'110527',col1,v*(58+21*(i%4)));
+            op(band,[[t,81],[n,9]]);
+        }else if(i%4==1){
+            var r=ring(q,'Counter   /   '+i,t,t+9,960+v*127,539,369,col1,2.3);
+            xform(r,null,[[t,41,'drift'],[t+9,164]],null,[[t,81],[t+9,0]]);add(r);
+        }else if(i%4==2){
+            var p=star(q,'Glint   /   '+i,t,t+9,960+490*v,308+y*.47,149,col1,.107,1,.103);
+            xform(p,null,[[t,36],[t+2,111,'drift'],[t+9,0]],v*33,[[t,65],[t+9,0]]);add(p);
+        }else{
+            var y0=19+y;
+            var stro=block(q,'Carriage return',t,t+8,960,y0,837,1.83,col1);
+            xform(stro,[[t,[960-1210*v,y0]],[t+8,[960+1210*v,y0-468]]],null,-12*v,68);add(stro);mb(stro);
+        }
+    }
+}
+function tremble(q,first,last,loc,amount){
+    var l=adjust(q,'Breath arrested',first,last),xy=[],deg=[];
+    for(var i=first;i<=last;i+=2){
+        var a=amount*(1-.91*progress(i,first,last));
+        xy.push([i,[960+a*Math.sin((i-first)*.387),540+a*Math.cos((i-first)*.826)*1.38]]);
+        deg.push([i,.081*a*Math.cos(.361*(i-first))]);
+    }
+    setFX(l,"ADBE Geometry2","Short breath",[[2,xy],[4,[[first,104],[last,101]]],[8,deg]]);
+}
+function noAddress(){
+    var q=shot('13','宛先不明   /   THE WATCH',888),i,k,l;
+    step='13 / register';
+    var mech=rejectedClock();
+    var firstPlate=ad(q,mech,0,888,'Clockwork   /   17 shots');
+    var n=[55,166,276,387,498,609,720,761,803,831,872,879];
+    var sq=['宛','先','不','明','Stamp','Clench','Iris','Opposition','Last spring','Silence','Glass','Air'];
+    for(i=0;i<n.length;i++)mark(q,n[i],sq[i]);
+    var d=[38,42,44,47];
+    var colors=[[PAPER,RED,TEAL],['F7C86B',RED,PAPER],[ICE,'D31C57',TEAL],[PAPER,GOLD,'F31A52']];
+    for(i=0;i<4;i++){
+        var a=n[i]-2,b=a+d[i]+2,c=colors[i];
+        step='13 / sort '+i;
+        hourDie(q,i,a,b,c[0],c[1],c[2]);
+    }
+    step='13 / the day turns over';
+    zoomSmear(q,0,13,945,510,41,false);
+    railglass(q,[[8,[1842,133]],[20,[1462,315]],[45,[1249,359]]],0,8,47,1.1);
+    paperGate(q,6,57,479,-24,RED);
+    clockScrape(q,41,58,3,COAL,TEAL,81);
+    glassSlip(q,55,75,'Clock',55,GOLD,40);
+    clockScrape(q,96,112,4,INK,RED,91);
+    comb(q,'Time / strip',97,105,'Clock',97,false,[UV,ICE,PINK],228);
+    zoomSmear(q,99,110,755,371,38,true);
+    // The gears feed a second optical exposure into the same punched image.
+    var l=ad(q,'Clock',110,167,'Escapement, reflected');
+    threshold(l,.39,'1B061B','DC123E');
+    holdOut(q,l,'Key',110,167,110,3,'Rose / gear');
+    op(l,[[110,88,'brake'],[143,46],[159,82],[167,9]]);
+    glassSlip(q,125,142,'Clock',125,'F67343',71);
+    flashink(q,154,174,'Clock',154,-32,-17,PINK);
+    clockScrape(q,166,188,4,COAL,ICE,73);
+    shutter(q,207,13,[936,534],13,1);
+    zoomSmear(q,203,220,961,415,34,true);
+    splash(q,201,223,239,667,RED,45);
+    clockScrape(q,221,239,2,'040A32','FF939E',78);
+    var l=ad(q,mech,221,274,'Paper   /   deep shadow',221);
+    dye(l,'18072C','A799DA',74);op(l,[[221,23],[239,17],[262,0]]);
+    var redline=poly(q,'Cross out',241,277,[[382,793],[983,544],[1681,163]],'BF083F',13,false);
+    pen(rootv(redline),0,[[241,0,'drift'],[252,100]]);op(redline,[[241,0],[249,89],[266,42],[277,0]]);
+    softedge(redline,2.4,29);
+    flashink(q,262,281,'Clock',262,23,7,RED);
+    var fillPlate=reprint(q,277,322,mech,277,'0E0829','8D0355','mask');op(fillPlate,[[277,56],[319,9]]);
+    // Bring the inks back on top of the translucent technical pass.
+    fillPlate.moveBefore(firstPlate);
+    step='13 / escapement';
+    clockScrape(q,318,341,3,COAL,'F44854',89);
+    zoomSmear(q,323,334,1210,562,37,true);
+    glassSlip(q,331,357,'Clock',331,TEAL,127);
+    var solo=ad(q,'Clock',348,387,'Clock   /   stutter',344);
+    setFX(solo,'ADBE Venetian Blinds','Tooth gap',[[1,58],[2,-24],[3,39],[4,1.2]]);
+    dye(solo,'180B2F','F47B53',92);
+    position(solo,[[348,[1069,543],'brake'],[375,[963,540]],[387,[942,543]]]);
+    op(solo,[[348,27],[359,44],[366,49],[381,26],[387,0]]);
+    shutter(q,366,12,[960,540],18,-1);
+    glassSlip(q,387,401,'Clock',387,RED,95);
+    zoomSmear(q,432,443,864,477,31,true);
+    clockFracture(q,mech,0);
+    // A single face across seven exposures. No duplicate in the windows.
+    step='13 / not delivered';
+    var first=setCel(q,439,471,'P29',
+       [[439,.507,.387,2.7,-9,'brake'],[454,.516,.404,1.528,-2],[471,.52,.418,1.33,.4]]);
+    var shuttered=ad(q,'Clock',439,468,'The watch remains in her shadow',439);
+    holdOut(q,shuttered,'Key',439,468,439,3,'Gears');
+    dye(shuttered,COAL,RED,96);screen(shuttered,[[439,75,'drift'],[457,27],[468,0]]);
+    var dark=halo(q,'Trembling filament',441,467,749,495,58,11,'C41854',38,49);
+    angle(dark,-12);op(dark,[[441,1],[451,69],[467,0]]);
+    shutter(q,441,13,[960,540],13,-1);
+    flashink(q,469,491,'Clock',469,8,-17,'FE376B');
+    paperGate(q,481,519,504,22,PAPER);
+    var dawn=base(q,494,504,COAL,'Pre-strike');op(dawn,[[494,2],[497,84],[502,4],[504,0]]);
+    // A single cancellation exactly aligned to the object and a counter-rotating dial.
+    var arm0=cancellation(q,498,556,967,550,439,'FFA995',RED,'');
+    angle(arm0,[[498,116],[555,274]]);
+    scale(arm0,[[498,251,'brake'],[511,99],[534,108,'launch'],[556,305]]);
+    pulseCircle(q,933,489,498,18,699,RED,79);
+    shutter(q,498,17,[960,540],31,1);
+    clockScrape(q,498,524,3,'190221','E9294B',88);
+    glassSlip(q,539,558,'Clock',539,PINK,19);
+    // An expression shown partially behind the rapidly shrinking ring.
+    for(i=0;i<2;i++){
+        var st=i?588:561,end=i?610:588;
+        setCel(q,st,end,i?'P57':'P30',i?
+           [[588,.501,.407,1.235,-.5],[604,.504,.388,1.41,1.5],[610,.502,.39,1.86,-4]]:
+           [[561,.508,.343,1.689,-9,'brake'],[575,.503,.408,1.224,-1],[588,.501,.407,1.235,-.5]]);
+    }
+    var filmL=ad(q,'Clock',561,611,'Mechanical eclipse',561);
+    var gear=holdOut(q,filmL,'Key',561,611,561,3,'Perimeter');
+    circleCut(filmL,960,517,676,561,169,MaskMode.SUBTRACT);
+    op(filmL,[[561,88],[591,29],[609,76]]);
+    flashink(q,559,570,mech,559,15,-8,TEAL);
+    splash(q,586,606,775,436,RED,31);
+    shutter(q,588,11,[960,540],11,1);
+    clockScrape(q,609,629,3,COAL,'96CAFA',91);
+    glassSlip(q,609,621,'Clock',609,GOLD,60);
+    // Heart of the mechanism closes. Clearance is defined by the green ID even at a grazing angle.
+    var portrait=cp('13.3   |   Held in the mechanism',169,cbin);
+    setCel(portrait,0,123,'P27',[[0,.492,.409,1.972,-2,'brake'],[74,.511,.418,1.188,1],[123,.526,.451,1.293,-2]]);
+    setCel(portrait,123,169,'P28',[[123,.526,.451,1.293,-2],[161,.519,.376,2.083,-8],[169,.522,.417,2.341,-1]]);
+    var br=ad(q,portrait,638,807,'Behind a gear',0);
+    // The iris opens on the face rather than double-exposing the letter over it.
+    var blade=circleCut(br,960,540,300,300,36,MaskMode.ADD);
+    var kernel=blade.property("ADBE Mask Shape"),r0;
+    var sph=[[638,906,721,82,36],[653,986,691,399,313],[662,1033,698,337,246],[672,1145,645,24,9],
+             [696,997,517,9,6],[712,1001,532,121,106],[726,973,555,474,405],[745,959,521,532,494],
+             [760,958,533,342,303],[774,973,537,213,221],[787,970,521,44,39],[801,961,519,6,5]];
+    for(i=0;i<sph.length;i++){
+        var sp0=sph[i];r0=disk(sp0[1],sp0[2],sp0[3],sp0[4]);kernel.setValueAtTime(F*sp0[0],shape(r0[0],true,r0[1],r0[2]));
+    }
+    op(br,[[638,0],[651,91],[662,92],[672,0],[699,0],[713,89],[722,100],[762,100],[788,73],[799,0],[807,0]]);
+    var gear0=ad(q,'Clock',638,807,'Clock aperture',638);
+    holdOut(q,gear0,'Key',638,807,638,3,'Moving eyelid');
+    dye(gear0,'08041E','F04169',[[638,62],[702,75],[748,91],[761,68],[804,73]]);
+    op(gear0,[[638,68],[657,22],[666,89],[705,33],[729,13],[754,17],[789,87],[807,81]]);
+    var post=ad(q,'Clock',685,805,'Arrested letter',685);
+    holdOut(q,post,'Key',685,805,685,2,'Outward flap');
+    dye(post,RED,PAPER,71);op(post,[[685,100],[710,0],[768,0],[798,91]]);
+    comb(q,'Hinge / three presses',651,660,'Clock',651,false,[PAPER,RED,TEAL],181);
+    splash(q,662,684,1606,761,RED,37);
+    zoomSmear(q,709,721,958,544,47,true);
+    shutter(q,720,13,[960,540],20,-1);
+    pulseCircle(q,960,544,721,26,773,PINK,76);
+    flashink(q,746,762,'Clock',746,-11,24,RED);
+    paperGate(q,751,791,391,-11,PINK);
+    clockScrape(q,761,789,4,'18032A','F20A50',83);
+    zoomSmear(q,781,803,994,524,36,true);
+    shutter(q,803,11,[960,540],22,1);
+    var shock=adjust(q,'Burn the stock',803,831);
+    dye(shock,'120526','FF605D',[[803,79,'brake'],[811,43],[824,33],[831,92]]);
+    // After the last hit, the one passenger moves and all the metal stops.
+    step='13 / the sound cuts';
+    var h=cp('13.4   |   The returned letter',57,cbin);
+    content(h,'P27',0,6,'No breath');
+    content(h,'P28',6,17,'Shut');
+    content(h,'P59',17,22,'Gives in');
+    content(h,'P58',22,57,'Bows');
+    stills(q,h,831,888,[[831,994,469,186,-5,'brake'],[840,974,488,124,0,'soft'],[853,960,543,109,0],[888,960,572,111,-1.3]],'Silence');
+    var cover=ad(q,'Clock',831,839,'Afterimage on glass',831);dye(cover,'110522','D31651',93);
+    screen(cover,[[831,52,'brake'],[839,0]]);
+    var burn=adjust(q,'Sodium negative',831,838);dye(burn,'050113','FB2456',[[831,76],[834,17],[838,0]]);
+    tremble(q,832,864,[960,540],6);
+    var dusk=base(q,863,888,'090621','Blue on black');op(dusk,[[863,0],[874,48],[887,93]]);
+    var line=star(q,'Halo catches',873,886,603,123,82,'82C8FF',.053,1,.178);add(line);
+    xform(line,[[873,[619,165]],[886,[1218,288]]],[[873,0],[879,84],[886,0]],-4,44);
+    var flap=adjust(q,'Occluding envelope / exposure',164,169);
+    dye(flap,'10092A','C58AAD',[[164,0],[165,11],[166,56],[167,9],[168,0]]);
+    grade(q,0,888,24);
+    var trainShadow=adjust(q,'The train still casts a shadow',0,18);
+    dye(trainShadow,'110A2A','CA8AA3',[[0,56,'brake'],[9,19],[17,0]]);
+    grain(q,0,888,2.34);
+    return q;
+}
+
+// A lead sort flies into a mechanical register and then turns sideways.
+// A second camera crosses the relief to reveal light inside its profile.
+function sortOfMetal(letter,order,n,h,edge,inner){
+    var q=cp('13.2   |   Sort   '+letter,n,typebin),flip=order%2?-1:1;
+    var initial=flip*33;
+    var x=960,y=540;
+    var g,l,v;
+    // Dial, scale and engraving each have their own parallax.
+    var h0=ring(q,'Shadow well',0,n,x,y,475,COAL);
+    plane(h0,[x,y,72],100,0,0,0);op(h0,91);
+    l=ring(q,'Ornament',0,n,x,y,433,edge,5);
+    plane(l,[x,y,36],100,5,8,0);
+    pen(rootv(l),0,[[0,0,'brake'],[15,99.5]],[[0,-28],[n,72]]);
+    l=gauge(q,'Reference scale',0,n,x,y,539,120,inner,.31,10);
+    plane(l,[x,y,27],100,3,8,[[0,-81*flip,'brake'],[23,24*flip],[n,97*flip]]);
+    l=ring(q,'Index line',0,n,x,y,474,h,2.1);
+    plane(l,[x,y,27],100,3,8,0);
+    l=ring(q,'Offset',0,n,x,y,408,inner,1.8);
+    plane(l,[x,y,21],100,3,8,0);
+    var num=['一','二','三','四'][order];
+    for(var i=0;i<4;i++){
+        var r=2*pi*i/4,t=type(q,'Quarter',0,n,num,x+365*Math.cos(r),y+365*Math.sin(r),69,inner);
+        plane(t,[x+397*Math.cos(r),y+397*Math.sin(r),8],100,3,8,i*90+90);
+    }
+    for(i=6;i>=0;i--){
+        var shade=[h,COAL,inner,edge,'40072A','5F0E36',COAL][i];
+        l=type(q,letter+'   /   '+i,0,n,letter,x,y,649,shade,{line:[shade,i===0?2.9:7.1]});
+        var zz=8.6*i;
+        plane(l,[[0,[x,y,-243+zz*5],'brake'],[10,[x,y,zz]],[n-9,[x,y,zz],'launch'],[n,[x+189*flip,y-25,zz*6-227]]],100,
+          [[0,initial*1.91,'brake'],[11,initial*.071],[n-9,-initial*.18,'launch'],[n,-flip*99]],
+          [[0,-13*flip,'brake'],[21,3.72*flip],[n,11*flip]],[[0,-33*flip,'brake'],[17,-6*flip],[n,6*flip]]);
+        mb(l);
+    }
+    for(i=0;i<8;i++){
+        var phi=i*pi/4;
+        l=star(q,'Sharp point   /   '+i,0,n,x,y,27,edge,.22,.74,1);
+        plane(l,[x+554*Math.cos(phi),y+554*Math.sin(phi),-91],100,0,0,[[0,0],[n,117]]);
+    }
+    var zoom=1538;
+    trueCamera(q,letter+' punch',0,n,zoom,
+      [[0,[x-813*flip,291,-930],'brake'],[12,[x-173*flip,492,-1703]],[n-12,[x+145*flip,576,-1682],'launch'],[n,[x+286*flip,219,-531]]],
+      [[0,[x+59*flip,y,0]],[n-16,[x,y-32,0]],[n,[x+87*flip,y-78,0]]],
+      [[0,-27*flip,'brake'],[15,0],[n-9,5*flip],[n,37*flip]]);
+    return q;
+}
+function hourDie(q,j,a,b,c,shadow,accents){
+    var n=b-a,m=sortOfMetal('宛先不明'.charAt(j),j,n,c,shadow,accents);
+    var l=ad(q,m,a,b,'Strike '+(j+1)+'    /    '+'宛先不明'.charAt(j));
+    var s=j%2?1:-1;
+    xform(l,[[a,[960-s*84,519],'brake'],[a+11,[960,540]],[b-10,[960+141*s,541],'launch'],[b,[960+s*347,611]]],
+      null,null,[[a,92],[a+4,100],[b-5,98],[b,0]]);
+    var ink=ad(q,'Clock',a+4,b,'Gear under the ink',a+4);dye(ink,COAL,'B583FC',61);
+    var mat=ad(q,m,a,b,'Clipping   /   metal type');
+    xform(mat,[[a,[960-s*84,519],'brake'],[a+11,[960,540]],[b-10,[960+141*s,541],'launch'],[b,[960+s*347,611]]]);
+    cut(q,ink,mat);ink.blendingMode=BlendingMode.SCREEN;
+    op(ink,[[a+4,29],[a+17,9],[b-8,12],[b,0]]);
+    // The scattered letters can briefly pass over the die.
+    var sp=ad(q,'Clock',a,b,'Foreground   /   shutter',a);
+    holdOut(q,sp,'Key',a,b,a,4,'Blue   /   occlusion');
+    dye(sp,'170725',PAPER,44);op(sp,[[a,84],[a+11,16],[b-10,24],[b,89]]);
+    shutter(q,a,13,[960,540],17+4*j,s);
+    pulseCircle(q,960,540,a-2,22,780,c,43);
+}
+function clockScrape(q,a,b,mechanism,col0,col1,k){
+    var l=ad(q,'Clock',a,b,'Counter-rotation',a);
+    threshold(l,.44,col0,col1);
+    holdOut(q,l,'Key',a,b,a,mechanism,'Plate   /   '+mechanism);
+    op(l,[[a,k,'brake'],[b,6]]);
+    return l;
+}
+function glassSlip(q,a,b,it,off,c,dir){
+    var l=ad(q,it,a,b,'Wet film',off);
+    engrave(l,COAL,c);
+    setFX(l,'ADBE Box Blur2','Cut length',[[1,[[a,34,'brake'],[b,0]]],[2,2],[3,dir>45?2:3]]);
+    position(l,[[a,[960+34*Math.cos(dir*pi/180),540-34*Math.sin(dir*pi/180)],'brake'],[b,[960,540]]]);
+    screen(l,[[a,72,'drift'],[b,0]]);
+}

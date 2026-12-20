@@ -1,0 +1,159 @@
+// 14 | The hand and its own image. Projection ids are from the *same*
+// camera that photographed the 305 pieces, including the registered blink.
+// Offset 121. No parallax copies of her face are generated in the composite.
+function iceTraceKeys(a,b,id,dx,dy,speed){
+    var r=[],i,p;
+    for(i=a;i<b;i+=speed||1){
+        p=sampleCamera(D.ice,i-121,id);
+        r.push([i,[p[0]+(dx||0),p[1]+(dy||0)]]);
+    }
+    return r;
+}
+function iceFlare(q,at,e,eye,r,dx,dy,c,k){
+    var path0=iceTraceKeys(at,e,eye,dx,dy,1),b=at+Math.min(6,Math.round((e-at)/4));
+    var keys=[[at,0],[b,k,'brake'],[e,0]];
+    var h=halo(q,'Very thin light  /  rim',at,e,0,0,82*r,69*r,c,53*r,keys);
+    position(h,path0);
+    var m=star(q,'Halide / streak',at,e,0,0,294*r,c,.023,1,.194);
+    xform(m,path0,[[at,14],[b,93,'drift'],[e,18]],[[at,-21],[e,5]],keys);add(m);
+    var n=star(q,'Short ray',at,e,0,0,49*r,PAPER,.063,.63,1.28);
+    xform(n,path0,[[at,1],[b,104],[e,27]],[[at,18],[e,127]],keys);add(n);
+}
+function frostOath(q,a,b,ar,amt){
+    // A moving cloud on the glass, thickening and thinning as it cools.
+    var c=cp('14.b    /    Exhale '+a,b-a,rigbin,896,576),i,n=b-a;
+    for(i=0;i<7;i++){
+        var x=263+between(-166,107),y=271+between(-63,86);
+        var h=ring(c,'Condensation '+i,0,n,x,y,between(111,199),i%2?'695EB6':'72B9E9',0,between(28,92));
+        blur(h,between(53,93));
+        xform(h,[[0,[x-73,y+60]],[n,[x+362,y-79]]],
+          [[0,[36,19]],[n*.4,[116,107]],[n,[135,172]]],[[0,-18],[n,13]],
+          [[0,0],[n*.34,41],[n*.63,27],[n,0]]);
+    }
+    turb(adjust(c,'Turbulence in cold air',0,n),0,n,59,122,127);
+    var l=ad(q,c,a,b,'Respiration    /    one breath');
+    xform(l,ar,[[a,47,'drift'],[b,112]],-7,amt);screen(l);
+}
+function turningAround(q){
+    var h=cp('14.a    /    Recovering her breath',121,cbin);
+    var cels=[[0,'P58'],[13,'P59'],[21,'P28'],[29,'P155'],[35,'P113'],
+        [43,'P151'],[49,'P152'],[55,'P153'],[61,'P114'],
+        [77,'P115'],[85,'P156'],[92,'P157'],[100,'P116']];
+    for(var j=0;j<cels.length;j++){
+        var a=cels[j][0],b=j+1<cels.length?cels[j+1][0]:121;
+        var cel=content(h,cels[j][1],a,b,'Drawing   /   '+cels[j][1]);
+        if(j===10||j===11)dye(cel,'020322','C4C6F4',22);
+        mark(h,a,['Grip','Tremor','Eyes closed','Lips','Noticing','Loosen','Gaze','Reach','Intake','Below the glass','Hover','Uncurl','Still apart'][j]);
+    }
+    stills(q,h,0,77,[[0,960,572,111,-1.3,'drift'],[31,986,498,118,.3],[55,982,477,126,.11],[76,1112,457,131,1]],'Lift',0);
+    stills(q,h,77,121,[[77,916,523,109,-1,'brake'],[92,932,540,113,-.89],[104,965,476,125,0,'launch'],[121,926,448,176,2.6]],'Turn',77);
+    var night=base(q,0,36,'090621','Blue on black');op(night,[[0,93,'soft'],[36,0]]);
+    var rail=halo(q,'Cold glint',1,65,596,171,234,31,ICE,64,[[1,3],[16,27],[51,29],[65,0]]);
+    xform(rail,[[1,[653,111]],[45,[1163,133]],[65,[1587,209]]],null,6);
+    var x=halo(q,'Distant red signal',77,121,1206,193,119,58,'EF004C',91,[[77,0],[95,29],[121,0]]);
+    angle(x,-8);zoomSmear(q,111,121,915,459,12,true);
+}
+
+function shatteredLight(q){
+    // Isolate the brightest bevels, split them into two spectra, and pick them
+    // up with a star filter. Keep the living side clear of the streaks.
+    var i,j,m,pack=cp('14.c   /   Argentic silver',161,rigbin);
+    var a=630,b=791;
+    var plate=ad(pack,'Glass',0,61,'Only the other side',a-121);
+    threshold(plate,.72,'000000',ICE);
+    mask(plate,[[1138,-73],[2000,-73],[2000,1160],[1138,1160]],42,MaskMode.ADD,'Keep the hand clear');
+    var other=ad(pack,'Glass',61,b-a,'Knife edges',a+61-121);
+    threshold(other,.73,'000000',ICE);
+    var filter=cp('14.d   /   Star filter',161,rigbin),arm1,arm2,arm3;
+    for(j=0;j<2;j++){
+        var t0=j?63:-23,t1=j?193:107;
+        arm1=ad(filter,pack,0,161,j?'Bleed   /   short':'Bleed   /   long');
+        var roll0=[[0,t0],[61,t0+7],[156,t1]],roll1=[[0,-t0],[61,-t0-7],[156,-t1]];
+        // The native box filter is applied in local film coordinates, second pass at 90 degrees.
+        // Only the central field contributes to the flare.
+        setFX(arm1,'ADBE Geometry2','Rotate film',[[8,roll0],[4,74]]);
+        setFX(arm1,'ADBE Box Blur2','Lens veil',[[1,[[0,3],[7,j?16:47],[31,j?13:37],[87,47],[122,j?29:88],[156,11]]],[2,2],[3,2]]);
+        setFX(arm1,'ADBE Geometry2','Inverse',[[8,roll1],[4,135.135135]]);
+        dye(arm1,'000000',j?'82DCF8':'FCC3F5');
+        add(arm1,100);
+    }
+    var streak=ad(q,filter,a,b,'Two planes of light');
+    add(streak,[[a,0],[634,27],[647,98],[673,80],[734,72],[752,100],[791,9]]);
+    for(j=0;j<2;j++){
+        var offsets=j?[[630,[959,540]],[635,[943,539],'brake'],[661,[957,539]],[713,[956,539]],[753,[942,548]],[791,[959,541]]]:
+           [[630,[960,540]],[635,[973,542],'brake'],[661,[963,541]],[713,[966,541]],[753,[974,532]],[791,[960,540]]];
+        var split=ad(q,pack,a,b,j?'Blue caustic':'Red caustic');
+        dye(split,'000000',j?'388AFF':'FF2567');
+        blur(split,2.4);position(split,offsets);
+        add(split,[[630,0],[635,44],[674,36],[746,56],[789,0]]);
+    }
+    var from=ad(q,pack,a,b,'Cold flare through glass');
+    dye(from,'000000','8592FF');blur(from,43);add(from,72);
+    var x=adjust(q,'Unstable silver',634,677);
+    bloom(x,49,183,[[634,.23],[641,.13],[677,.062]]);
+}
+function thinIce(){
+    var q=cp('14.e   /   The cold side of the glass',885,cbin);
+    turningAround(q);
+    var r=D.ice,t=121,i,a,b,l,h;
+    for(i=r.length-1;i>=0;i--){
+        a=t+r[i][0];b=t+r[i][1];
+        l=ad(q,'Glass',a,b,r[i][2]+'    /    silver surface',a-t);
+        l.label=10;
+        if(i==5)dye(l,'0B0934','A8C6FF',24);
+        mark(q,a,r[i][2]+'     /     '+['Touch','Cold glass','Eyelid','Crack front','Other side','Fall through','Release'][i]);
+    }
+    mark(q,191,'鐘   /   one');mark(q,442,'瞼');mark(q,634,'鐘   /   two');
+    step='14 / contact';
+    var fog=halo(q,'Cold silver',121,220,1524,499,425,723,'334AB7',376,23);
+    opacityFog(fog,121,220);
+    lensDots(q,121,219,58,'665FAA','6C93FE',47,13);
+    iceFlare(q,185,219,5,.91,1,0,'BBD5FF',55);
+    iceFlare(q,220,274,5,.68,1,3,'5596FF',41);
+    // The breath starts near the real lips, and clings to the flat glass.
+    frostOath(q,222,328,[[222,[883,836]],[251,[974,723]],[328,[1117,535]]],71);
+    frostOath(q,338,407,[[338,[1257,976]],[380,[1581,791]],[407,[1797,676]]],41);
+    iceFlare(q,330,356,0,.41,-1,6,'FFBBDB',54);
+    var glow=halo(q,'Ice on a lash',344,406,0,0,85,67,'3F71FF',69,20);
+    var p=iceTraceKeys(344,406,9,0,0,1);position(glow,p);
+    op(glow,[[344,0],[384,26],[401,3]]);
+    step='14 / relief';
+    var skim=ad(q,'Glass',407,554,'Crack emitting through the ice',407-t);
+    threshold(skim,.63,'000000','9CDCFB');blur(skim,17);add(skim,61);
+    iceFlare(q,438,491,6,1.19,-4,4,'C1C3FF',66);
+    iceFlare(q,454,537,6,.71,21,3,'FF6372',27);
+    var film0=ad(q,'Glass',407,554,'Second surface   /   7 mm',407-t);
+    threshold(film0,.54,'000000','BA4E8C');
+    position(film0,[[407,[968,532]],[441,[982,542]],[527,[964,541]]]);add(film0,38);
+    frostOath(q,554,677,[[554,[860,707]],[604,[966,635]],[652,[1052,562]],[677,[1266,521]]],58);
+    lensDots(q,554,691,101,'A47EEE','E4CFFF',30,8);
+    iceFlare(q,628,678,5,1.24,34,0,'B6ECFF',59);
+    iceFlare(q,637,689,7,.91,0,0,'FF4888',69);
+    shutter(q,634,18,[960,540],4.4,1);
+    shatteredLight(q);
+    zoomSmear(q,685,691,1429,441,13,true);
+    zoomSmear(q,691,704,996,633,14,false);
+    // Tiny dying light on the water. No flash at the last cut.
+    iceFlare(q,794,836,8,.31,5,-7,'96DEFF',59);
+    iceFlare(q,838,884,8,.49,5,-9,'8BCCFF',73);
+    var pearl=halo(q,'Water / lamp',791,885,0,0,33,37,'7DBBF7',37,33);
+    position(pearl,iceTraceKeys(791,885,8,1,1,1));scale(pearl,[[791,52],[847,83],[884,122]]);
+    frostOath(q,792,859,[[792,[1151,672]],[827,[1539,557]],[859,[1817,374]]],60);
+    var night=base(q,846,885,'10082B','Reflection lost');
+    op(night,[[846,0,'soft'],[885,39]]);
+    vignette(q,0,885,29);bloom(adjust(q,'Glass / pearl',0,885),36,181,.24);
+    grain(q,0,885,1.24);
+    // The bracelet stays on the left wrist. From the cut to her back the axis
+    // includes the optical pass so the living hand, its image and the flares agree.
+    var scene=shot('14','薄氷   /   THE GLASS',885);
+    ad(scene,q,0,77,'Facing the passenger');
+    scale(ad(scene,q,77,885,'Over her left shoulder',77),[-100,100]);
+    for(i=1;i<=q.markerProperty.numKeys;i++){
+        scene.markerProperty.setValueAtTime(q.markerProperty.keyTime(i),q.markerProperty.keyValue(i));
+    }
+    mark(scene,35,'Release the letter');mark(scene,77,'Turn to the window');mark(scene,92,'Hesitate');
+    return scene;
+}
+function opacityFog(layer,a,b){
+    op(layer,[[a,0],[a+21,14],[b-23,31],[b,0]]);
+}

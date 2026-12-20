@@ -1,0 +1,157 @@
+
+// 04    A twelve-horse zoetrope turns out to be a cage.
+// The screen positions are from the same 887 Cycles cameras samples as the plate.
+function onStage(q,pickShot,horse,z,dx,dy){
+    var r=D.rounds[pickShot],first=r[0],last=r[1],vals=r[3],keys=[],alpha=[],s=[];
+    for(var i=0;i<vals.length;i++){
+        var xyz=vals[i][horse],f=first+i;
+        var u=xyz[0]+dx,v=xyz[1]+dy,amt=62*.46*(1+Math.cos(i*.073));
+        keys.push([f,[u,v]]);
+        alpha.push([f,(xyz[2]>.2&&u>-350&&u<2270&&v>-250&&v<1330)?amt:0]);
+        s.push([f,clamp(3.6*z/(xyz[2]+.12),9,132)]);
+    }
+    return glass(q,first,last,keys,s,alpha,'Stage light  /  '+r[2]);
+}
+
+function secondDance(){
+    var q=shot('04','嘘   /   MERRY-GO-ROUND',887);
+    var v=cagedPlate(),comp=ad(q,v,0,887,'A cage and a false sky'),a,b,l,k,i;
+    step='04 / the carousel';
+    zoomSmear(q,0,12,966,541,29,false);
+    var first=response(q,0,71,'くるくる',[PAPER,GOLD,PAPER,PAPER],976,542,204,[0,13,26,40],-8,INK);
+    xform(first,[[0,[1121,401],'drift'],[49,[971,509],'launch'],[71,[437,-607]]],
+             [[0,124,'brake'],[41,98],[71,128]],[[0,-19,'drift'],[42,8],[71,-4]]);
+    wish(q,49,136,'眠った',1691,321,122,INK,PAPER,[54,81,95],35,-1);
+    var guide=type(q,'子羊を',105,212,'子羊を',452,622,173,PAPER,{times:[105,120,162],turn:18,dx:-63,dy:97,v:true,gap:7});
+    xform(guide,[[105,[369,663]],[165,[328,557]],[186,[344,567],'launch'],[212,[-332,864]]],null,-14);
+    fixedBacking(guide,INK,5);
+    var shock=stamped(q,189,266,1387,399,69,'FFEECE',PAPER,'夜更け|〒',12);fixedBacking(shock,'840F32',7);
+    // Three successive shutter exposures, each with different channel treatment.
+    flashink(q,194,207,v,194,-26,13,'C15B81');
+    var walk=type(q,'の白い狼が',244,323,'の白い狼が',1160,859,142,PAPER,
+         {times:[244,259,273,286,302],dx:55,dy:67,turn:13,gap:14});
+    xform(walk,[[244,[1311,773]],[304,[1041,808],'launch'],[323,[843,1304]]],null,[[244,4],[320,-9]]);
+    fixedBacking(walk,'42052D',6);
+    var blink=coldEyes(q,309,329,false);
+    // Push the incoming line over the still image, just before the cage appears.
+    cadenza(q);
+    jolt(q,189,4);jolt(q,308,8);jolt(q,397,9);
+    splash(q,395,414,299,317,RED,43);
+    var cageShade=adjust(q,'Lights out',391,443);
+    dye(cageShade,'05031B','B83864',[[391,0,'brake'],[406,57],[438,16]]);
+    var cageDetail=ad(q,v,410,443,'Prison / imprint',410);engrave(cageDetail,COAL,TEAL);screen(cageDetail,24);
+    step='04 / the moon is a lid';
+    var last=response(q,440,527,'くるくる',[INK,'850D3E',INK,INK],907,447,229,[0,12,26,39],-7,PAPER);
+    xform(last,[[440,[733,610],'brake'],[480,[794,475]],[503,[811,433],'launch'],[527,[-354,-436]]],
+            [[440,119,'brake'],[492,98],[527,205]],[[440,-17,'drift'],[491,-7],[527,-33]]);
+    var timid=shakeType(q,494,583,'真白な',[494,521,537],1592,471,153,PAPER);
+    fixedBacking(timid,INK,6);
+    var moon=type(q,'満月が',548,664,'満月が',697,482,244,PAPER,
+                  {times:[548,563,606],dx:62,dy:31,turn:25,gap:18,line:[PAPER,3]});
+    xform(moon,[[548,[594,359],'brake'],[590,[666,457]],[623,[785,496],'launch'],[664,[1414,329]]],
+               [[548,111,'brake'],[581,90],[639,99,'launch'],[664,146]],[[548,11],[632,-4],[664,-14]]);
+    fixedBacking(moon,'0B0526',8);
+    // A real moving umbra in Cycles. Subtract a second copy of the physical rim as it crosses the lettering.
+    var maskLid=ad(q,"Round",584,660,'Lunar edge / mattes',584);
+    engrave(maskLid,COAL,PINK);screen(maskLid,[[584,0],[604,33],[645,40],[660,0]]);
+    var dark=base(q,642,666,COAL,'Black sun');op(dark,[[642,0],[655,81],[661,98],[666,11]]);
+    var t=type(q,'凍った',637,721,'凍った',1114,583,181,GOLD,{times:[637,662,675],time:11,dx:8,dy:-51,gap:17});
+    xform(t,[[637,[947,497]],[692,[1047,510]],[706,[1071,542],'launch'],[721,[975,1391]]],null,-5);
+    fixedBacking(t,INK,5);
+    var sun=type(q,'窓に',689,770,'窓に',416,514,238,PAPER,{times:[689,717],turn:13,dx:39,dy:87,v:true,gap:24});
+    xform(sun,[[689,[473,471]],[736,[318,537]],[750,[314,551],'launch'],[770,[-64,1152]]],null,8);
+    fixedBacking(sun,'3A0A2A',9);
+    var last1=type(q,'手紙を映す',745,862,'手紙を映す',966,309,177,PAPER,
+                   {times:[745,771,787,812,828],time:13,dx:-26,dy:66,turn:11,gap:13,blur:true});
+    xform(last1,[[745,[1303,367]],[789,[789,289]],[837,[634,394],'launch'],[862,[112,1023]]],
+         [[745,104],[827,96,'launch'],[862,141]],[[745,14],[811,-11],[838,-3],[862,-24]]);
+    fixedBacking(last1,INK,6);
+    zoomSmear(q,774,787,1119,564,16,false);
+    var l=adjust(q,'One colour left',812,887);dye(l,'180724','F6334E',[[812,0],[837,72],[887,94]]);
+    var swing=stamped(q,844,887,954,534,83,PAPER,ICE,'宛先不明|返送',-16);
+    scale(swing,[[844,223,'brake'],[852,83],[869,87,'launch'],[887,208]]);
+    splash(q,841,858,1124,544,'EC2851',24);
+    jolt(q,849,14);zoomSmear(q,875,887,966,516,37,true);
+    grain(q,0,887,2.01);
+    for(i=0;i<D.rounds.length;i++)mark(q,D.rounds[i][0],D.rounds[i][2]+'   /   camera');
+    mark(q,309,'Eye, not a wolf');mark(q,398,'Lid');mark(q,844,'Seal');
+    return q;
+}
+function wish(q,a,b,w,x,y,z,col0,col1,st,shift,sign){
+    var u=ctrl(q,'Loose type   /   '+w,a,b,[x,y]);
+    var l=block(q,'Paper ticket',a,b,x,y,z*1.245,z*(w.length+.92),col1);
+    softedge(l,2.3,56);tie(l,u);
+    l=frame(q,a,b,x,y,z*1.078,z*(w.length+.712),col0,2.1);tie(l,u);
+    l=block(q,'Suspension',a,b,x,y-(w.length+.16)*z/2-408,2,806,ICE);tie(l,u);
+    l=ring(q,'Cut',a,b,x,y-(w.length+.16)*z/2,9,col0);tie(l,u);
+    l=type(q,w,a,b,w,x,y+z*.078,z,col0,{times:st,v:true,dy:-15,dx:23,gap:3,time:12});tie(l,u);
+    var amp=sign||1;
+    xform(u,[[a,[x-57,y-1353],'brake'],[a+26,[x+13,y+24],'soft'],[a+43,[x,y]],[b-19,[x+shift,y+15],'launch'],[b,[x+shift-139,y-1185]]],null,
+        [[a,amp*33,'brake'],[a+23,-amp*10,'soft'],[a+44,amp*4],[b-13,-amp*6],[b,amp*19]]);
+    return u;
+}
+function cagedPlate(){
+    var q=cp('04.1   |   Clockwork under glass',887,cbin),r=D.rounds,l;
+    for(var i=r.length-1;i>=0;i--){
+        var a=r[i][0],b=r[i][1],c=r[i][2];
+        l=ad(q,'Round',a,b,c+'   /   Cycles',a);l.label=10;
+        if(i<=4)dye(l,'100423','FBE1B5',16);
+        if(i>=7&&i<11)dye(l,'05071C','B7CDFF',[[a,32],[b,61]]);
+        if(i>=11)dye(l,'150326','F94553',[[a,32],[b,44]]);
+        mark(q,a,'Camera   '+c);
+    }
+    var starL=ad(q,'Round',0,887,'Key / celluloid');
+    engrave(starL,'090522','CEA4FA',.15,85);
+    screen(starL,[[0,11],[327,8],[441,18],[572,11],[660,6],[761,24],[885,8]]);
+    var edge=halo(q,'The dark',0,887,344,774,535,665,'3D0946',291,12);
+    angle(edge,24);position(edge,[[0,[866,862]],[331,[56,821]],[559,[1674,417]],[887,[1317,839]]]);
+    var string=onStage(q,1,0,68,-6,82);
+    onStage(q,2,0,41,2,63);onStage(q,4,1,57,-90,31);
+    onStage(q,6,3,236,0,0);onStage(q,7,3,231,0,0);
+    onStage(q,8,2,142,-213,-52);onStage(q,9,2,218,-229,51);
+    onStage(q,13,4,64,18,-3);
+    field(q,0,887,127,[ICE,RED,GOLD],2.1,1442,377,'Falling ash');
+    // Follow the poles with an oblique softbox. Lamp moves inside the screen, before type.
+    var burn=halo(q,"The red velvet roof",0,404,644,581,256,881,"FF8E56",261,48);
+    xform(burn,[[0,[-112,496]],[149,[1750,711]],[188,[2151,431]],[192,[68,476]],[312,[1479,372]],[404,[2527,829]]],null,-24,[[0,12],[124,21],[195,2],[275,13],[401,6]]);
+    burn.blendingMode=BlendingMode.SCREEN;
+    var cloud=halo(q,"Water stain",397,887,803,875,890,471,"2E0739",482,58);
+    xform(cloud,[[397,[131,810]],[697,[2157,844]],[887,[992,1183]]],null,19,[[397,20],[502,42],[690,37],[887,21]]);
+    cloud.blendingMode=BlendingMode.MULTIPLY;
+    var lamp=adjust(q,'Round bulbs',0,887);
+    bloom(lamp,23,207,.163);
+    vignette(q,0,887,36);
+    return q;
+}
+function stamped(q,a,b,x,y,z,h0,h1,words,rot){
+    var stamp=cp("Seal  /  "+words+'   '+a,b-a,typebin,1180,1180);
+    var wheel=cancellation(stamp,0,b-a,590,590,519,h0,h1,words);
+    var l=ad(q,stamp,a,b,words);
+    xform(l,[x,y],[[a,z*2.1,'brake'],[a+9,z*.97,'soft'],[a+19,z],[b,z*1.044]],
+       [[a,rot-22,'brake'],[a+8,rot],[b,rot+3]],[[a,0],[a+3,95],[b-8,96],[b,62]]);
+    softedge(l,7,39);mb(l);
+    return l;
+}
+function coldEyes(q,a,b,which){
+    var m=setCel(q,a,b,'P29',
+        [[a,.473,.405,2.24,-5,'brake'],[a+9,.517,.417,1.523,-.8],[b,.522,.426,1.672,.4]]);
+    dye(m,'050520',which?PINK:ICE,26);
+    var band=ring(q,'The red filament',a,b,781,500,73,RED,null,2.6);add(band);
+    xform(band,[[a,[699,505]],[a+9,[625,483]],[b,[576,478]]],[[a,20,'brake'],[a+12,131],[b,70]],-2,[[a,0],[a+9,69],[b,17]]);
+    return m;
+}
+function cadenza(q){
+    var h=ctrl(q,'Six beats',315,424,[960,570]);
+    var glyphs='運ぶ雪の駅',size=[197,108,157,141,163];
+    var x=[409,619,839,1038,1261],y=[637,691,657,691,632];
+    var times=[315,343,355,372,385];
+    for(var i=0;i<5;i++){
+        var st=times[i],w=glyphs.charAt(i);
+        var l=type(q,w,st,423,w,x[i],y[i],size[i],PAPER,{line:[PAPER,2.2]});
+        xform(l,[[st,[x[i],y[i]+98],'brake'],[st+16,[x[i],y[i]]]],
+              [[st,214,'brake'],[st+14,101]],[[st,-23,'brake'],[st+19,i%2?-9:7]],[[st,0],[st+3,100]]);
+        tie(l,h);fixedBacking(l,INK,6);
+    }
+    xform(h,[[315,[1180,640]],[353,[1081,647]],[404,[1066,671],'launch'],[423,[1716,1519]]],
+       [[315,124,'brake'],[360,99],[409,105],[423,109]],[[315,-23,'drift'],[378,-7],[423,-19]]);
+}

@@ -1,0 +1,102 @@
+// 11.C   |   It is a sliver of light. It will not stay in her hand.
+function unreachable(){
+    var q=cp('11.C    |    Fingers closing on the sky',65,cbin);
+    var table=[[0,4,109],[4,9,112],[9,33,108],[33,37,112],[37,42,109],[42,50,110],[50,65,111]];
+    for(var i=0;i<table.length;i++){
+        var r=table[i];content(q,'P'+r[2],r[0],r[1],'Exposure '+(i+1));mark(q,r[0],i===5?'Fist':'Cel '+r[2]);
+    }
+    // The head, lips and eyelid are all drawn again for the final closing of the fist.
+    var v=star(q,'Only one tear',14,49,786,459,48,'FFE4FC',.113,.79,1);
+    xform(v,[[14,[794,448]],[33,[760,493]],[49,[697,512]]],[[14,4],[25,61],[34,18],[41,33],[49,0]],[[14,7],[49,89]],55);
+    add(v);bloom(v,15,108,.49);
+    var tear=ring(q,'The other end of the tear',50,65,610,544,15,'FFF6FB');
+    scale(tear,[[50,[98,81]],[64,[202,39]]]);blur(tear,4);
+    position(tear,[[50,[612,544]],[64,[308,529]]]);angle(tear,-3);op(tear,[[50,37],[61,61],[65,0]]);
+    return q;
+}
+function handsToHeaven(baseSky){
+    var q=cp('11.C.1    |    Through the fingers',319,rigbin);
+    var act=unreachable(),a=254,b=319;
+    var cold=base(q,251,319,'190A32','The crossing fades from her sight');
+    op(cold,[[251,0],[273,31],[297,41],[319,18]]);
+    // Both effects are pegged to the strip of red sky. The line can be seen THROUGH the opening
+    // in her fingers until it escapes the instant before they close.
+    var yp=[[257,820],[263,601],[277,451],[287,456],[295,445],[304,306],[319,225]];
+    var pulse=block(q,'Distance',256,319,960,522,2491,4.39,'FF5766');
+    xform(pulse,[[256,[960,893]],[263,[960,601]],[277,[960,451]],[287,[960,456]],[295,[960,445]],[304,[960,306]],[319,[960,225]]],
+           [[256,[4,32]],[270,[100,91]],[293,[101,102]],[302,[108,163]],[319,[100,0]]],
+           [[256,-19],[264,6],[277,-1.32],[294,-1.15],[304,-8.7],[319,-19]]);
+    bloom(pulse,44,109,.741);add(pulse,[[256,0],[276,61],[287,48],[296,94],[318,0]]);
+    var star0=glass(q,259,319,[[259,[1745,715]],[277,[1581,430]],[287,[1581,431]],[295,[1516,428]],[305,[1845,175]],[319,[2119,99]]],
+                 [[259,31],[277,97],[288,124],[295,179,'brake'],[318,32]],[[259,11],[275,76],[295,94],[308,57],[319,0]],'It passes through');
+    dye(star0,'10081A','FB94AA',34);
+    var keys=[[254,[256,1311],'brake'],[265,[785,868],'drift'],[281,[917,733]],[291,[963,706],'brake'],[296,[939,672]],[304,[907,652],'drift'],[312,[991,683],'launch'],[319,[2043,597]]];
+    var scale0=[[254,122,'drift'],[267,113],[289,96],[301,104],[311,118,'launch'],[319,246]];
+    var rot=[[254,17,'brake'],[267,6],[282,12],[295,10.3,'brake'],[303,14],[314,3],[319,-11]];
+    var l=ad(q,act,a,b,'Empty hand   /   seven exposures');
+    anchor(l,[1186,649]);xform(l,keys,scale0,rot);
+    var ha=ad(q,act,a,276,'Light following her sleeve');anchor(ha,[1186,649]);
+    xform(ha,[[254,[171,1353],'brake'],[265,[684,901]],[276,[869,764]]],scale0,rot,[[254,0],[259,26],[270,11],[276,0]]);
+    solidInk(ha,'FE446B');ha.moveAfter(l);
+    var br=adjust(q,'A short negative',294,308);
+    dye(br,'1A0D22','FB716F',[[294,0],[296,51,'brake'],[308,0]]);
+    // Separate light from the opposite direction. It goes on after her fist closes.
+    var sharp=star(q,'Through',291,313,1532,468,97,ICE,.054,2.44,.68);
+    add(sharp);xform(sharp,[[291,[1569,487]],[296,[1571,447]],[313,[2148,105]]],[[291,2],[296,77],[313,11]],-16);
+    var handView=ad(baseSky,q,251,319,'Reaching with the left arm',251);
+    scale(handView,[-100,100]);
+    q=baseSky;
+    var first=type(q,'Me',276,323,'届いた',1408,836,177,PAPER,{times:[276,289,302],grow:.26,time:11,turn:8,line:[COAL,12],gap:19});
+    xform(first,[[276,[1416,864]],[307,[1467,843]],[317,[1576,819]],[323,[2499,714]]],null,8.5);
+    shutter(q,276,12,[1070,611],9,-1);shutter(q,296,11,[599,450],9,1);
+    splash(q,302,319,1786,591,'9744CB',49);
+    var negative=type(q,'His',318,364,'春の',460,325,197,ICE,{times:[318,344],grow:2.04,dy:-61,turn:36,time:13,line:[INK,9],gap:39});
+    xform(negative,[[318,[510,308]],[347,[447,393],'launch'],[364,[63,-493]]],null,[[318,24,'brake'],[338,-3],[364,-23]]);
+    var behind=ad(q,'Clouds',319,364,'On the other side of the word',319);
+    holdOut(q,behind,'Planes',319,364,319,2,'Flight through the lyric');
+}
+function lastThreeNotes(q){
+    var times=[359,373,387],points=[[513,851],[985,801],[1477,751]],word='葉書き',i,k,t;
+    var arm0=ctrl(q,'Opposite poles',359,427,[960,540]);
+    for(i=0;i<3;i++){
+        t=times[i];var pt=points[i];var x=pt[0],y=pt[1];
+        var bg=poly(q,'Note on a wire',t,427,[[-183,-147],[193,-169],[126,178],[-209,169]],i===1?'B11645':'170B35');
+        xform(bg,[x,y],[[t,4,'brake'],[t+12,100]],i*6-8,87);tie(bg,arm0);
+        var l=type(q,'Rhythm',t,427,word.charAt(i),x,y-2,258,PAPER,{times:[t],dy:182,turn:17,time:12,grow:1.48});tie(l,arm0);
+    }
+    xform(arm0,[[359,[879,507]],[398,[952,477],'launch'],[426,[1014,1018]]],
+          [[359,138,'brake'],[388,86],[396,85,'launch'],[426,287]],[[359,21,'brake'],[391,-1],[426,-33]]);
+    var clear=ad(q,'Clouds',374,423,'Red returns',374);
+    holdOut(q,clear,'Planes',374,423,374,2,'Front lip');
+    op(clear,[[374,86],[391,79],[400,61],[423,99]]);
+    var t0=[415,424,433];
+    for(i=0;i<3;i++){
+        t=t0[i];var b=i===2?443:t+9;
+        // At three accents, omit a piece of the drawing, then the colour returns on the headlight.
+        var ex=ad(q,'Clouds',t,b,'3 impacts   /   '+i,t);
+        if(i===0){engrave(ex,COAL,TEAL);screen(ex,[[t,61],[b,16]]);}
+        if(i===1){threshold(ex,.304,INK,RED);op(ex,[[t,52],[b,21]]);}
+        if(i===2){dye(ex,'110529','F68964');op(ex,[[t,57],[b,11]]);}
+        var shot0=ring(q,'Signal expands   /   '+i,t,b,963,538,382,i===1?PINK:'FFC8A7',i+6);
+        xform(shot0,null,[[t,1,'brake'],[b,217]],null,[[t,74],[b,0]]);
+        shutter(q,t,b-t,[960,553],11+i*3,i===1?1:-1);
+    }
+    zoomSmear(q,432,443,957,533,65,true);
+    var beam=glass(q,425,443,[962,556],[[425,6,'launch'],[443,451]],[[425,10],[435,47],[443,88]],'Out of the score');
+}
+function unrulySky(){
+    var q=cp('11.2   |   They do not meet',443,cbin);
+    ad(q,stereoFlights(),0,443,'Two frequencies   /   13 views');
+    skyLyrics(q);handsToHeaven(q);lastThreeNotes(q);
+    filmDrift(q,0,443,.682);grade(q,0,443,27);
+    var paperTone=adjust(q,'The cylinder becomes a score',0,38);
+    dye(paperTone,'090723','E2ABAE',[[0,58],[8,48,'soft'],[22,19],[37,0]]);
+    grain(q,0,443,1.77);return q;
+}
+function parallelTime(){
+    var q=shot('11','平行   /   Two measures',886);
+    mark(q,0,'A music box');mark(q,193,'Brass');mark(q,443,'Unspool');mark(q,637,'They cannot meet');mark(q,739,'Grab');mark(q,858,'Three marks');
+    ad(q,pianoCylinder(),0,443,'The wrist band');
+    ad(q,unrulySky(),443,886,'Parallel flight');
+    return q;
+}

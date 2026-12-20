@@ -1,0 +1,223 @@
+// The 19-camera night train. The lights are projected in the Blender camera with an occlusion ray per lamp.
+// Their native AE layers are editable independently from every treatment of the carriage.
+function nightLamps(){
+    var q=cp('12.1   |   The lamps / 19 cameras',886,rigbin);
+    var t=D.rail,k,r,p,i,j,lane,z,alpha,s,pix,l;
+    for(k=0;k<t.length;k++){
+        r=t[k];mark(q,r[0],r[2]+'    lens');
+        for(var y=0;y<r[3].length;y++){
+            var num=r[3][y][0];lane=r[3][y][1];p=[];s=[];alpha=[];
+            if(lane.length<3)continue;
+            for(i=0;i<lane.length;i++){
+                var a=lane[i],f=a[0],upper=num%2===0;
+                var lensBoost=[1.12,.96,2.8,2.36,1,1,1.1,1,2,1,1,1,1,1.5,1,1.45,2,1,1][k];
+                var scaleX=(upper?73:95)*(6.9/Math.max(a[3],1.55))*lensBoost;
+                z=clamp(scaleX,20,402);
+                var blink=1+.21*Math.exp(-.16*(f-r[0]))+.095*Math.cos((f-r[0])*.061);
+                if(k===0&&f<13)blink+=.74*(1-f/13);
+                if(k===15)blink+=.74*Math.sin(pi*progress(f,706,747));
+                p.push([f,[a[1],a[2]]]);s.push([f,z]);
+                alpha.push([f,a[4]*clamp((upper?63:78)*blink,0,100)]);
+            }
+            l=glass(q,p[0][0],p[p.length-1][0]+1,p,s,alpha,r[2]+' / '+(num<=2?'Near ':'Far ')+(upper?'head':'lower'));
+            l.label=11;
+        }
+    }
+    return q;
+}
+function nightBase(){
+    var q=cp('12.2   |   Wires / 817',886,cbin),z=D.rail,l,v,i;
+    for(i=z.length-1;i>=0;i--){
+        var a=z[i][0],b=z[i][1],ch=z[i][2];
+        mark(q,a,'Camera  '+ch);
+        l=ad(q,"Rail",a,b,ch+'  /  Cycles plate',a);l.label=11;
+    }
+    // A separate screen-printed contour over the real 3D pass.
+    l=ad(q,"Rail",0,886,'Ink contour');
+    engrave(l,"08051A","B5C6FB",0,100);screen(l,12);
+    v=ad(q,nightLamps(),0,886,'Tracked light / beam and flag');add(v,95);
+    field(q,0,886,79,[ICE,TEAL,PAPER],1.45,1327,486,'Ice');
+    return q;
+}
+function cloudNegative(q,start,last,source,offset,style,ink,light,dim){
+    var l=reprint(q,start,last,source,offset,ink,light,style);
+    if(dim!==undefined)op(l,dim);
+    return l;
+}
+function benchMark(q,a,b,word,x,y,z,h,angle1){
+    var l=type(q,word,a,b,word,x,y,z,h,{v:true,gap:-z*.082,stagger:3,dx:64,dy:-24,time:14,blur:true});
+    angle(l,angle1);
+    var v=block(q,'Red rule',a,b,x+z*.743,y,3,z*word.length,h);angle(v,angle1);
+    return l;
+}
+function paperGate(q,first,last,r,degs,color,fadeOut){
+    var l=sh(q,first,last,'Registration | speed frame'),g=rootv(l);
+    var x=r*1.742,y=r;
+    for(var i=-1;i<=1;i+=2)for(var j=-1;j<=1;j+=2){
+        var xx=x*i,yy=y*j;
+        pathInto(g,[[xx-i*99,yy],[xx,yy],[xx,yy-j*68]],false);
+        pathInto(g,[[xx-i*26,yy-j*14],[xx-i*14,yy-j*14],[xx-i*14,yy-j*26]],false);
+        pathInto(g,[[xx+53*i,yy],[xx+15*i,yy]],false);
+    }
+    stroke(g,color,3);
+    xform(l,[960,540],[[first,29,'brake'],[first+(last-first)*.6,99,'launch'],[last,169]],[[first,-degs,'drift'],[last,degs]],[[first,91],[last-7,88],[last,0]]);
+    mb(l);
+}
+function splitPrint(q,first,last,source,offset,strokes,ink,h,v){
+    var l=ad(q,source,first,last,'Intaglio / fracture',offset);
+    for(var i=0;i<strokes.length;i++){
+        var seg=strokes[i],y=seg[0],hi=seg[1];
+        mask(l,[[0,y],[W,y+v],[W,y+hi+v],[0,y+hi]],0);
+    }
+    dye(l,ink,h,100);l.label=2;
+    position(l,[[first,[917,554],'brake'],[last,[962,540]]]);return l;
+}
+function nightPost(){
+    var d=886,q=shot('12','夜間飛行   /   NIGHT POST',d);
+    var roll=nightBase(),l,w,j,s,trace,sub,cel;
+    step="12 / passage";
+    var rails=ad(q,roll,0,d,'19 cameras + projected lamps');
+    var notes=['Ignite','Underbody','Town','Signal','Crossing','Wires','Viaduct','Coupling','Token','Overhead','Lift','Windows','Bridge','Skid','Back','Glimpse','Night run','Two red lights','Through'];
+    for(var i=0;i<D.rail.length;i++)mark(q,D.rail[i][0],D.rail[i][2]+'   '+notes[i]);
+    zoomSmear(q,0,11,963,492,44,false);
+    splash(q,0,28,395,450,GOLD,62);
+    // A very small return stamp the instant the wheels hit the track.
+    pulseCircle(q,949,527,0,18,562,PAPER,84);
+    tube(q,0,21,944,502,326,PAPER,true,-26);
+    var z=ring(q,'Photographic iris',0,14,960,510,192,GOLD,15);
+    xform(z,null,[[0,38,'brake'],[14,418]],null,[[0,97],[14,0]]);
+    flashink(q,14,24,"Rail",14,-18,3,TEAL);
+    // Foreground signal boards are seen for only part of the gantry, preserving the depth of the rail.
+    l=type(q,'Train number',24,55,"八一七",238,480,87,PAPER,{v:true,dy:-75,dx:-12,time:12,stagger:2});
+    angle(l,-4);
+    xform(l,[[24,[442,418],'brake'],[32,[277,460]],[44,[226,487],'launch'],[55,[-610,571]]],null,null,[[24,0],[28,98],[50,96],[54,0]]);
+    mb(l);
+    zoomSmear(q,49,55,704,392,32,true);
+    step="12 / switch";
+    // The camera is underneath the carriage, so the typography follows a rail into the distance.
+
+    var board=cp("12.3   |   PUSH / EXPRESS",42,rigbin,1280,244);
+    base(board,0,42,RED);
+    type(board,'往路',0,42,'往路',221,119,180,PAPER,{gap:23});
+    tracking(board,'Express',0,42,'NIGHT POST',870,117,84,PAPER,0,17);
+    block(board,'Cut',0,42,473,122,5,177,PAPER);
+
+    var x=ad(q,board,55,96,"Perspective type / along the rail");
+    position(x,[640,122]);
+    fold(x,'side',
+        [[55,[902,583],'launch'],[95,[-1546,522]]],
+        [[55,[929,579],'launch'],[95,[764,535]]],
+        [[55,[902,594],'launch'],[95,[-1546,1968]]],
+        [[55,[929,586],'launch'],[95,[764,693]]]);
+    op(x,[[55,0],[68,90],[90,100],[95,0]]);mb(x);
+    flashink(q,82,94,"Rail",82,44,-5,GOLD);
+    splitPrint(q,92,99,'Rail',92,[[109,123],[326,15],[798,68],[919,14]],PAPER,BLUE,-54);
+    splash(q,95,112,1628,420,PINK,44);
+    pulseCircle(q,1503,496,108,24,338,PAPER,65);
+    var h=type(q,"Post",98,147,"〒",1520,321,219,PAPER,{turn:7,stagger:1,time:9});
+    xform(h,[[98,[1736,226],'brake'],[115,[1632,248]],[138,[1518,278],'launch'],[147,[1317,-567]]],null,[[98,-35,'brake'],[123,-9],[147,11]],47);mb(h);
+    // Close on the windscreen, printed reversal of the same shot then the actual glass.
+    cloudNegative(q,149,155,'Rail',149,'mask','1C2463','F9C8A4',76);
+    flashink(q,155,172,'Rail',155,-26,0,'FF7D5D');
+    for(i=0;i<3;i++){
+        var t=[152,162,171][i];
+        l=block(q,'Windshield pass '+i,t,t+7,960,540,i==1?114:18,2320,i==1?TEAL:PAPER);
+        xform(l,[[t,[-340,540]],[t+7,[2460,540]]],null,28,i==1?55:48);l.blendingMode=BlendingMode.SCREEN;mb(l);
+    }
+    zoomSmear(q,176,187,875,585,22,false);
+    pulseCircle(q,1091,593,187,36,689,GOLD,46);
+    comb(q,'Compression',213,222,"Rail",213,false,[PAPER,ICE,RED],224);
+    step='12 / current';
+    field(q,221,263,31,[GOLD,PINK,PAPER],2,319,92,'Sparks');
+    tube(q,221,261,994,475,307,TEAL,false,22);
+    paperGate(q,224,265,416,8,PAPER);
+    zoomSmear(q,251,263,1011,527,53,true);
+    // Long view followed by a stamp. Keylight and framing are both driven by the axle, not the comp origin.
+    zoomSmear(q,263,274,910,417,34,false);
+    l=cloudNegative(q,262,268,'Rail',262,'trace',COAL,ICE,74);screen(l);
+    splash(q,265,291,292,515,'FF8E60',44);
+    flashink(q,277,284,"Rail",277,29,13,TEAL);
+    flashink(q,305,312,"Rail",305,-14,-6,RED);
+    cloudNegative(q,315,321,"Rail",315,"raster",COAL,"B6A1FA",57);
+    var guard=type(q,"宛先",325,360,"宛先",494,478,216,PAPER,{gap:11,stagger:4,time:9,dx:110,dy:0,blur:true});
+    xform(guard,[[325,[-236,408],'impact'],[337,[361,408]],[359,[477,403]]],null,-9);
+    h=type(q,"不明",333,360,"不明",1436,689,214,GOLD,{gap:14,stagger:3,time:11,dx:-119,dy:0,blur:true});
+    xform(h,[[333,[2108,774],'impact'],[345,[1478,695]],[359,[1436,688]]],null,-9);
+    flashink(q,348,359,'Rail',348,-51,-9,RED);
+    // On the snare the enamel badge becomes the engraved sign above her fingers.
+    step="12 / red enamel";
+    setCel(q,360,369,"P10",[[360,.503,.254,4.48,-2,'impact'],[369,.5,.412,1.222,0]]);
+    setCel(q,369,379,"P12",[[369,.5,.427,1.234,0,'brake'],[379,.501,.481,1.051,0]]);
+    setCel(q,379,391,"P11",[[379,.501,.481,1.051,0,'launch'],[391,.5,.222,3.294,2]]);
+    l=cloudNegative(q,391,396,'Rail',391,'mask','851639','F39772',61);
+    pulseCircle(q,963,535,385,21,781,PAPER,89);
+    zoomSmear(q,395,402,967,528,62,true);
+    step='12 / night vertigo';
+    zoomSmear(q,402,414,993,563,35,false);
+    paperGate(q,402,451,421,28,GOLD);
+    flashink(q,416,430,'Rail',416,16,9,TEAL);
+    splitPrint(q,431,446,'Rail',431,[[411,66],[515,12],[532,168],[827,14]],'130F48',GOLD,-267);
+    cloudNegative(q,440,446,'Rail',440,'trace','0B072B','FEDAC2',86);
+    zoomSmear(q,441,449,962,559,21,false);
+    // Genuine change of subject on the train's second pass.
+    var mini=cp('12.4   |   Fingerprints',41,rigbin),ids=['P05','P07','P06','P166'],cutAt=[0,10,14,26,41];
+    for(i=0;i<4;i++){
+        cel=ad(mini,ids[i],cutAt[i],cutAt[i+1],'Pose '+(i+1));
+        xform(cel,[[cutAt[i],[1016+i*8,575-i*16]],[cutAt[i+1],[1026+i*8,563-i*16]]],89+i*2,-7+i);
+    }
+    base(q,498,539,'B1204B','Vermilion stock');
+    l=ad(q,'Rail',498,539,'Pass through the loop',498);
+    threshold(l,.265,'180F49','FC7150');op(l,95);
+    var silhouette=ad(q,mini,498,539,'Hair / open matte');
+    var edge=ad(q,mini,498,539,'Doubled edge');solidInk(edge,PAPER);
+    scale(edge,100.92);position(edge,[948,536]);
+    var through=ad(q,'Rail',498,539,'Night in her hair',498);
+    dye(through,INK,ICE,79);cut(q,through,silhouette);
+    var echo=ad(q,mini,498,539,'Single silhouette');op(echo,[[498,63],[517,93],[533,16],[538,11]]);
+    h=type(q,'Delivery',497,537,'返送',1530,538,307,PAPER,{v:true,stagger:6,gap:12,dx:89,dy:35,turn:8});
+    position(h,[[497,[1674,593],'brake'],[524,[1496,508]],[537,[1378,408]]]);angle(h,-9);
+    flashink(q,532,539,'Rail',532,75,0,TEAL);
+    // Double pass. Repeated accents deliberately use different media.
+    splash(q,539,563,100,640,TEAL,48);
+    pulseCircle(q,935,536,539,27,708,PAPER,89);
+    cloudNegative(q,550,555,'Rail',550,'mask','23204C','FFC985',54);
+    flashink(q,568,586,'Rail',568,34,0,PINK);
+    splitPrint(q,589,597,'Rail',589,[[229,29],[336,13],[777,110]],TEAL,BLUE,-67);
+    zoomSmear(q,590,603,961,541,27,false);
+    var cancel=cancellation(q,594,646,344,666,238,PAPER,GOLD,'返送|817');
+    scale(cancel,[[594,220,'brake'],[608,92],[631,91,'launch'],[646,381]]);
+    angle(cancel,[[594,-57,'brake'],[615,-16],[646,15]]);
+    flashink(q,620,635,'Rail',620,11,-4,'8752EF');
+    zoomSmear(q,642,651,871,501,59,true);
+    step="12 / closing";
+    comb(q,'Rose cut',649,655,'Rail',649,false,[BLUE,ICE,PINK],316);
+    splash(q,651,678,1635,269,PINK,53);
+    tube(q,660,692,1005,629,542,PAPER,false,-130);
+    pulseCircle(q,825,494,664,23,481,PINK,83);
+    handoff(q,697,712,941,RED,PAPER);
+    setCel(q,711,731,'P14',[[711,.483,.307,2.3,-8,'brake'],[721,.494,.399,1.37,0],[731,.51,.415,1.296,2]]);
+    halo(q,"Tear",711,731,943,316,63,44,'FF7554',69,[[711,89,'brake'],[728,9]]);
+    flashink(q,732,746,'Rail',732,16,-4,TEAL);
+    zoomSmear(q,742,750,958,561,35,false);
+    l=cloudNegative(q,747,755,'Rail',747,'trace',INK,PAPER,76);
+    screen(l);
+    l=type(q,'The point of return',752,801,'神様へ',987,551,410,PAPER,{gap:24,stagger:6,time:14,dx:66,dy:207,turn:13,blur:true});
+    xform(l,[[752,[1076,628],'brake'],[775,[952,520]],[796,[925,469],'launch'],[801,[622,-480]]],null,-4,87);
+    step="12 / departure";
+    flashink(q,774,787,'Rail',774,-16,7,RED);
+    zoomSmear(q,794,803,1072,397,33,true);
+    splash(q,802,832,150,914,'FF9F75',49);
+    paperGate(q,808,854,361,-17,PAPER);
+    var times=[803,810,817,824,831,838,845,851,858,867,877,882];
+    for(i=0;i<times.length;i++){
+        var f=times[i];
+        if(i%3==0)flashink(q,f,Math.min(886,f+6),'Rail',f,(i%2?-1:1)*17,2,i%2?TEAL:PINK);
+        if(i%3==1)splitPrint(q,f,Math.min(886,f+5),'Rail',f,[[96+27*i,26],[638+18*i,43]],'230D3E',PAPER,(i%2?1:-1)*100);
+    }
+    pulseCircle(q,975,450,855,28,633,GOLD,87);
+    zoomSmear(q,873,886,964,481,68,true);
+    var mastLight=adjust(q,'Steel girder / keep blue in the passing light',479,484);
+    dye(mastLight,'100932','5867B3',[[479,0],[480,17],[481,76],[482,12],[483,0]]);
+    grade(q,0,886,26);grain(q,0,886,2.7);
+    return q;
+}

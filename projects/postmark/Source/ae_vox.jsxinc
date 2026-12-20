@@ -1,0 +1,90 @@
+// 10.A   |   There is one human voice in an empty carriage.
+// Five mouth drawings. Re-register the jaw independently from the eyelids and the hand.
+function quiet(){
+    var q=cp('10.A    |    One breath',170,cbin),i,t,l,n,m;
+    var ground=base(q,0,170,'EADCD8','Cold day with no shadow');
+    var low=block(q,'Winter paper',0,170,1651,944,2264,794,'A2B6EC');blur(low,363);angle(low,-34);op(low,44);
+    var g=halo(q,'Bleach',0,170,1288,629,194,494,'FCAD87',340,11);
+    var wall=type(q,'Song beneath paper',0,151,'眠',1421,526,1010,null,{line:['AF637D',2.23]});
+    scale(wall,[-100,100]);
+    op(wall,[[0,0],[58,11],[121,13],[151,0]]);
+    // Damped vibration of the farthest line of type.
+    var mark1=poly(q,'Fold',0,161,[[1467,123],[1467,1063]],'9E3451',1.6,false);
+    op(mark1,28);angle(mark1,-4.1);
+    pen(rootv(mark1),0,[[0,0,'drift'],[76,96]]);
+    var cel=content(q,'P94',0,170,'Held breath');
+    var jaw=[[582,505],[897,519],[920,668],[735,719],[584,656]];
+    mask(cel,jaw,1.25,MaskMode.SUBTRACT,'Jaw');
+    var phrase=[
+      [0,97,'Pose 0'],[2,98,'Pose 2'],[6,96,'Pose 6'],[11,94,'Pose 11'],[14,98,'Pose 14'],[22,99,'Pose 22'],
+      [27,98,'Pose 27'],[35,94,'Pose 35'],[40,95,'Pose 40'],[50,97,'Pose 50'],[56,98,'Pose 56'],[60,96,'Pose 60'],
+      [65,98,'Pose 65'],[68,95,'Pose 68'],[77,94,'Pose 77'],[81,98,'Pose 81'],[90,94,'Pose 90'],[94,95,'Pose 94'],
+      [103,97,'Pose 103'],[108,95,'Pose 108'],[117,94,'Pose 117'],[122,99,'Pose 122'],[131,94,'Pose 131'],[136,95,'Pose 136'],
+      [147,99,'Pose 147'],[157,94,'Pose 157'],[163,95,'Pose 163']];
+    for(i=0;i<phrase.length;i++){
+        var row=phrase[i],t=row[0],b=(i+1<phrase.length?phrase[i+1][0]:170);
+        l=content(q,'P'+row[1],t,b,'Mouth   /   '+row[2]);
+        mask(l,[[561,483],[913,501],[933,696],[733,745],[561,661]],3,MaskMode.ADD,'Inbetween');
+        mark(q,t,row[2]);
+    }
+    var close=content(q,'P95',36,72,'Lids lowered');
+    circleCut(close,743,372,157,108,16);
+    close=content(q,'P95',126,170,'Eyes squeezed shut');
+    circleCut(close,743,372,157,108,16);
+    exhale(q,29,113,864,657,1,.765);
+    var cloud=halo(q,'Condensation',17,139,1047,658,146,47,'FFF5D5',55,24);
+    turb(cloud,17,139,33,80,139);screen(cloud);
+    position(cloud,[[17,[867,647],'drift'],[86,[1166,614]],[139,[1315,546]]]);
+    op(cloud,[[17,0],[49,12],[115,17],[139,0]]);
+    field(q,18,159,58,[PINK,ICE,PAPER],1.83,265,-72,'Cold breath');
+    // The tiny sheep is running even before her hands know it is there.
+    var wool=highrun(q,0,34,143,[[34,[1003,657],'brake'],[89,[1259,675]],[118,[1295,672]],[143,[1319,646]]],
+        [[34,2,'drift'],[87,27],[133,34],[143,39]],[[34,8],[98,-1],[143,-9]],null,[[34,0],[58,76],[76,100],[134,100],[135,0]],23.75,1);
+    var sheepPrint=fixedBacking(wool,'331337',4);
+    var shad=ring(q,'Barely any weight',63,145,1290,737,78,'642140',null,6);
+    blur(shad,7);op(shad,[[63,0],[94,51],[127,34],[144,0]]);
+    var red=ring(q,'A drop of light',104,147,1331,557,2.46,'F51647');
+    var eyePulse=star(q,'Surprise',105,142,1287,547,24,'9F0B41',.149,.8,1);
+    xform(eyePulse,[[105,[1287,546]],[136,[1377,624]]],[[105,0],[116,129],[134,13],[142,0]],[[105,-17],[137,103]]);
+    // No echo behind the passenger. The type is small because it is almost whispered.
+    var times=[2,15,28,41];var chars='くるくる';
+    for(i=0;i<4;i++){
+        var u=times[i],x=1690-128*i,y=233+14*Math.cos(i*2.51);
+        var t=type(q,'Voiced   '+chars.charAt(i),u,148,chars.charAt(i),x,y,113,i===1?'96264A':'281332',
+            {times:[u],time:11,dy:41,turn:7,grow:.61,r:i%2?3:-4});
+        scale(t,[-100,100]);angle(t,[[u,-12,'brake'],[u+13,4],[136,-2]]);
+    }
+    var c=type(q,'Lost   /   clipped syllables',55,163,'眠った',1541,409,116,'32182F',{times:[55,82,96],gap:28,grow:.68,turn:-4,dy:-28,time:13});
+    scale(c,[-100,100]);
+    var small=poly(q,'Cut here',44,143,[[1249,311],[1836,311]],'A01842',3.1,false);
+    pen(rootv(small),[[44,0],[104,0,'soft'],[143,100]],[[44,2,'drift'],[88,100]]);
+    return q;
+}
+function wool(q){
+    var focus=cp('10.A.1   |   Facing the lamb',170,rigbin);
+    scale(ad(focus,quiet(),0,170,'Cradled in the left palm'),[-100,100]);
+    var l=stills(q,focus,0,148,[[0,960,540,100,0,'drift'],[60,932,532,109,1,'soft'],[106,847,560,126,3,'launch'],[133,684,612,176,-1.4,'launch'],[148,601,646,455,-4]],'A   /   Syllables');
+    var sky=base(q,122,210,'190628','Shadow');
+    op(sky,[[122,0],[133,2],[149,100]]);
+    // A single, exact quarter turn separates the two orthographic silhouettes.
+    var air=halo(q,'Anima',137,236,925,541,493,245,'811454',324,32);
+    op(air,[[137,0],[163,42],[195,15],[230,8]]);
+    var back=base(q,187,346,'DDA6AD','Reverse');
+    op(back,[[187,0],[195,13],[204,32],[208,83],[223,100],[275,95],[308,39],[338,0]]);
+    var fur=block(q,'A different angle',208,310,1347,593,1632,501,'F4C297');blur(fur,240);angle(fur,-19);
+    op(fur,[[208,0],[229,84],[279,51],[306,0]]);
+    var wreath=ring(q,'The same animal',143,309,960,536,459,'C33051',3.42);
+    pen(rootv(wreath),[[143,0],[235,0],[308,98]],[[143,0,'drift'],[208,97],[308,100]],[[143,-56],[309,153]]);
+    var c=ad(q,'Anamorph',134,443,'B   /   4621 folded letters');
+    xform(c,[[134,[1087,587],'s'],[157,[958,534]],[187,[1009,502]],[215,[939,558]],[266,[974,610]],[275,[960,540]]],
+            [[134,24,'s'],[158,90],[180,86],[228,94],[256,91],[275,100]],[[134,-7,'drift'],[170,-1],[253,0]],[[134,0],[135,100]]);
+    var grain1=adjust(q,'Red to black',202,216);
+    dye(grain1,'1A0B2B','FEF1D9',[[202,0],[205,51],[210,4],[215,0]]);
+    // Names delay half a syllable behind the gesture.
+    var n=type(q,'The lost lamb',108,202,'子羊を',338,814,146,INK,{times:[108,121,164],dy:41,dx:-36,grow:1.16,v:false,gap:9,time:13,turn:9});
+    var band=block(q,'Tag',107,202,340,824,505,184,'F9EAD6');band.moveAfter(n);scale(band,[[107,[4,91],'brake'],[119,[100,100]]]);
+    var tag=ctrl(q,'An eartag',107,202,[340,824]);
+    tie(n,tag);tie(band,tag);
+    xform(tag,[[107,[279,871],'drift'],[140,[352,839]],[183,[340,817],'launch'],[202,[-267,1311]]],null,[[107,9],[153,-2],[181,-9],[202,52]]);
+    jolt(q,164,4);shutter(q,206,13,[960,540],12);
+}

@@ -1,0 +1,70 @@
+// End lettering on the empty side of the bench. Two brass stamps are made
+// independently of the title, in the same plane as the last ice ring.
+function finalLetter(q,a,b,i,x,y,size,rotation,h,only){
+    only=null;
+    var c='夜行郵便日誌'.charAt(i),g,trace,xx,yy,k;
+    var n=ctrl(q,'Type   /   '+c,a,b,[x,y]);
+    var v=type(q,'Dry point   '+c,a,b,c,x+1.31,y+3.17,size,'130E39',{line:['130E39',3.1],only:only});
+    op(v,[[a,0],[a+26,48],[a+59,84]]);tie(v,n);
+    var face=type(q,'Face   '+c,a,b,c,x,y,size,h,{line:[h,.789],only:only});
+    op(face,[[a,0],[a+11,4],[a+50,99]]);tie(face,n);
+    trace=sh(q,a,a+93,'Engraving   '+c);g=rootv(trace);
+    for(var j=0;j<G[c][1].length;j++){
+        if(only&&(','+only+',').indexOf(','+j+',')<0)continue;
+        var k=G[c][1][j];pathInto(g,k[0],true,k[1],k[2]);
+    }
+    stroke(g,i%2?'7CD2F5':'FF9787',6.7);
+    pen(g,[[a,0],[a+31,3,'drift'],[a+91,100]],[[a,0,'drift'],[a+56,100]]);
+    xform(trace,[x,y],size*.1,null,[[a,0],[a+7,92],[a+60,68],[a+92,0]]);tie(trace,n);
+    xform(n,[[a,[x-(i-2)*9,y+(i%2?26:-19)],'brake'],[a+73,[x,y]],[b,[x,y-2]]],
+        [[a,84,'drift'],[a+46,96],[a+107,100]],[[a,rotation+(i%2?-9:9),'drift'],[a+84,rotation],[b,rotation+1]]);
+    var ringInk='FF6B61';
+    if(i==0||i==5){
+        var spot=i==0?[.425,-.506]:[.419,-.461];
+        var cx=x+size*spot[0],cy=y+size*spot[1];
+        var rim=ring(q,'Cancel mark   '+c,a+9,b,cx,cy,size*.091,ringInk,4.2);
+        pen(rootv(rim),0,[[a+9,0,'drift'],[a+55,100]],-31);
+        scale(rim,[[a+9,246,'brake'],[a+69,100]]);
+        tie(rim,n);
+        var brass=ring(q,'Second loop',a+17,b,cx,cy,size*.109,'FFD7B9',1.2);
+        pen(rootv(brass),0,[[a+17,0,'soft'],[a+65,100]],136);tie(brass,n);
+        var hot=star(q,'Flake',a+23,b,cx-size*.086,cy+size*.051,8,PAPER,.18,.72,1.49);
+        xform(hot,null,[[a+23,0],[a+45,118],[a+90,49],[b-70,81],[b,0]],[[a+23,39],[b,129]]);tie(hot,n);
+    }
+}
+function oneThread(q,z,points,inks,outs,first,last,color){
+    var line=sh(q,first,325,'Correspondence   /   '+first),g=rootv(line);
+    pathInto(g,points,false,inks,outs);stroke(g,color,z);
+    pen(g,[[first,0],[222,0,'soft'],[325,100]],[[first,0,'soft'],[last,100]]);
+    op(line,[[first,0],[first+12,76],[180,55],[322,0]]);return line;
+}
+function lastTitle(){
+    var q=cp('17.5   |   夜間   /   Final impression',345,typebin);
+    // The two disconnected ends of the line. No infinite rotation once the picture stops.
+    oneThread(q,1.87,[[130,547],[321,568],[432,546],[598,551],[824,589],[1104,532],[1162,446],[1115,369]],
+        [[0,0],[-97,2],[-85,34],[-54,-12],[-113,1],[-141,49],[-12,46],[43,-4]],
+        [[47,4],[71,-2],[41,-16],[83,21],[121,-3],[45,-17],[11,-42],[0,0]],0,142,'FF786A');
+    oneThread(q,1.042,[[284,364],[268,326],[224,306],[194,344],[333,383],[764,336],[1072,394]],
+        [[0,0],[27,11],[29,-3],[-8,-21],[-72,12],[-169,-13],[-100,-31]],
+        [[17,-18],[-12,-10],[-21,3],[22,55],[182,-14],[147,9],[0,0]],16,157,'FFDCCA');
+    var row=[[260,459,202,-4,'2,3,4,5'],[421,478,172,5],[567,447,207,-5],
+             [758,450,183,1],[904,445,163,-11],[1053,427,194,-7,'2']];
+    for(var i=0;i<6;i++){
+        var k=row[i];
+        finalLetter(q,12+14*i,345,i,k[0],k[1],k[2],k[3],i==4?'FFA5A0':'FFEDD9',k[4]);
+    }
+    // Subtitle and source credit follow the two sewn edges in the velvet.
+    var t=type(q,'The addressee',79,336,'神様、宛先不明。',666,675,49,'FFE3BD',
+        {gap:11.5,stagger:7,dy:8,time:23,line:['F9DDD1',.54]});
+    op(t,[[79,0],[141,97],[267,94],[329,0]]);
+    var tags=[['作品',269,'POSTMARK',398],['絵',613,'AI',692],['Study',867,'ntwy',979]];
+    for(i=0;i<tags.length;i++){
+        k=tags[i];var s=111+i*17;
+        var role=type(q,k[0],s,320,k[0],k[1],746,25,'FFB599',{gap:2,line:['FDA990',.48]});
+        var who=type(q,k[2],s,320,k[2],k[3],745,i?36.1:24.8,PAPER,{gap:i?2:1.89,line:[PAPER,.51]});
+        var alpha=[[s,0,'soft'],[s+33,93],[268,93,'soft'],[315,0]];
+        op(role,alpha);op(who,alpha);
+        if(i<2)op(block(q,'Divider',s,320,i?781:535,746,1.21,23,ICE),alpha);
+    }
+    return q;
+}

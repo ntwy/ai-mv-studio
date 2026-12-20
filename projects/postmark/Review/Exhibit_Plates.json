@@ -1,0 +1,98 @@
+{
+ "XRay01.mp4": {
+  "codec_name": "h264",
+  "width": 1920,
+  "height": 1080,
+  "pix_fmt": "yuv420p",
+  "color_space": "bt709",
+  "avg_frame_rate": "60/1",
+  "nb_frames": "247",
+  "bytes": 116029143,
+  "framesChecked": 247,
+  "sha256": "0b830a26b87a3bc079e5b398ddf961dc69d6cfb49bb0832a36f7fd47f6953da3"
+ },
+ "XRay02.mp4": {
+  "codec_name": "h264",
+  "width": 1920,
+  "height": 1080,
+  "pix_fmt": "yuv420p",
+  "color_space": "bt709",
+  "avg_frame_rate": "60/1",
+  "nb_frames": "196",
+  "bytes": 45959381,
+  "framesChecked": 196,
+  "sha256": "5aaeef73762c0c4457ad10744c770226db9232a4dea8562ec83e2c7db19542c9"
+ },
+ "XRay03.mp4": {
+  "codec_name": "h264",
+  "width": 1920,
+  "height": 1080,
+  "pix_fmt": "yuv420p",
+  "color_space": "bt709",
+  "avg_frame_rate": "60/1",
+  "nb_frames": "264",
+  "bytes": 107661189,
+  "framesChecked": 264,
+  "sha256": "f6cdd8bced7a1399cd74224bb2780456909da78dab2b1630bad5b550bef7679e"
+ },
+ "XRay04.mp4": {
+  "codec_name": "h264",
+  "width": 1920,
+  "height": 1080,
+  "pix_fmt": "yuv420p",
+  "color_space": "bt709",
+  "avg_frame_rate": "60/1",
+  "nb_frames": "238",
+  "bytes": 82053811,
+  "framesChecked": 238,
+  "sha256": "aef09a11e5ccd3e2d70e8d698e86bb7a03621d8a796c610229839dc7bcfb5455"
+ },
+ "XRay05.mp4": {
+  "codec_name": "h264",
+  "width": 1920,
+  "height": 1080,
+  "pix_fmt": "yuv420p",
+  "color_space": "bt709",
+  "avg_frame_rate": "60/1",
+  "nb_frames": "219",
+  "bytes": 96377622,
+  "framesChecked": 219,
+  "sha256": "9d94e984b5f6307259eece7b1da8182efada6fb2f96b449667702b8fd0b8cb7d"
+ },
+ "XRay06.mp4": {
+  "codec_name": "h264",
+  "width": 1920,
+  "height": 1080,
+  "pix_fmt": "yuv420p",
+  "color_space": "bt709",
+  "avg_frame_rate": "60/1",
+  "nb_frames": "226",
+  "bytes": 83064715,
+  "framesChecked": 226,
+  "sha256": "993d02c98665c3086bc48ae1f8b178299e085ca32dbd92b93db270da15f0a28f"
+ },
+ "XRay07.mp4": {
+  "codec_name": "h264",
+  "width": 1920,
+  "height": 1080,
+  "pix_fmt": "yuv420p",
+  "color_space": "bt709",
+  "avg_frame_rate": "60/1",
+  "nb_frames": "170",
+  "bytes": 19564570,
+  "framesChecked": 170,
+  "sha256": "f3e0071b06810dbbb712e61da50380ddc99253e4230b43c256eb24bee5734d91"
+ },
+ "XRay08.mp4": {
+  "codec_name": "h264",
+  "width": 1920,
+  "height": 1080,
+  "pix_fmt": "yuv420p",
+  "color_space": "bt709",
+  "avg_frame_rate": "60/1",
+  "nb_frames": "242",
+  "bytes": 89749859,
+  "framesChecked": 242,
+  "sha256": "72c69c079d8506083e6c29b15c3fe71bd9cf2f0fcd7b11485fa9e2455842745a"
+ }
+}

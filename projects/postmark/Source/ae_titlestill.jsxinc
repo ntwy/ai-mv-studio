@@ -1,0 +1,39 @@
+// Printed cover and timed edition. The still is at 213, distinct from the animation master.
+function inkLight(q,x,y,colour){
+    var l=star(q,'Signal on a journey',0,345,x,y,61,colour,.054,1,.31);
+    var t=[[0,16],[46,22],[78,14],[121,34],[162,8],[213,45],[263,18],[345,3]];
+    xform(l,null,t,[[0,-19],[131,-7],[215,9],[342,27]]);
+    add(l,t);
+    var h=halo(q,'In the iris',0,345,x,y,71,39,colour,83,32);
+    xform(h,null,t,-13,[[0,9],[49,24],[83,7],[145,27],[189,6],[213,24],[278,9],[345,2]]);
+}
+function printStill(){
+    var q=cp('POSTMARK    ／    夜行郵便日誌    ／    版下',345,story,W,H,false);
+    var l=content(q,'P171',0,345,'One broken lamp');
+    var title=lastTitle(),a=0,b=345;
+    // Calibrated to the painted 1672 x 941 artwork. The same red lamp appears twice.
+    inkLight(q,315.7,852.9,'FA3059');
+    inkLight(q,1385,266,'FF1443');
+    var wet=star(q,'Water in the wind',10,330,1433,362,91,'C7F5FC',.053,.668,1);
+    xform(wet,null,[[10,8],[72,48],[118,16],[175,18],[213,48],[240,13],[320,6]],
+        [[10,-17],[213,4.4],[330,27]],[[10,0],[111,28],[164,12],[213,52],[264,16],[330,1]]);
+    add(wet);
+    field(q,0,345,43,['698EF1','CEC1DE','7CB4FE'],1.14,212,371,'Window   /   from the platform');
+    var blue=halo(q,'The sea beyond',0,345,421,482,279,144,'3853FD',217,17);
+    angle(blue,-7);
+    op(blue,[[0,2],[92,21],[211,9],[301,14],[345,6]]);
+    step='On the reverse';
+    var x=683,y=518,z=77;
+    var shadow=ad(q,title,a,b,'Letterpress   /   relief');
+    xform(shadow,[x+1,y+3],z);solidInk(shadow,'090621');op(shadow,84);blur(shadow,6);
+    var gleam=ad(q,title,a,b,'Letterpress   /   red underprint');
+    xform(gleam,[x,y],z);dye(gleam,'110B30','FF7F75',93);blur(gleam,16);add(gleam,28);
+    var mainFace=ad(q,title,a,b,'Letterpress   /   the luminous side');
+    xform(mainFace,[x,y],z);mainFace.collapseTransformation=true;
+    // The bottom edge is open and the beacon remains visible under the lyric.
+    var glaze=adjust(q,'Blue hours',0,345);
+    bloom(glaze,13,195,.103);
+    grain(q,0,345,.48);
+    mark(q,213,'Book jacket   /   PNG');mark(q,0,'Signal');mark(q,91,'The sixth letter');
+    q.time=213*F;return q;
+}

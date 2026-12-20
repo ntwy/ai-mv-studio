@@ -1,0 +1,403 @@
+[
+ {
+  "code": "Sorter",
+  "script": "sorter.py",
+  "scene": "01_Sorter.blend",
+  "plate": "01_Sorter.mov",
+  "start": 0,
+  "end": 358,
+  "mode": "Night",
+  "packing": "alpha",
+  "spp": 48,
+  "intervals": [
+   [
+    0,
+    84,
+    0
+   ],
+   [
+    684,
+    958,
+    84
+   ]
+  ]
+ },
+ {
+  "code": "FirstStep",
+  "script": "night_walk.py",
+  "scene": "02_Footfall.blend",
+  "plate": "02_Footfall.mov",
+  "start": 958,
+  "end": 1200,
+  "mode": "Night",
+  "packing": "full",
+  "spp": 128,
+  "intervals": [
+   [
+    958,
+    1200,
+    958
+   ]
+  ]
+ },
+ {
+  "code": "Round",
+  "script": "carousel.py",
+  "scene": "04_Theatre.blend",
+  "plate": "04_Theatre.mov",
+  "start": 2951,
+  "end": 3838,
+  "mode": "Night",
+  "packing": "hq",
+  "spp": 40,
+  "intervals": [
+   [
+    2951,
+    3838,
+    2951
+   ]
+  ]
+ },
+ {
+  "code": "Archive",
+  "script": "archive.py",
+  "scene": "06_Archive.blend",
+  "plate": "06_Archive.mov",
+  "start": 4725,
+  "end": 6164,
+  "mode": "Night",
+  "packing": "hq",
+  "spp": 48,
+  "intervals": [
+   [
+    4725,
+    6164,
+    4725
+   ]
+  ]
+ },
+ {
+  "code": "Depth",
+  "script": "archive.py",
+  "scene": "06_Depth.blend",
+  "plate": "06_Depth.mp4",
+  "start": 4725,
+  "end": 6164,
+  "mode": "Plates",
+  "packing": "avc",
+  "spp": 12,
+  "intervals": [
+   [
+    4725,
+    6164,
+    4725
+   ]
+  ]
+ },
+ {
+  "code": "Knot",
+  "script": "ribbonrail.py",
+  "scene": "09_Trefoil.blend",
+  "plate": "09_Trefoil.mov",
+  "start": 7465,
+  "end": 8240,
+  "mode": "Night",
+  "packing": "hq",
+  "spp": 48,
+  "intervals": [
+   [
+    7465,
+    8240,
+    7465
+   ]
+  ]
+ },
+ {
+  "code": "Loops",
+  "script": "ribbonrail.py",
+  "scene": "09_Occlusion.blend",
+  "plate": "09_Loops.mp4",
+  "start": 7465,
+  "end": 8240,
+  "mode": "Plates",
+  "packing": "avc",
+  "spp": 12,
+  "intervals": [
+   [
+    7465,
+    8240,
+    7465
+   ]
+  ]
+ },
+ {
+  "code": "Anamorph",
+  "script": "paperbeast.py",
+  "scene": "10_Anamorph.blend",
+  "plate": "10_Anamorph.mov",
+  "start": 8403,
+  "end": 8712,
+  "mode": "Night",
+  "packing": "alpha",
+  "spp": 48,
+  "intervals": [
+   [
+    8403,
+    8712,
+    8403
+   ]
+  ]
+ },
+ {
+  "code": "Lamps",
+  "script": "highlight.py",
+  "scene": "10_Highlight.blend",
+  "plate": "10_Highlight.mov",
+  "start": 8712,
+  "end": 9044,
+  "mode": "Night",
+  "packing": "hq",
+  "spp": 48,
+  "intervals": [
+   [
+    8712,
+    9044,
+    8712
+   ]
+  ]
+ },
+ {
+  "code": "Cylinder",
+  "script": "scorebox.py",
+  "scene": "11_Cylinder.blend",
+  "plate": "11_Cylinder.mov",
+  "start": 9154,
+  "end": 9597,
+  "mode": "Night",
+  "packing": "hq",
+  "spp": 72,
+  "intervals": [
+   [
+    9154,
+    9597,
+    9154
+   ]
+  ]
+ },
+ {
+  "code": "Chimes",
+  "script": "scorebox.py",
+  "scene": "11_Chimes.blend",
+  "plate": "11_Chimes.mp4",
+  "start": 9154,
+  "end": 9597,
+  "mode": "Plates",
+  "packing": "avc",
+  "spp": 16,
+  "intervals": [
+   [
+    9154,
+    9597,
+    9154
+   ]
+  ]
+ },
+ {
+  "code": "Staff",
+  "script": "parallel.py",
+  "scene": "11_Parallel.blend",
+  "plate": "11_Clouds.mov",
+  "start": 9597,
+  "end": 10040,
+  "mode": "Night",
+  "packing": "hq",
+  "spp": 48,
+  "intervals": [
+   [
+    9597,
+    10040,
+    9597
+   ]
+  ]
+ },
+ {
+  "code": "Planes",
+  "script": "parallel.py",
+  "scene": "11_Planes.blend",
+  "plate": "11_Planes.mp4",
+  "start": 9597,
+  "end": 10040,
+  "mode": "Plates",
+  "packing": "avc",
+  "spp": 12,
+  "intervals": [
+   [
+    9597,
+    10040,
+    9597
+   ]
+  ]
+ },
+ {
+  "code": "Rail",
+  "script": "railway.py",
+  "scene": "12_NightPost.blend",
+  "plate": "12_Rail.mov",
+  "start": 10040,
+  "end": 10926,
+  "mode": "Night",
+  "packing": "hq",
+  "spp": 40,
+  "intervals": [
+   [
+    10040,
+    10926,
+    10040
+   ]
+  ]
+ },
+ {
+  "code": "Clock",
+  "script": "escapement.py",
+  "scene": "13_Escapement.blend",
+  "plate": "13_Escapement.mov",
+  "start": 10926,
+  "end": 11814,
+  "mode": "Night",
+  "packing": "hq",
+  "spp": 48,
+  "intervals": [
+   [
+    10926,
+    11814,
+    10926
+   ]
+  ]
+ },
+ {
+  "code": "ClockKey",
+  "script": "escapement.py",
+  "scene": "13_Separation.blend",
+  "plate": "13_Separation.mp4",
+  "start": 10926,
+  "end": 11814,
+  "mode": "Plates",
+  "packing": "avc",
+  "spp": 12,
+  "intervals": [
+   [
+    10926,
+    11814,
+    10926
+   ]
+  ]
+ },
+ {
+  "code": "Glass",
+  "script": "mirror.py",
+  "scene": "14_Mirror.blend",
+  "plate": "14_Mirror.mov",
+  "start": 11935,
+  "end": 12699,
+  "mode": "Night",
+  "packing": "hq",
+  "spp": 64,
+  "intervals": [
+   [
+    11935,
+    12699,
+    11935
+   ]
+  ]
+ },
+ {
+  "code": "DropR",
+  "script": "capillary.py",
+  "scene": "15a_Capillary.blend",
+  "plate": "15_Capillary.mov",
+  "start": 12699,
+  "end": 12803,
+  "mode": "Night",
+  "packing": "hq",
+  "spp": 192,
+  "intervals": [
+   [
+    12699,
+    12803,
+    12699
+   ]
+  ]
+ },
+ {
+  "code": "Dart",
+  "script": "message.py",
+  "scene": "15b_Dart.blend",
+  "plate": "15_Dart.mov",
+  "start": 13319,
+  "end": 13586,
+  "mode": "Night",
+  "packing": "alpha",
+  "spp": 64,
+  "intervals": [
+   [
+    13319,
+    13586,
+    13319
+   ]
+  ]
+ },
+ {
+  "code": "WorksR",
+  "script": "overflight.py",
+  "scene": "16_LastFlight.blend",
+  "plate": "16_LastFlight.mov",
+  "start": 13586,
+  "end": 14236,
+  "mode": "Night",
+  "packing": "hq",
+  "spp": 52,
+  "intervals": [
+   [
+    13586,
+    14236,
+    13586
+   ]
+  ]
+ },
+ {
+  "code": "NavigationR",
+  "script": "overflight.py",
+  "scene": "16_Beacons.blend",
+  "plate": "16_Beacons.mp4",
+  "start": 13586,
+  "end": 14236,
+  "mode": "Keys",
+  "packing": "avc",
+  "spp": 10,
+  "intervals": [
+   [
+    13586,
+    14236,
+    13586
+   ]
+  ]
+ },
+ {
+  "code": "Nimbus",
+  "script": "nimbus.py",
+  "scene": "17_Halo.blend",
+  "plate": "17_Halo.mov",
+  "start": 14692,
+  "end": 15377,
+  "mode": "Night",
+  "packing": "alpha",
+  "spp": 64,
+  "intervals": [
+   [
+    14692,
+    15377,
+    14692
+   ]
+  ]
+ }
+]

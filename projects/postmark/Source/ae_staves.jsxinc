@@ -1,0 +1,82 @@
+// 11.B   |   A cut in the sky. Two sheets of music become a railway.
+function stereoFlights(){
+    var q=cp('11.B    |    Two registrations of the sky',443,cbin),i,j,l,p,t,z;
+    for(i=0;i<D.staff.length;i++){
+        var r=D.staff[i],a=r[0],b=r[1];
+        mark(q,a,r[2]+'   /   Sky');ad(q,'Clouds',a,b,r[2]+'    Flight',a);
+        for(j=0;j<2;j++){
+            var xy=[],sz=[],strength=[],gain=0;
+            for(t=a;t<b;t++){
+                p=r[3][t-a][j*4+3];
+                var x=p[0],y=p[1];z=p[2];
+                var vis=z>.294?clamp(Math.min((x+95)/189,(2030-x)/213,(y+81)/148,(1192-y)/153),0,1):0;
+                var scale0=clamp(281/Math.max(z,.7),14,136);
+                if(t>=164&&t<319)scale0=Math.max(scale0,34);
+                var pulse=.68+.32*Math.cos(t*.227+j);
+                xy.push([t,[clamp(x,-655,2594),clamp(y,-495,1529)]]);
+                sz.push([t,scale0]);strength.push([t,vis*pulse*89]);gain+=vis;
+            }
+            if(gain>1){
+                var l=glass(q,a,b,xy,sz,strength,j?'Orphan   /   blue':'Sender   /   red');
+                dye(l,'060321',j?'99F6FF':'FF4239',j?94:66);
+            }
+        }
+    }
+    var horizon=halo(q,'Through the clouds',165,251,953,509,1216,6,'FF2548',32,39);
+    xform(horizon,[[165,[976,360]],[194,[949,581]],[221,[963,587]],[251,[850,731]]],
+      [[165,[114,11]],[193,[105,166]],[210,[100,70]],[251,[98,251]]],[[165,-8],[194,1],[224,-1],[251,-13]],[[165,0],[180,23],[204,37],[239,46],[251,0]]);
+    var m=ad(q,'Clouds',0,443,'Toward the thread');
+    dye(m,'150D31','E8CCFF',27);
+    bloom(m,21,174,.35);
+    holdOut(q,m,'Planes',0,443,0,2,'R   /   Wings');
+    var wires=ad(q,'Clouds',126,360,'Rail begins to burn',126);
+    holdOut(q,wires,'Planes',126,360,126,4,'B   /   Five lines');
+    bloom(wires,31,138,.521);add(wires,[[126,12],[155,32],[192,24],[213,42],[252,12],[349,32],[360,11]]);
+    lensDots(q,189,352,146,'574785','C6B8F4',32,8);
+    return q;
+}
+function skyLyrics(q){
+    var i,j,t,a,x,y,k,l;
+    var per=ctrl(q,'The two skies',0,64,[960,540]);
+    for(i=0;i<4;i++){
+        t=[0,13,27,41][i];x=[393,636,1278,1506][i];y=[377,438,631,699][i];
+        var h=i<2?'290E31':'283263';
+        var rim=type(q,'Paper plane',t,64,'くるくる'.charAt(i),x,y,218,h,{times:[t],line:[PAPER,13],turn:-9,time:11,grow:1.73,dy:193});
+        tie(rim,per);
+    }
+    xform(per,[[0,[1108,623]],[28,[972,549]],[48,[992,516],'launch'],[64,[1217,503]]],
+      [[0,126,'brake'],[26,98],[49,102,'launch'],[64,249]],[[0,11],[24,-22],[43,-7],[64,-43]]);
+    var miss=ctrl(q,'A slip',54,123,[528,651]);
+    for(i=0;i<4;i++){
+        t=[54,68,82,96][i];x=278+i*153;y=319+137*i;
+        var tag=block(q,'Staccato',t,123,x,y,190,190,i==1?'AE0E3E':'F0D9CE');tie(tag,miss);
+        angle(tag,-11);scale(tag,[[t,14,'brake'],[t+9,98]]);
+        var key=type(q,'Falls',t,123,'ほどける'.charAt(i),x,y-3,159,i==1?PAPER:INK,
+             {times:[t],dy:101,dx:24,turn:23,grow:2.37,time:13,r:-8});tie(key,miss);
+    }
+    xform(miss,[[54,[458,795],'brake'],[82,[469,754]],[100,[515,669],'launch'],[123,[-843,481]]],
+       [[54,105],[95,93],[122,149]],[[54,-16],[97,-7],[123,-91]]);
+    var v=type(q,'Score',110,199,'五線譜',1517,457,192,PAPER,{v:true,times:[110,137,165],gap:39,dy:-111,grow:.23,turn:22,time:17,line:[INK,10]});
+    xform(v,[[110,[1592,529]],[153,[1532,495]],[177,[1613,549],'launch'],[199,[2412,972]]],null,[[110,21],[154,2],[178,-4],[199,-37]]);
+    var mt=ad(q,'Clouds',110,182,'A stave through the lyric',110);
+    holdOut(q,mt,'Planes',110,182,110,2,'R   /   Flight');
+    // Same six strokes. At the second crossing the lower pair are part of the sky.
+    var cross0=stampCross(79,true);
+    var g=ad(q,cross0,188,267,'The crossed note');
+    xform(g,[[188,[752,326],'brake'],[207,[783,287]],[222,[802,274],'soft'],[255,[482,344]],[267,[451,397]]],
+        [[188,96,'brake'],[207,61],[224,64],[256,69],[267,107]],
+        [[188,-31],[206,-2],[240,5],[267,47]],[[188,0],[193,100],[238,100],[260,63],[267,0]]);
+    var run0=type(q,'Unreachable',221,284,'差点から',1073,274,144,'FBEEE8',
+        {times:[221,234,248,260],dy:64,grow:1.36,turn:8,time:11,gap:15,line:[INK,6]});
+    xform(run0,[[221,[1353,306]],[246,[1129,368]],[263,[1051,388],'launch'],[284,[1211,-528]]],
+         null,[[221,.5],[248,6],[272,-4]]);
+    var lines=ad(q,'Clouds',191,261,'Red wing takes a little of the type with it',191);
+    holdOut(q,lines,'Planes',191,261,191,2,'Wing tips');
+    shutter(q,55,12,[960,540],9,-1);zoomSmear(q,94,101,968,521,23,false);
+    splash(q,128,155,309,216,'F15D50',41);
+    shutter(q,166,10,[847,622],7,1);shutter(q,219,16,[999,488],6,-1);
+    pulseCircle(q,979,510,193,42,441,'86BDFF',37);
+    // Interference clears on the arrival of the pronounced lyric.
+    var air=adjust(q,'Forgotten ink',236,264);
+    dye(air,'0D0822','DC6F91',[[236,0],[246,26],[253,56],[264,0]]);
+}

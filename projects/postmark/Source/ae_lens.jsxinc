@@ -1,0 +1,188 @@
+// Photographic tools. No expressions, external plug-ins, or hidden footage.
+function starpath(r,k,stretchX,stretchY){
+    var p=[];
+    for(var i=0;i<8;i++){
+        var a=pi*.25*i,b=(i%2==0?r:r*k);
+        p.push([b*Math.cos(a)*stretchX,b*Math.sin(a)*stretchY]);
+    }return p;
+}
+
+function usdBlur(l,v){
+    var p=blur(l,v);p.property(3).setValue(false);return p;
+}
+
+
+function setFX(l,what,label,pairs){
+    var p=fx(l,what,label);
+    for(var i=0;i<pairs.length;i++)val(p.property(pairs[i][0]),pairs[i][1]);
+    return p;
+}
+function adjust(q,title,a,b){
+    var l=base(q,a,b,'FFFFFF',title);
+    l.adjustmentLayer=true;l.label=5;return l;
+}
+function engrave(l,a,b,mix,weight){
+    setFX(l,"ADBE Find Edges","Engraved key line",[[1,1],[2,mix===undefined?0:mix]]);
+    dye(l,a,b,weight===undefined?100:weight);
+    return l;
+}
+function bloom(l,radius,threshold,intensity){
+    return setFX(l,"ADBE Glo2","Optical print",[[2,threshold],[3,radius],[4,intensity]]);
+}
+function zoomSmear(q,a,b,x,y,high,reverse){
+    if(b-a<2)return;
+    var l=adjust(q,"Focal shift",a,b);
+    var keys=[[a,reverse?0:high,reverse?'launch':'brake'],[b-1,reverse?high:0]];
+    setFX(l,'CC Radial Fast Blur','Push',[[1,[x,y]],[2,keys]]);
+    return l;
+}
+function turb(l,a,b,amount,sz,spin){
+    setFX(l,"ADBE Turbulent Displace","Ragged ink",[[2,amount],[3,sz],[5,1.86],[6,[[a,0],[b,spin||126]]]]);
+    return l;
+}
+function softedge(l,sz,detail){
+    setFX(l,"ADBE Roughen Edges","Broken contour",[[3,sz],[4,1.86],[6,detail||47],[9,2]]);
+    return l;
+}
+function grain(q,a,b,level){
+    var l=adjust(q,"Print / monochrome grain",a,b);
+    setFX(l,'ADBE Noise','Film grain',[[1,level],[2,0],[3,1]]);
+    return l;
+}
+function grade(q,a,b,w){
+    vignette(q,a,b,w||25);
+    var l=adjust(q,'Emulsion / highlights',a,b);
+    bloom(l,27,179,.218);
+    return l;
+}
+function threshold(l,k,shadow,lit){
+    setFX(l,'ADBE Threshold2','Two plates',[[1,k]]);
+    dye(l,shadow,lit);
+    return l;
+}
+function reprint(q,a,b,it,off,hLo,hHi,style){
+    var l=ad(q,it,a,b,"Counterprint",off);
+    if(style=="trace")engrave(l,hLo,hHi);
+    else if(style=="mask")threshold(l,.25,hLo,hHi);
+    else if(style=="raster"){
+        setFX(l,'ADBE Mosaic','Dot grid',[[1,249],[2,140],[3,1]]);
+        dye(l,hLo,hHi);
+    }else dye(l,hLo,hHi);
+    return l;
+}
+function splash(q,a,b,x,y,h,k){
+    var l=halo(q,"Gate leak",a,b,x,y,352,595,h,240,[[a,0],[a+1,k,'brake'],[b,0]]);
+    position(l,[[a,[x,y],'drift'],[b,[x+(x<960?286:-286),y]]]);
+    return l;
+}
+function flashink(q,a,b,it,offset,x,y,h){
+    var w=ad(q,it,a,b,'Wet line / key',offset);
+    engrave(w,COAL,h);
+    screen(w,[[a,62,'brake'],[b,0]]);
+    var l=mb(w.duplicate());position(l,[[a,[960+x,540+y],'brake'],[b,[960,540]]]);
+    op(l,[[a,40],[b,0]]);
+}
+function fold(l,at,xy0,xy1,xy2,xy3){
+    return setFX(l,'ADBE Corner Pin','Plane / '+at,[[1,xy0],[2,xy1],[3,xy2],[4,xy3]]);
+}
+function filmDrift(q,a,b,amp){
+    var n=adjust(q,'Camera / gate',a,b),keys=[],pos=[];
+    for(var i=a;i<b;i+=8){
+        keys.push([i,Math.sin(i*.034)*.07*amp,'soft']);
+        pos.push([i,[960+amp*(Math.sin(i*.067)*2+.5*Math.cos(i*.175)),540+amp*(Math.cos(i*.082)*2+.575*Math.sin(i*.263))],'soft']);
+    }
+    setFX(n,"ADBE Geometry2","Transport",[[2,pos],[4,100+1.08*amp],[8,keys]]);
+    return n;
+}
+function tube(q,a,b,x,y,r,c,tint,spin){
+    var l=ring(q,'Magnetic arc',a,b,x,y,r,c,4);
+    var g=rootv(l);pen(g,[[a,1],[b,47]],[[a,44],[b,92]],[[a,0],[b,183]]);
+    if(tint)bloom(l,14,100,.55);
+    if(spin)angle(l,[[a,spin],[b,spin+63]]);
+    return l;
+}
+
+function star(q,n,a,b,x,y,s,h,k,rx,ry){
+    return xform(poly(q,n,a,b,starpath(s,k||.115,rx||1,ry||1),h),[x,y]);
+}
+function lightunit(){
+    if(kit.beam)return kit.beam;
+    var q=cp('Lamp   /   sodium arc',2048,rigbin,800,416,false);
+    halo(q,'01   Fluorescence',0,2048,400,208,81,72,'FF531A',136,69);
+    halo(q,'02   Film backing',0,2048,400,208,39,34,'FF8E40',42,98);
+    halo(q,'03   Inner light',0,2048,400,208,17,17,'FFFBD3',18,88);
+    halo(q,'04   Smear',0,2048,400,208,214,3.2,'FF9B67',10,57);
+    add(star(q,'05   Horizontal',0,2048,400,208,219,'FFD1A1',.016,1,.187),49);
+    add(star(q,'06   Reflection',0,2048,400,208,95,'FFD389',.038,.077,1),54);
+    angle(add(star(q,'07   Grating',0,2048,400,208,57,'FFFED9',.065,.6,1),50),42);
+    kit.beam=q;return q;
+}
+function glass(q,a,b,positionKeys,scaleKeys,opacityKeys,name){
+    var c=lightunit();
+    var l=ad(q,c,a,b,name);
+    l.outPoint=b*F;
+    return add(xform(l,positionKeys,scaleKeys,0,opacityKeys));
+}
+function vignette(q,a,b,k,h){
+    var l=block(q,'Print / edge',a,b,0,0,3600,2600,h||COAL);
+    position(l,[960,540]);
+    circleCut(l,0,0,1036,636,380,MaskMode.SUBTRACT);
+    op(l,k||26);l.label=12;return l;
+}
+function cutmask(q,n,a,b,src1,start,points,blurSize,dx,dy,rel,step){
+    var l=ad(q,src1,a,b,n,start);
+    mask(l,points,blurSize);
+    position(l,[[a,[960+dx,540+dy],'brake'],[b,[960+(rel||0),540]]]);
+    if(step)dye(l,INK,step);
+    return l;
+}
+function comb(q,n,a,b,it,start,axis,colors,k){
+    var count=axis?6:9;
+    var slabs=[.041,.18,.09,.05,.27,.06,.054,.183,.073],v=0;
+    for(var i=0;i<count;i++){
+        var dim=axis?W:H,th=slabs[i]*dim,p=(v+th*.5),bias=(i%2?-1:1)*k*(.6+random()*.79);
+        var rect=axis?box(p,540,th+1,1370):box(960,p,2600,th+2);
+        var l=cutmask(q,n+' / '+i,a,b,it,start,rect,0,axis?0:bias,axis?bias:0,0,colors?colors[i%colors.length]:null);
+        if(i%4==1){l.blendingMode=BlendingMode.SCREEN;op(l,68);}v+=th;
+    }
+}
+function stripe(q,n,a,b,angle0,c,amount,dash){
+    var l=sh(q,a,b,n),g=rootv(l),w=2*Math.max(q.width,q.height);
+    var t=dash||16;
+    for(var i=-1232;i<1232;i+=t)pathInto(g,[[-w,i],[w,i]],false);
+    stroke(g,c,Math.max(1.2,t*.19));xform(l,[960,540],100,angle0,amount);return l;
+}
+function field(q,a,b,num,palette,size,width,rate,tag){
+    var length=b-a,dist=width||310;
+    for(var z=0;z<3;z++){
+        var l=sh(q,a,b,(tag||"Wind")+" / "+(z+1)),g=rootv(l),m=(z+1)/3;
+        for(var i=0;i<num;i++){
+            var x=between(-dist-150,2220+dist),y=between(-310,1370);
+            var r=(.414+Math.pow(random(),4)*1.38)*m*size;
+            if(i%12==0){
+                var ar=starpath(4*r,.17,.65,1),a1=[];
+                for(var j=0;j<ar.length;j++)a1.push([ar[j][0]+x,ar[j][1]+y]);
+                pathInto(g,a1,true);
+            }else diskInto(g,x,y,r,r*1.07);
+        }
+        fill(g,palette[z%palette.length],true);
+        position(l,[[a,[-dist*m*.45,-120*m]],[b,[dist*m*.55,(rate||135)*m]]]);
+        op(l,[[a,9],[a+length*.17,38],[a+length*.73,49],[b,12]]);
+        l.blendingMode=BlendingMode.SCREEN;
+        if(z==2)blur(l,1.4);
+    }
+}
+function pulseCircle(q,x,y,a,t,r,h,k){
+    var l=ring(q,"Impact / ring",a,a+t,x,y,r,h,4);
+    xform(l,null,[[a,8,'brake'],[a+t,115]],null,[[a,0],[a+1,k],[a+t,0]]);
+    return l;
+}
+function handoff(q,f1,f2,x,h0,h1){
+    var l=block(q,"Paper edge",f1,f2,x,540,344,2360,h0);
+    xform(l,[[f1,[x-1400,540]],[f2,[x+1400,540]]],null,-18);
+    mb(l);
+    l=block(q,"Exposure",f1,f2,x,540,13,2360,h1);
+    xform(l,[[f1,[x-1120,540]],[f2,[x+1680,540]]],null,-18);
+    mb(l);
+}
+

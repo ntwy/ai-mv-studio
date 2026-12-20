@@ -1,0 +1,166 @@
+{
+  "rate": 60,
+  "rangeConvention": "[in,out)",
+  "sampleCount": 14110,
+  "markers": 201,
+  "primaryBindings": 131,
+  "auxiliaryBindings": 70,
+  "minLensMM": 12.5693941116333,
+  "maxLensMM": 88.66481018066406,
+  "scenes": [
+    {
+      "file": "01_Sorter.blend",
+      "samples": 358,
+      "cameras": 2,
+      "match": null,
+      "maxParameterDifference": null
+    },
+    {
+      "file": "02_Footfall.blend",
+      "samples": 242,
+      "cameras": 1,
+      "match": null,
+      "maxParameterDifference": null
+    },
+    {
+      "file": "04_Theatre.blend",
+      "samples": 887,
+      "cameras": 15,
+      "match": null,
+      "maxParameterDifference": null
+    },
+    {
+      "file": "06_Archive.blend",
+      "samples": 1439,
+      "cameras": 15,
+      "match": null,
+      "maxParameterDifference": null
+    },
+    {
+      "file": "06_Depth.blend",
+      "samples": 1439,
+      "cameras": 15,
+      "match": "06_Archive.blend",
+      "maxParameterDifference": 0.0
+    },
+    {
+      "file": "09_Trefoil.blend",
+      "samples": 775,
+      "cameras": 12,
+      "match": null,
+      "maxParameterDifference": null
+    },
+    {
+      "file": "09_Occlusion.blend",
+      "samples": 775,
+      "cameras": 12,
+      "match": "09_Trefoil.blend",
+      "maxParameterDifference": 0.0
+    },
+    {
+      "file": "10_Anamorph.blend",
+      "samples": 309,
+      "cameras": 5,
+      "match": null,
+      "maxParameterDifference": null
+    },
+    {
+      "file": "10_Highlight.blend",
+      "samples": 332,
+      "cameras": 6,
+      "match": null,
+      "maxParameterDifference": null
+    },
+    {
+      "file": "11_Cylinder.blend",
+      "samples": 443,
+      "cameras": 12,
+      "match": null,
+      "maxParameterDifference": null
+    },
+    {
+      "file": "11_Chimes.blend",
+      "samples": 443,
+      "cameras": 12,
+      "match": "11_Cylinder.blend",
+      "maxParameterDifference": 0.0
+    },
+    {
+      "file": "11_Parallel.blend",
+      "samples": 443,
+      "cameras": 13,
+      "match": null,
+      "maxParameterDifference": null
+    },
+    {
+      "file": "11_Planes.blend",
+      "samples": 443,
+      "cameras": 13,
+      "match": "11_Parallel.blend",
+      "maxParameterDifference": 0.0
+    },
+    {
+      "file": "12_NightPost.blend",
+      "samples": 886,
+      "cameras": 19,
+      "match": null,
+      "maxParameterDifference": null
+    },
+    {
+      "file": "13_Escapement.blend",
+      "samples": 888,
+      "cameras": 17,
+      "match": null,
+      "maxParameterDifference": null
+    },
+    {
+      "file": "13_Separation.blend",
+      "samples": 888,
+      "cameras": 17,
+      "match": "13_Escapement.blend",
+      "maxParameterDifference": 0.0
+    },
+    {
+      "file": "14_Mirror.blend",
+      "samples": 764,
+      "cameras": 7,
+      "match": null,
+      "maxParameterDifference": null
+    },
+    {
+      "file": "15a_Capillary.blend",
+      "samples": 104,
+      "cameras": 1,
+      "match": null,
+      "maxParameterDifference": null
+    },
+    {
+      "file": "15b_Dart.blend",
+      "samples": 267,
+      "cameras": 4,
+      "match": null,
+      "maxParameterDifference": null
+    },
+    {
+      "file": "16_LastFlight.blend",
+      "samples": 650,
+      "cameras": 1,
+      "match": null,
+      "maxParameterDifference": null
+    },
+    {
+      "file": "16_Beacons.blend",
+      "samples": 650,
+      "cameras": 1,
+      "match": "16_LastFlight.blend",
+      "maxParameterDifference": 0.0
+    },
+    {
+      "file": "17_Halo.blend",
+      "samples": 685,
+      "cameras": 1,
+      "match": null,
+      "maxParameterDifference": null
+    }
+  ]
+}

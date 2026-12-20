@@ -1,0 +1,110 @@
+// Ch. 08  |  the second reading. The same girl's reaction, animated on cels.
+function unheard(){
+    var d=234,q=cp('08.D    |    Waiting for a reply',d,cbin),l,i,t;
+    content(q,'P81',0,44,'01   The envelope');   // front, bent neck
+    content(q,'P86',44,57,'02   Intake of breath');
+    content(q,'P84',57,130,'03   Halfway');
+    content(q,'P85',130,d,'04   Looking up');
+    exhale(q,74,126,824,386,1,.46);
+    exhale(q,154,225,854,301,1,.73);
+    field(q,0,d,71,[ICE,'8197E8',PINK],1.8,-420,-157,'Air');
+    var y=[1125,1254,1367,1464,1564,1662],sz=[150,149,102,101,101,103];
+    var w='手のひらから',when=[47,64,91,116,145,173];
+    // The handrail is the baseline. With each attack the word descends a little further.
+    var cord=sh(q,39,d,'Perspective line'),g=rootv(cord);
+    pathInto(g,[[918,-97],[1891,1084]],false);stroke(g,'FFB6BA',2.9);pen(g,0,[[39,9,'drift'],[75,46],[172,100]]);
+    op(cord,45);
+    var enc=ctrl(q,'Farther away',38,d,[1357,528]);
+    for(i=0;i<w.length;i++){
+        t=when[i];var x=y[i]-78,v=177+(y[i]-1125)*1.192;
+        var ink=i<2?PAPER:ICE;
+        var n=type(q,w.charAt(i),t,d,w.charAt(i),x,v,sz[i],ink,{line:[INK,3]});
+        xform(n,[[t,[x+105,v-76],'brake'],[t+17,[x,v]]],[[t,140,'drift'],[t+18,100]],[[t,-13,'drift'],[t+19,-1]],[[t,0],[t+4,100]]);
+        tie(mb(n),enc);
+        var k=ring(q,'Silent alarm',t,d,x+69,v-62,9.5,i<2?RED:PINK);
+        scale(k,[[t,190,'brake'],[t+13,100]]);tie(k,enc);
+        if(i===0||i===3||i===5)pulseCircle(q,x+69,v-62,t,32,79,PINK,68);
+    }
+    position(enc,[[38,[1357,528]],[184,[1354,529],'launch'],[231,[1521,462]]]);
+    xform(cord,null,null,null,[[39,32],[181,63],[230,0]]);
+    // Moving strips of light sweep ACROSS the coat; no displacement on the drawing.
+    for(i=0;i<3;i++){
+        t=[8,102,178][i];
+        l=block(q,'Tunnel   /   '+i,t,t+45,0,0,39+18*i,2018,ICE);
+        xform(l,[[t,[2010,540]],[t+45,[-224,540]]],null,22,14+i*3);blur(l,55);
+        add(l);
+    }
+    return q;
+}
+
+function redStamp(){
+    var d=885,q=shot('08','赤い印   /   The bell that never rings',d);
+    mark(q,11,'神   /   someone is still out there');mark(q,193,'逃   /   ink leaves the page');
+    mark(q,428,'手の');mark(q,637,'夜がほどけてく');
+    var i,l,eye=palmEye(),page=drier();
+    base(q,0,d,COAL);
+    stills(q,eye,0,165,[[0,908,550,133,4.2,'brake'],[51,936,543,112,-1.7,'soft'],[106,975,532,114,-1.2,'drift'],[142,1060,523,126,0,'launch'],[165,1049,723,214,-4]],'A   /   A signal in her pupil');
+    var org=ctrl(q,'Prayer line',7,165,[353,538]);
+    var k=kanji(q,7,165,'神',298,355,364,PAPER,27,RED);tie(k,org);
+    scale(k,[[7,50,'brake'],[44,36.4],[164,33.8]]);
+    var w=type(q,'様',40,165,'様',301,704,305,PAPER,{times:[40],grow:1.29,dy:149,turn:-7,time:18});
+    tie(w,org);
+    var v=type(q,'は今夜も',68,165,'は今夜も',584,621,108,ICE,{times:[68,95,111,124],dx:62,dy:-25,v:true,turn:8,gap:16,grow:1.36,time:11,line:[INK,4]});
+    tie(v,org);
+    var h=poly(q,'Red thread',5,165,[[0,-420],[0,422]],RED,4,false);
+    position(h,[493,539]);pen(rootv(h),[[5,0],[127,0,'launch'],[165,100]],[[5,0,'drift'],[56,65],[124,100]]);
+    tie(h,org);
+    position(org,[[7,[395,573],'brake'],[53,[353,541]],[132,[318,508],'launch'],[165,[298,-319]]]);
+    angle(org,[[7,8,'brake'],[57,0],[131,-1],[165,-7]]);
+    zoomSmear(q,155,165,936,969,41,true);
+    l=stills(q,page,165,414,[[165,831,598,138,4,'brake'],[198,949,542,106,-1.2,'soft'],[254,971,528,114,1.8,'drift'],[336,937,506,112,2.2,'launch'],[395,884,357,210,14]],'B   /   Vanishing ink');
+    noAnswer(q);
+    var arm=hangers();
+    l=stills(q,arm,608,821,[[608,492,423,237,10,'brake'],[643,558,531,181,1.1,'soft'],[698,944,607,163,-5.5,'soft'],[748,1232,668,171,-7,'drift'],[781,1193,658,151,-3.1,'drift'],[812,961,545,104,0,'launch'],[821,1021,505,122,3]],'E   /   Seven pendulums');
+    zoomSmear(q,608,619,961,275,25);
+    takeCover(q);
+    filmDrift(q,0,d,.55);
+    grade(q,0,d,25);grain(q,0,d,1.98);
+    return q;
+}
+function noAnswer(q){
+    var z=unheard();
+    var a=381,b=608;
+    var n=stills(q,z,a,b,[[381,800,610,172,3,'brake'],[429,851,495,128,1.9,'soft'],[458,863,474,126,.7,'drift'],[513,943,522,110,-2.3,'soft'],[566,949,530,109,-1.4,'launch'],[608,1428,310,244,-24]],'D   /   The light above her');
+    splash(q,382,410,1555,720,'E88959',41);
+    jolt(q,426,1.25);jolt(q,510,1);
+    zoomSmear(q,595,608,1532,156,43,true);
+}
+function paperWind(q,a,b,x,y,vx,vy,r,scale0,scale1,navy,turn){
+    var paper=ad(q,env(false,navy,0),a,b,'Air mail   /   wind');
+    var pt=[],deg=[],sz=[];
+    for(var i=0;i<8;i++){
+        var u=i/7,crv=u*u,t=a+(b-a)*u;
+        pt.push([t,[x+vx*(u*.345+crv*.655),y+vy*u+Math.sin(2*pi*u)*vy*.124]]);
+        var k=lerp(scale0,scale1,.48*u+.52*crv);
+        sz.push([t,[k,k*Math.cos(u*turn)]]);deg.push([t,r+192*u]);
+    }
+    mb(xform(paper,pt,sz,deg,navy?78:93));
+    if(!navy)dye(paper,'252150','C6B9DB',57);
+    return paper;
+}
+function takeCover(q){
+    var d=64,a=821,i,t;
+    var n=cp('08.F    |    And the door opened',d,cbin);
+    content(n,'P85',0,6,'Head up');
+    content(n,'P87',6,21,'Lift the arm');
+    content(n,'P88',21,64,'Duck');
+    var l=paperWind(n,13,41,752,746,1773,-835,-38,18,58,false,4.3);
+    // Loose sheets overtake her from behind, leading into the next shot.
+    for(i=0;i<17;i++){
+        t=26+Math.floor(31*random());
+        var z=i/16;
+        paperWind(n,t,t+Math.ceil(34-16*z),between(-614,90),between(-152,1434),2748,between(-715,136),between(42,167),5+z*9,19+73*z,i%3===1,3.21+7*z);
+    }
+    field(n,14,d,114,[ICE,'C4D5FF',PAPER],3,1556,-350,'Blown snow');
+    l=stills(q,n,a,885,[[821,768,357,218,10,'brake'],[840,908,509,122,2,'drift'],[869,959,540,102,0,'launch'],[885,767,521,140,-5]],'F   /   The letter escapes');
+    zoomSmear(q,821,831,914,378,23);
+    shutter(q,842,13,[960,540],21,-1);
+    jolt(q,874,8);
+    paperWind(q,874,892,-740,1305,4298,-1765,96,83,288,false,5.38);
+}

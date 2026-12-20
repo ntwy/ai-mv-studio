@@ -1,0 +1,14 @@
+{
+ "02_Footfall.mov": {
+  "codec_name": "prores",
+  "width": 1920,
+  "height": 1080,
+  "pix_fmt": "yuv444p12le",
+  "color_space": "bt709",
+  "avg_frame_rate": "60/1",
+  "nb_frames": "242",
+  "bytes": 329116965,
+  "framesChecked": 242,
+  "sha256": "6842cf48dbd26ac902cdc42bf8ed81bcddadd537b0b8035872fcc105cb7594e7"
+ }
+}

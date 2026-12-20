@@ -1,0 +1,90 @@
+// 15 | Both lines are written with the same pen. They turn into the 16
+// moving pieces of the folded letter. The blue flower stays at lower right.
+function nibWhen(t){
+    return t<=290?104+(t-73)*186/217:t;
+}
+function penPaper(){
+    var q=cp('15.1   |   123 strokes  /  あたしの字',620,typebin,2290,1422,false);
+    for(var k=0;k<D.nib.length;k++){
+        var row=D.nib[k],strokes=row[4],t=nibWhen(strokes[0][0]);
+        var label=row[1]+'   /   '+(k+1);
+        var l=sh(q,t,620,label);
+        l.label=[10,9,2][row[0]];
+        var material=['24224B','472243','682143'][row[0]];
+        for(var j=0;j<strokes.length;j++){
+            var s=strokes[j],p=s[2],a=nibWhen(s[0]),b=nibWhen(s[1]),v=[],ins=[],outs=[];
+            for(var i=0;i<p.length;i++){
+                v.push([1145+p[i][0]*250,711-p[i][1]*250]);
+                ins.push([-p[i][2]*250,p[i][3]*250]);
+                outs.push([p[i][2]*250,-p[i][3]*250]);
+            }
+            var g=vec(GR(rootv(l),row[1]+'    '+(j+1)));
+            pathInto(g,v,false,ins,outs);
+            var pp=stroke(g,material,s[3]*259);
+            pp.property('ADBE Vector Stroke Line Cap').setValue(2);
+            pp.property('ADBE Vector Stroke Line Join').setValue(2);
+            pen(g,0,[[a,0,'soft'],[Math.max(a+.65,b),100]]);
+        }
+        mark(q,Math.floor(t),label);
+    }
+    return q;
+}
+function stainShape(q,a,b,x,y,c,sz,j){
+    var l=sh(q,a,b,'Fibres   /   '+j),g=rootv(l);
+    var p=[],w=10+j*2;
+    for(var i=0;i<130;i++){
+        var t=i*2*pi/130;
+        var u=sz*(1+.061*Math.cos(t*8.0+j)+.056*Math.sin(t*11+j*.15)+between(-.06,.06));
+        p.push([u*Math.cos(t),u*Math.sin(t)]);
+    }
+    pathInto(g,p,true);fill(g,c);
+    xform(l,[x,y],[[a,83],[a+31,106,'drift'],[a+174,125]],j*29,
+      [[a,32-j*3],[a+21,18-j,'drift'],[a+144,9-j],[b,3]]);
+    blur(l,w);
+    return l;
+}
+function writtenSheet(){
+    // 250 px per model unit. Keep all contours vector inside their own precomp.
+    var ink=penPaper(),q=cp('15.2   |   Fibres and pressure',620,typebin,2290,1422,false);
+    // The first letter begins exactly where the last drop came to rest.
+    var poolX=1145-3.53*250,poolY=711-1.74*250;
+    for(var i=0;i<4;i++)stainShape(q,90,620,poolX,poolY,['3E7ED9','683A76','282750','513672'][i],92-i*11,i);
+    var rim=ring(q,'Absorption',98,295,poolX,poolY,85,'614B83',3.3);
+    scale(rim,[[98,100,'brake'],[196,145],[295,151]]);
+    op(rim,[[98,42],[122,17],[189,8],[295,0]]);turb(rim,98,295,11,29,59);blur(rim,2.47);
+    var shadow=ad(q,ink,103,620,'Fugitive blue',103);
+    turb(shadow,104,620,4.7,29,103);blur(shadow,9.3);op(shadow,61);
+    var permeate=ad(q,ink,104,620,'First run of the sizing',104);
+    dye(permeate,'2D1343','5C4A8D',71);
+    blur(permeate,3.7);op(permeate,61);
+    var pen0=ad(q,ink,104,620,'The question, answer, signature',104);
+    turb(pen0,104,620,1.06,17,39);
+    var ghost=ad(q,ink,453,620,'The last seven syllables run',453);
+    mask(ghost,box(1629,679,923,272),57,MaskMode.ADD,'Answer');
+    turb(ghost,453,620,[[453,.6],[489,3.1],[610,8.6]],27,83);
+    position(ghost,[[453,[1145,711]],[492,[1145,716]],[611,[1144,724]]]);
+    blur(ghost,[[453,1.4],[525,5.2],[609,8.1]]);
+    op(ghost,[[453,0],[488,48],[571,27],[620,0]]);
+    return q;
+}
+function readingHerOwnHand(){
+    var q=cp('15.3   |   上書き  /  On her knees',620,cbin,3344,1882,false);
+    var art=ad(q,'P17',0,620,'Open sheet');
+    scale(art,200);
+    var c=writtenSheet(),l=ad(q,c,90,620,'Writing, three lines',90);
+    xform(l,[1666,868],80,0,99);l.blendingMode=BlendingMode.MULTIPLY;
+    var m=halo(q,'Water at the end of the nib',104,579,948,518,76,21,'ED9193',21,24);
+    var pos=[],flicker=[];
+    for(var i=0;i<D.nib.length;i++){
+        var a=D.nib[i],paths=a[4];
+        var at=nibWhen(paths[0][0]),x=1666+a[2]*200,y=868-a[3]*200;
+        pos.push([at,[x,y]]);flicker.push([at,i==13||i==28?0:between(12,29)]);
+    }
+    position(m,pos);op(m,flicker);angle(m,16);
+    var r=halo(q,'Cold from the windows',97,620,486,815,163,894,'4835B6',217,24);angle(r,11);
+    var v=block(q,'Trackside shadow',117,620,137,929,396,3877,'402453');
+    xform(v,[[117,[-166,782]],[272,[3032,946]],[316,[3934,991],'hold'],[426,[-516,941]],[592,[4516,862]]],
+           null,-24,[[117,7],[266,18],[303,3],[436,4],[566,21],[617,0]]);
+    blur(v,153);v.blendingMode=BlendingMode.MULTIPLY;
+    return q;
+}
