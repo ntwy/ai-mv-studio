@@ -1,6 +1,6 @@
 # AI MV Studio
 
-[中文](README.md) · [Release files](https://github.com/ntwy/ai-mv-studio/releases) · [Director skill](skills/direct-music-video/SKILL.md)
+[中文](README.md) · [Release files](https://github.com/ntwy/ai-mv-studio/releases/tag/v1.0.0) · [Director skill](skills/direct-music-video/SKILL.md)
 
 ![Night Mail, a letter addressed to an absent god](docs/stills/night-mail.jpg)
 
@@ -8,13 +8,13 @@ A letter comes back to a nearly empty train. The girl recognizes the signature. 
 
 Explore the 17 chapters of **Night Mail**, a short exercise in refraction called **Tidal Study**, or bring your own music. This workshop connects an editable shot list, a local waveform editor, Blender cameras, After Effects compositions and audio checks. The notes and skill are primarily in Chinese. The source and command-line tools use English. The films contain fast motion and sudden changes in brightness.
 
-[Download the offline screening room](https://github.com/ntwy/ai-mv-studio/releases) and open Screening.html. Press V to switch between an excerpt and a frame-locked wireframe wipe. Press I in the feature to inspect that frame. The JSON export includes your comments, source links, AE composition and offsets, Blender camera and corresponding pass frames, plus the chapter's production notes.
-
-> Media for v1.0.0 is being uploaded. The code, storyboard and director skill are ready to use with your own music.
+[Download the offline screening room](https://github.com/ntwy/ai-mv-studio/releases/download/v1.0.0/Postmark-Screening.zip) and open Screening.html. Press V to switch between an excerpt and a frame-locked wireframe wipe. Press I in the feature to inspect that frame. The JSON export includes your comments, source links, AE composition and offsets, Blender camera and corresponding pass frames, plus the chapter's production notes.
 
 ### Start with four seconds
 
-[Download the first pack](https://github.com/ntwy/ai-mv-studio/releases). Unzip, open `Scene/02_Footfall.blend` in Blender, then try the same moment in After Effects 2025. Start with an empty unsaved AE project and run `PMWalkQuick.jsx` via File → Scripts. It builds a 1,107-frame edit, saves an AEP beside the script and adds a render queue item. AE needs an H.264 output module and write access to the working folder. No Adobe account or software is included. Open a fresh empty project for each script. Use a new working copy to protect an existing edit.
+The release page lists the available assets. While a release is marked Pre-release, use the first pack and the skill while the larger files arrive.
+
+[Download the first pack](https://github.com/ntwy/ai-mv-studio/releases/download/v1.0.0/Postmark-01-Footfall.zip). Unzip, open `Scene/02_Footfall.blend` in Blender, then try the same moment in After Effects 2025. Start with an empty unsaved AE project and run `PMWalkQuick.jsx` via File → Scripts. It builds a 1,107-frame edit, saves an AEP beside the script and adds a render queue item. AE needs an H.264 output module and write access to the working folder. No Adobe account or software is included. Open a fresh empty project for each script. Use a new working copy to protect an existing edit.
 
 The opening camera runs from frame 958 to 1199 of the film, inclusive. Master frame 1117 is frame 159 in the shot. The heel hits first. Watch the hair lag behind the turn and the focus pass from her shoulder to the mail slot. Change one of these at a time.
 

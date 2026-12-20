@@ -1,6 +1,6 @@
 # AI MV Studio
 
-[English](README.en.md)　　[拿一首新歌开工](#换成自己的录音)　　[拆开一个镜头](projects/postmark/FOOTFALL.md)　　[下载工程](https://github.com/ntwy/ai-mv-studio/releases)
+[English](README.en.md)　　[拿一首新歌开工](#换成自己的录音)　　[拆开一个镜头](projects/postmark/FOOTFALL.md)　　[下载工程](https://github.com/ntwy/ai-mv-studio/releases/tag/v1.0.0)
 
 ![夜行郵便日誌，车窗的碎光映进她的眼睛](docs/stills/night-mail.jpg)
 
@@ -10,18 +10,18 @@
 
 影片有快速剪辑和亮度突变。对闪光敏感时，建议从静帧和分镜表开始。
 
-> 正在上传 v1.0.0 的大文件。现在就可以用自己的录音、离线分镜台和导演技能开工。下方的工程包和影片将在 [发布页](https://github.com/ntwy/ai-mv-studio/releases) 上线。
-
 ## 选一个入口
+
+[发行页](https://github.com/ntwy/ai-mv-studio/releases/tag/v1.0.0) 的 Assets 列出当前可下载的文件。标有 Pre-release 时，工程与影片仍在分批上传，可先使用第一包和导演技能。
 
 | 想做什么 | 从这里开始 |
 | --- | --- |
-| 先看影片 | [《夜行郵便日誌》教学版](https://github.com/ntwy/ai-mv-studio/releases) · [59 秒制作拆解](https://github.com/ntwy/ai-mv-studio/releases) |
-| 边看边查源文件 | [互动放映包](https://github.com/ntwy/ai-mv-studio/releases) · 打开 Screening.html，按 V 对照三维线框，按 I 写下反馈，导出这一帧的源文件位置给 AI |
-| 把制作方法交给 AI | 让它读 [AGENTS.md](AGENTS.md) 和 [导演技能](skills/direct-music-video/SKILL.md)，或取 [独立技能包](https://github.com/ntwy/ai-mv-studio/releases) |
-| 打开一段能改的 AE 和 Blender 工程 | [只下第一包，174 MB](https://github.com/ntwy/ai-mv-studio/releases) · [五帧练习](projects/postmark/FOOTFALL.md) |
+| 先看影片 | [《夜行郵便日誌》教学版](https://github.com/ntwy/ai-mv-studio/releases/download/v1.0.0/Night-Mail.mp4) · [59 秒制作拆解](https://github.com/ntwy/ai-mv-studio/releases/download/v1.0.0/Underprint.mp4) |
+| 边看边查源文件 | [互动放映包](https://github.com/ntwy/ai-mv-studio/releases/download/v1.0.0/Postmark-Screening.zip) · 打开 Screening.html，按 V 对照三维线框，按 I 写下反馈，导出这一帧的源文件位置给 AI |
+| 把制作方法交给 AI | 让它读 [AGENTS.md](AGENTS.md) 和 [导演技能](skills/direct-music-video/SKILL.md)，或取 [独立技能包](https://github.com/ntwy/ai-mv-studio/releases/download/v1.0.0/direct-music-video.zip) |
+| 打开一段能改的 AE 和 Blender 工程 | [只下第一包，174 MB](https://github.com/ntwy/ai-mv-studio/releases/download/v1.0.0/Postmark-01-Footfall.zip) · [五帧练习](projects/postmark/FOOTFALL.md) |
 | 学完整 MV | [17 章与 22 个场景](projects/postmark/README.md) · [按需下载工具](projects/postmark/restore.py) |
-| 试另一种音乐和画面 | [《潮差》光学短片](projects/tidal-study/README.md) · [练习工程](https://github.com/ntwy/ai-mv-studio/releases) |
+| 试另一种音乐和画面 | [《潮差》光学短片](projects/tidal-study/README.md) · [练习工程](https://github.com/ntwy/ai-mv-studio/releases/download/v1.0.0/Tidal-Study.zip) |
 
 ## 四秒里做三个决定
 
@@ -79,6 +79,6 @@ python -m unittest discover -s tests -v
 
 ## 文件与出处
 
-Git 存代码、资料表和少量预览。分层工程脚本、合成配乐、绘画、模型、可改动的三维底片与示例影片在 [Releases](https://github.com/ntwy/ai-mv-studio/releases)。先用上面的 174 MB 练习即可。完整轻量版约 1.98 GB，未压成教学代理的底片可单独取用。
+Git 存代码、资料表和少量预览。分层工程脚本、合成配乐、绘画、模型、可改动的三维底片与示例影片在 [Releases](https://github.com/ntwy/ai-mv-studio/releases/tag/v1.0.0)。先用上面的 174 MB 练习即可。完整轻量版约 1.98 GB，未压成教学代理的底片可单独取用。
 
 公开版配乐和日文演出文本为这个练习另写。原曲录音、参考作者的工程以及软件安装包不包含在内。详见 [制作出处与使用范围](docs/provenance.md)。
